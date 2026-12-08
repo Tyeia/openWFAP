@@ -27,10 +27,20 @@ class Planet(NamedTuple):
 class Node(NamedTuple):
     name: str  # full location name, e.g. "Earth: Lith"
     id: int
-    planet: str
+    region: str  # a planet name, or the name of an area such as "Void (Teshub)"
+    system: str  # the starchart system the node is shown in, e.g. "Void"
     key: str  # SolNode key as used by SpaceNinjaServer
     mission_type: str
     mastery_req: int
+    quest_reqs: tuple[str, ...]  # names of quests that must be unlocked to play this node
+
+
+class Area(NamedTuple):
+    """A group of nodes outside the junction planets that unlock together (a Void branch, Lua, Zariman, ...)."""
+
+    name: str
+    system: str
+    entries: tuple[tuple[str, str], ...]  # (planet, node key on that planet) pairs; completing the node opens the area
 
 
 class Gear(NamedTuple):
@@ -57,6 +67,7 @@ _planets_raw = _load("planets.json")
 _nodes_raw = _load("nodes.json")
 _items_raw = _load("items.json")
 _quests_raw = _load("quests.json")
+_areas_raw = _load("areas.json")
 
 EXPORT_VERSION: str = _items_raw["export_version"]
 
@@ -67,14 +78,30 @@ PLANETS: dict[str, Planet] = {
     for p in _planets_raw
 }
 
+_quest_name_by_key = {q["key"]: q["name"] for q in _quests_raw}
+
+AREAS: dict[str, Area] = {
+    a["name"]: Area(a["name"], a["system"], tuple((e["planet"], e["node"]) for e in a["entries"])) for a in _areas_raw
+}
+
 NODES: list[Node] = [
-    Node(f"{n['planet']}: {n['name']}", n["id"], n["planet"], n["key"], n["mission_type"], n["mastery_req"])
+    Node(
+        f"{n['system']}: {n['name']}",
+        n["id"],
+        n["planet"],
+        n["system"],
+        n["key"],
+        n["mission_type"],
+        n["mastery_req"],
+        tuple(_quest_name_by_key[k] for k in n["quest_reqs"]),
+    )
     for n in _nodes_raw
 ]
 
-NODES_BY_PLANET: dict[str, list[Node]] = {name: [] for name in PLANETS}
+REGION_NAMES: list[str] = [*PLANETS, *AREAS]
+NODES_BY_REGION: dict[str, list[Node]] = {name: [] for name in REGION_NAMES}
 for _node in NODES:
-    NODES_BY_PLANET[_node.planet].append(_node)
+    NODES_BY_REGION[_node.region].append(_node)
 
 
 def _gear(raw: dict[str, Any]) -> Gear:

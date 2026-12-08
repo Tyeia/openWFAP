@@ -45,6 +45,7 @@ class OpenWFWorld(World):
 
     goal_quest: str
     goal_quest_chain: list[str]
+    gating_quests: list[str]  # every quest whose access item is in the pool: the goal chain plus node gates
 
     def generate_early(self) -> None:
         # Universal Tracker passes the slot data of the real game back through this attribute when it regenerates.
@@ -55,6 +56,12 @@ class OpenWFWorld(World):
         quest_names = sorted(game_data.QUESTS)
         self.goal_quest = quest_names[self.options.goal_quest.value]
         self.goal_quest_chain = game_data.required_quests(self.goal_quest)
+        self.gating_quests = list(self.goal_quest_chain)
+        for node in game_data.NODES:
+            for quest_name in node.quest_reqs:
+                for name in game_data.required_quests(quest_name):
+                    if name not in self.gating_quests:
+                        self.gating_quests.append(name)
 
     def apply_slot_data(self, slot_data: Mapping[str, Any]) -> None:
         for name in SLOT_OPTION_NAMES:

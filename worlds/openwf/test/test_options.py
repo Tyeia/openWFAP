@@ -61,10 +61,12 @@ class TestFillerOnly(bases.OpenWFTestBase):
 
     def test_only_resource_filler(self) -> None:
         allowed = {game_data.FILLER["resource_small"][0], game_data.FILLER["resource_large"][0]}
+        required = {p.junction_item for p in game_data.PLANETS.values()} | {
+            game_data.QUESTS[q].access_item for q in self.world.gating_quests
+        }
         for item in self.multiworld.itempool:
-            if item.name not in {p.junction_item for p in game_data.PLANETS.values()}:
-                if item.name != game_data.QUESTS[self.world.goal_quest].access_item:
-                    self.assertIn(item.name, allowed)
+            if item.name not in required:
+                self.assertIn(item.name, allowed)
 
 
 class TestMedallionFillerOnly(bases.OpenWFTestBase):
@@ -82,7 +84,7 @@ class TestMedallionFillerOnly(bases.OpenWFTestBase):
         names = [item.name for item in self.multiworld.itempool]
         self.assertTrue(bundles & set(names))
         required = {p.junction_item for p in game_data.PLANETS.values()} | {
-            game_data.QUESTS[q].access_item for q in self.world.goal_quest_chain
+            game_data.QUESTS[q].access_item for q in self.world.gating_quests
         }
         for name in names:
             self.assertTrue(name in bundles or name in required, name)

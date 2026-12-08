@@ -86,9 +86,10 @@ def get_random_filler_item_name(world: OpenWFWorld) -> str:
 
 
 def required_item_names(world: OpenWFWorld) -> list[str]:
-    """Items that logic depends on: every junction activation plus the access items of the goal quest chain."""
+    """Items that logic depends on: every junction activation, plus the access items of the goal quest chain and of
+    every quest that gates a node (with their prerequisites)."""
     names = [p.junction_item for p in game_data.PLANETS.values() if p.junction_item is not None]
-    for quest_name in world.goal_quest_chain:
+    for quest_name in world.gating_quests:
         names.append(game_data.QUESTS[quest_name].access_item)
     return names
 

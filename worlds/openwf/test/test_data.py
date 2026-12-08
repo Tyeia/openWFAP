@@ -14,7 +14,7 @@ class TestStaticData(unittest.TestCase):
         self.assertEqual(unhosted, [game_data.START_PLANET])
 
     def test_every_planet_has_nodes(self) -> None:
-        for planet, nodes in game_data.NODES_BY_PLANET.items():
+        for planet, nodes in game_data.NODES_BY_REGION.items():
             self.assertTrue(nodes, f"{planet} has no nodes")
 
     def test_quest_prerequisites_resolve(self) -> None:

@@ -1,24 +1,31 @@
 # OpenWF
-
+ 
 ## What does randomization do to this game?
-
+ 
 Warframe is played on an OpenWF emulator server (SpaceNinjaServer). Clearing starchart nodes sends checks to the
 multiworld. Planets stay locked until you receive their Junction Activation. Warframes and weapons are handed out by
 the multiworld instead of being earned or crafted.
-
+ 
 ## What is the goal?
-
+ 
 Currently: complete the quest chosen with the **Goal Quest** option. More goals are planned.
-
+ 
 ## What items and locations can be randomized?
-
+ 
 Version 0.1.0 (Phase 1):
-
-- **Locations:** every regular starchart node on Earth, Mercury, Venus, Mars, Phobos, Ceres, Jupiter, Europa, Saturn, Uranus, Neptune, Pluto, Eris and Sedna.
-- **Items:** Junction Activations, quest access for the goal quest, Warframes, weapons, optional blueprints, and resource bundles, Endo bundles and syndicate medallion bundles as filler.
-
+ 
+- **Locations:** every regular starchart node, including:
+  - the planets behind junctions (Earth, Mercury, Venus, Mars, Phobos, Ceres, Jupiter, Europa, Saturn, Uranus,
+    Neptune, Pluto, Eris, Sedna),
+  - the four Void branches (Teshub from Phobos, Tiwaz from Europa, Ukko from Neptune, Aten from Sedna),
+  - Deimos (from Mars), Lua (from Earth), Kuva Fortress, Zariman, Duviri, Hollvania and Dark Refractory.
+- **Items:** Junction Activations, quest access items for every quest that gates a node (and for the goal quest),
+  Warframes, weapons, optional blueprints, and resource, Endo and syndicate medallion bundles as filler.
+- **Gating:** planets need their Junction Activation. Void branches, Deimos and Lua open by completing a node on
+  the planet they start from. Quest-gated nodes also need that quest's access item.
+ 
 See the design document for the full planned scope.
-
+ 
 ## What happens when I receive an item?
-
+ 
 The server writes the item into your account immediately. Warframes and weapons arrive finished.

@@ -8,7 +8,8 @@ Usage (from anywhere):
 
 Output files (all written next to this script by default):
     planets.json  - planets reachable through junctions plus the starting planet and the junction graph
-    nodes.json    - regular starchart nodes (the Phase 1 location set)
+    nodes.json    - regular starchart nodes with their region and quest requirements (the location set)
+    areas.json    - groups of nodes outside the junction planets (Void branches, Deimos, Lua, ...) and how to enter them
     items.json    - frames, weapons and their component blueprints
     quests.json   - quests; `prerequisites` and `requires_planets` are hand-curated and preserved on re-runs
     ids.json      - append-only registry of AP ids. Existing ids are never changed or reused.
@@ -133,32 +134,145 @@ def main() -> None:
     planet_list = sorted(planets.values(), key=lambda p: p["system_index"])
     dump(out_dir / "planets.json", planet_list)
 
-    # ---------------------------------------------------------------- nodes
+    # ---------------------------------------------------------------- nodes & areas
+    # Every system except the dojo (13) and Deep Space (20, Railjack) is covered. Planets behind a junction become one
+    # region each. Everything else (Void, Deimos, Lua, ...) is split into "areas": groups of nodes that unlock together.
+    # An area is entered either through a node on a junction planet (e.g. Phobos: Stickney unlocks Void: Teshub) or
+    # directly through a quest (node-level `questReqs`). Both facts come straight from ExportRegions.json.
+    skipped_systems = {13, 20}
     index_to_planet = {p["system_index"]: p["name"] for p in planet_list}
-    nodes = []
+    preds: dict[str, set[str]] = collections.defaultdict(set)
     for key, region in regions.items():
-        if not key.startswith(("SolNode", "SettlementNode")) or region["nodeType"] != 0:
+        for nxt in region["nextNodes"]:
+            if nxt in regions:
+                preds[nxt].add(key)
+
+    def is_location(key: str) -> bool:
+        region = regions[key]
+        return (
+            key.startswith(("SolNode", "SettlementNode"))
+            and region["nodeType"] == 0
+            and region["missionType"] not in EXCLUDED_MISSION_TYPES
+            and not region.get("hidden")
+            and region["systemIndex"] not in skipped_systems
+        )
+
+    quest_memo: dict[str, frozenset[str]] = {}
+
+    def quest_reqs(key: str, stack: tuple[str, ...] = ()) -> frozenset[str]:
+        """Quests needed for a node: its own requirements plus those every predecessor in the same system needs."""
+        if key in quest_memo:
+            return quest_memo[key]
+        if key in stack:
+            return frozenset()
+        region = regions[key]
+        own = frozenset(region.get("questReqs") or ([region["questReq"]] if "questReq" in region else []))
+        parents = [q for q in preds[key] if regions[q]["systemIndex"] == region["systemIndex"]]
+        inherited = (
+            frozenset.intersection(*(quest_reqs(q, stack + (key,)) for q in parents)) if parents else frozenset()
+        )
+        quest_memo[key] = own | inherited
+        return quest_memo[key]
+
+    # connected components of each non-junction system (over all node types, so hubs and landscapes connect things)
+    parent: dict[str, str] = {}
+
+    def find(x: str) -> str:
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for key, region in regions.items():
+        if region["systemIndex"] in skipped_systems or region["systemIndex"] in index_to_planet:
             continue
-        if region["systemIndex"] not in index_to_planet or region["missionType"] in EXCLUDED_MISSION_TYPES:
-            continue
+        find(key)
+        for nxt in region["nextNodes"]:
+            if nxt in regions and regions[nxt]["systemIndex"] == region["systemIndex"]:
+                parent[find(nxt)] = find(key)
+    components: dict[str, list[str]] = collections.defaultdict(list)
+    for key in list(parent):
+        components[find(key)].append(key)
+
+    nodes = []
+    areas = []
+    unassigned = []
+
+    def add_node(key: str, system: str, region_name: str) -> None:
+        region = regions[key]
         nodes.append(
             {
                 "key": key,
-                "planet": index_to_planet[region["systemIndex"]],
+                "planet": region_name,
+                "system": system,
                 "name": tr(region["name"]),
                 "mission_type": region["missionType"],
                 "mastery_req": region.get("masteryReq", 0),
+                "quest_reqs": sorted(quest_reqs(key)),
             }
         )
+
+    for key, region in regions.items():  # junction planets
+        if region["systemIndex"] in index_to_planet and is_location(key):
+            add_node(key, index_to_planet[region["systemIndex"]], index_to_planet[region["systemIndex"]])
+
+    by_system: dict[int, list[list[str]]] = collections.defaultdict(list)
+    for members in components.values():
+        by_system[regions[members[0]]["systemIndex"]].append(sorted(members))
+    for system_index in sorted(by_system):
+        system = system_names[system_index]
+        comps = sorted(by_system[system_index], key=lambda c: c[0])
+        entry_areas, quest_only = [], []  # (members, entries)
+        for members in comps:
+            located = [k for k in members if is_location(k)]
+            if not located:
+                continue
+            entries = []
+            for k in members:
+                for src in sorted(preds[k]):
+                    if regions[src]["systemIndex"] != system_index:
+                        if regions[src]["systemIndex"] not in index_to_planet or not is_location(src):
+                            raise SystemExit(f"unsupported entry {src} -> {k} into {system}")
+                        entries.append({"planet": index_to_planet[regions[src]["systemIndex"]], "node": src})
+            if entries:
+                entry_areas.append((members, entries))
+            elif all(quest_reqs(k) for k in located):
+                quest_only.append((members, []))
+            else:
+                unassigned += [f"{system}: {tr(regions[k]['name'])}" for k in located if not quest_reqs(k)]
+        # Components that are only reachable through quests (no entry node) are one area per system.
+        groups = [(m, e) for m, e in entry_areas]
+        if quest_only:
+            groups.append((sorted(k for m, _ in quest_only for k in m), []))
+        for members, entries in groups:
+            roots = sorted(k for k in members if not any(regions[q]["systemIndex"] == system_index for q in preds[k]))
+            if len(groups) == 1:
+                area_name = system
+            elif entries:
+                area_name = f"{system} ({tr(regions[roots[0]]['name'])})"
+            else:
+                area_name = f"{system} (quest-gated)"
+            areas.append({"name": area_name, "system": system, "entries": entries})
+            for k in members:
+                if is_location(k):
+                    add_node(k, system, area_name)
+
     nodes.sort(key=lambda n: (n["planet"], n["name"], n["key"]))
     seen = set()
     for node in nodes:
-        full = f"{node['planet']}: {node['name']}"
+        full = f"{node['system']}: {node['name']}"
         if full in seen:
             raise SystemExit(f"duplicate node name {full}")
         seen.add(full)
         node["id"] = registry.location(f"node:{node['key']}")
+    area_names = [a["name"] for a in areas]
+    if len(area_names) != len(set(area_names)) or set(area_names) & set(index_to_planet.values()) & {a["name"] for a in areas if False}:
+        raise SystemExit("duplicate area names")
     dump(out_dir / "nodes.json", nodes)
+    dump(out_dir / "areas.json", sorted(areas, key=lambda a: a["name"]))
+    if unassigned:
+        print("Skipped nodes with no way in (no entry node, no quest requirement):", ", ".join(unassigned))
 
     # ---------------------------------------------------------------- frames & weapons
     used_names: set[str] = set()
@@ -282,6 +396,10 @@ def main() -> None:
             }
         )
     dump(quest_path, quests)
+    quest_keys = {q["key"] for q in quests}
+    missing = sorted({k for n in nodes for k in n["quest_reqs"]} - quest_keys)
+    if missing:
+        raise SystemExit(f"nodes require quests missing from quests.json: {missing}")
 
     filler = []
     for key, name in FILLER_ITEMS:

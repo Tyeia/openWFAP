@@ -12,8 +12,11 @@ if TYPE_CHECKING:
 LOCATION_NAME_TO_ID: dict[str, int] = {node.name: node.id for node in game_data.NODES}
 
 LOCATION_GROUPS: dict[str, set[str]] = {
-    planet: {node.name for node in nodes} for planet, nodes in game_data.NODES_BY_PLANET.items()
+    region: {node.name for node in nodes} for region, nodes in game_data.NODES_BY_REGION.items()
 }
+# Whole systems too, so that e.g. all four Void branches can be addressed as "Void".
+for _node in game_data.NODES:
+    LOCATION_GROUPS.setdefault(_node.system, set()).add(_node.name)
 
 VICTORY_ITEM = "Victory"
 
@@ -28,8 +31,8 @@ def create_all_locations(world: OpenWFWorld) -> None:
 
 
 def create_node_locations(world: OpenWFWorld) -> None:
-    for planet, nodes in game_data.NODES_BY_PLANET.items():
-        region = world.get_region(planet)
+    for region_name, nodes in game_data.NODES_BY_REGION.items():
+        region = world.get_region(region_name)
         region.add_locations({node.name: node.id for node in nodes}, OpenWFLocation)
 
 

@@ -1,0 +1,87 @@
+[
+ {
+  "name": "Dark Refractory, Deimos",
+  "system": "Dark Refractory, Deimos",
+  "entries": []
+ },
+ {
+  "name": "Deimos",
+  "system": "Deimos",
+  "entries": [
+   {
+    "planet": "Mars",
+    "node": "SolNode99"
+   }
+  ]
+ },
+ {
+  "name": "Duviri",
+  "system": "Duviri",
+  "entries": []
+ },
+ {
+  "name": "Höllvania",
+  "system": "Höllvania",
+  "entries": []
+ },
+ {
+  "name": "Kuva Fortress",
+  "system": "Kuva Fortress",
+  "entries": []
+ },
+ {
+  "name": "Lua",
+  "system": "Lua",
+  "entries": [
+   {
+    "planet": "Earth",
+    "node": "SolNode75"
+   }
+  ]
+ },
+ {
+  "name": "Void (Aten)",
+  "system": "Void",
+  "entries": [
+   {
+    "planet": "Sedna",
+    "node": "SolNode188"
+   }
+  ]
+ },
+ {
+  "name": "Void (Teshub)",
+  "system": "Void",
+  "entries": [
+   {
+    "planet": "Phobos",
+    "node": "SettlementNode3"
+   }
+  ]
+ },
+ {
+  "name": "Void (Tiwaz)",
+  "system": "Void",
+  "entries": [
+   {
+    "planet": "Europa",
+    "node": "SolNode205"
+   }
+  ]
+ },
+ {
+  "name": "Void (Ukko)",
+  "system": "Void",
+  "entries": [
+   {
+    "planet": "Neptune",
+    "node": "SolNode49"
+   }
+  ]
+ },
+ {
+  "name": "Zariman",
+  "system": "Zariman",
+  "entries": []
+ }
+]

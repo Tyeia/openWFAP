@@ -38,9 +38,24 @@ def set_all_entrance_rules(world: OpenWFWorld) -> None:
             world.set_rule(world.get_entrance(entrance_name(planet.host, planet.name)), planet_unlock_rule(world, planet))
 
 
+def quest_access_rule(quest_names: tuple[str, ...]) -> Rule:
+    """Access items for the quests and all of their prerequisites."""
+    needed: list[str] = []
+    for quest_name in quest_names:
+        for name in game_data.required_quests(quest_name):
+            if name not in needed:
+                needed.append(name)
+    return And(*[Has(game_data.QUESTS[name].access_item) for name in needed])
+
+
 def set_all_location_rules(world: OpenWFWorld) -> None:
-    # Node locations need nothing beyond being able to reach their planet. The goal event needs the goal quest's
-    # access item (and those of its prerequisites) plus any planets the quests need to be started.
+    # Node locations need their region plus, for quest-gated nodes, the access items of those quests.
+    for node in game_data.NODES:
+        if node.quest_reqs:
+            world.set_rule(world.get_location(node.name), quest_access_rule(node.quest_reqs))
+
+    # The goal event needs the goal quest's access item (and those of its prerequisites) plus any planets the
+    # quests need to be started.
     rules: list[Rule] = []
     planets: set[str] = set()
     for quest_name in world.goal_quest_chain:
