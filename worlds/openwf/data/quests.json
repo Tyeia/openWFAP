@@ -20,6 +20,7 @@
   "name": "Apostasy Prologue",
   "prerequisites": [ "Chains of Harrow"],
   "requires_planets": [],
+  "requires_segments": ["Personal Quarters Segment"],
   "access_item": "Apostasy Prologue Quest Access",
   "access_id": 7001902
  },

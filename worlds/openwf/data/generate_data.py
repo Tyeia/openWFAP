@@ -11,7 +11,8 @@ Output files (all written next to this script by default):
     nodes.json    - regular starchart nodes with their region and quest requirements (the location set)
     areas.json    - groups of nodes outside the junction planets (Void branches, Deimos, Lua, ...) and how to enter them
     items.json    - frames, weapons and their component blueprints
-    quests.json   - quests; `prerequisites` and `requires_planets` are hand-curated and preserved on re-runs
+    quests.json   - quests; `prerequisites`, `requires_planets` and `requires_segments` are hand-curated and preserved
+                    on re-runs
     ids.json      - append-only registry of AP ids. Existing ids are never changed or reused.
 """
 from __future__ import annotations
@@ -31,6 +32,10 @@ EXCLUDED_MISSION_TYPES = {"MT_RAILJACK", "MT_LANDSCAPE", "MT_OFFERING", "MT_PVP"
 WEAPON_CATEGORIES = {"Pistols", "Melee", "LongGuns"}
 PART_RENAMES = {"Helmet": "Neuroptics"}
 # Filler is defined here (not derived from the export). The server decides the actual contents of each bundle.
+SEGMENT_PREFIX = "/Lotus/Types/Items/ShipFeatureItems/"
+# Quest requirements that are not quests or planets and are not in the game data. Applied the first time a quest is
+# written to quests.json; after that, quests.json is the source of truth and edits to it are preserved.
+DEFAULT_QUEST_SEGMENTS = {"Apostasy Prologue": ["Personal Quarters Segment"]}
 FILLER_ITEMS = [
     ("resource_small", "Small Resource Bundle"),
     ("resource_large", "Large Resource Bundle"),
@@ -106,6 +111,7 @@ def main() -> None:
     systems = load(export_dir, "ExportSystems.json")
     keys = load(export_dir, "ExportKeys.json")
     syndicates = load(export_dir, "ExportSyndicates.json")
+    resources = load(export_dir, "ExportResources.json")
     warframes = load(export_dir, "ExportWarframes.json")
     weapons = load(export_dir, "ExportWeapons.json")
     recipes = load(export_dir, "ExportRecipes.json")
@@ -374,6 +380,22 @@ def main() -> None:
             }
         )
 
+    # ---------------------------------------------------------------- orbiter segments ("ship features")
+    # These are what SpaceNinjaServer stores in Ship.Features and unlocks with unlockShipFeature(). Railjack parts and
+    # the abstract base item are not Orbiter segments.
+    segments = []
+    for key, res in sorted(resources.items()):
+        if not key.startswith(SEGMENT_PREFIX):
+            continue
+        rest = key[len(SEGMENT_PREFIX):]
+        if "/" in rest or rest == "ShipFeatureItem" or rest.startswith("Railjack") or res.get("name") not in names:
+            continue
+        seg_name = tr(res["name"])
+        if seg_name.isupper():
+            seg_name = seg_name.title()
+        segments.append({"key": key, "name": unique(seg_name, key), "id": registry.item(f"segment:{key}")})
+    segment_names = {seg["name"] for seg in segments}
+
     # ---------------------------------------------------------------- quests (hand-curated fields preserved)
     quest_path = out_dir / "quests.json"
     existing = {q["key"]: q for q in json.loads(quest_path.read_text(encoding="utf-8"))} if quest_path.exists() else {}
@@ -391,11 +413,16 @@ def main() -> None:
                 "name": qname,
                 "prerequisites": old.get("prerequisites", []),
                 "requires_planets": old.get("requires_planets", []),
+                "requires_segments": old.get("requires_segments", DEFAULT_QUEST_SEGMENTS.get(qname, [])),
                 "access_item": unique(f"{qname} Quest Access", key),
                 "access_id": registry.item(f"quest_access:{key}"),
             }
         )
     dump(quest_path, quests)
+    for quest in quests:
+        unknown = [n for n in quest["requires_segments"] if n not in segment_names]
+        if unknown:
+            raise SystemExit(f"{quest['name']} requires unknown Orbiter segments: {unknown}")
     quest_keys = {q["key"] for q in quests}
     missing = sorted({k for n in nodes for k in n["quest_reqs"]} - quest_keys)
     if missing:
@@ -427,6 +454,7 @@ def main() -> None:
         "junctions": junction_items,
         "filler": filler,
         "medallion_bundles": medallion_bundles,
+        "segments": segments,
     }
     dump(out_dir / "items.json", items_out)
     registry.save()

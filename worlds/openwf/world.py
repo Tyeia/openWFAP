@@ -17,6 +17,7 @@ SLOT_OPTION_NAMES = (
     "warframe_items",
     "weapon_items",
     "component_blueprints",
+    "orbiter_segments",
     "death_link",
 )
 

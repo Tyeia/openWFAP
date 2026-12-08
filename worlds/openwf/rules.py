@@ -38,14 +38,43 @@ def set_all_entrance_rules(world: OpenWFWorld) -> None:
             world.set_rule(world.get_entrance(entrance_name(planet.host, planet.name)), planet_unlock_rule(world, planet))
 
 
-def quest_access_rule(quest_names: tuple[str, ...]) -> Rule:
-    """Access items for the quests and all of their prerequisites."""
-    needed: list[str] = []
+def quest_items(quest_names: tuple[str, ...] | list[str]) -> list[str]:
+    """Items needed to start the quests: access items of the quests and all their prerequisites, plus any Orbiter
+    segments those quests need."""
+    quests: list[str] = []
     for quest_name in quest_names:
         for name in game_data.required_quests(quest_name):
-            if name not in needed:
-                needed.append(name)
-    return And(*[Has(game_data.QUESTS[name].access_item) for name in needed])
+            if name not in quests:
+                quests.append(name)
+    needed: list[str] = []
+    for name in quests:
+        quest = game_data.QUESTS[name]
+        for item in (quest.access_item, *quest.requires_segments):
+            if item not in needed:
+                needed.append(item)
+    return needed
+
+
+def quest_planets(quest_names: tuple[str, ...] | list[str]) -> list[str]:
+    """Regions you must be able to reach to complete the quests and all of their prerequisites."""
+    quests: list[str] = []
+    for quest_name in quest_names:
+        for name in game_data.required_quests(quest_name):
+            if name not in quests:
+                quests.append(name)
+    regions: list[str] = []
+    for name in quests:
+        regions += [r for r in game_data.QUESTS[name].requires_planets if r not in regions]
+    return regions
+
+
+def quest_access_rule(quest_names: tuple[str, ...] | list[str]) -> Rule:
+    """Everything needed to have *completed* the quests: their access items and segments, and every region they send
+    you to. Nodes and quests that depend on a quest need it completed, not merely unlocked."""
+    return And(
+        *[Has(item) for item in quest_items(quest_names)],
+        *[CanReachRegion(region) for region in quest_planets(quest_names)],
+    )
 
 
 def set_all_location_rules(world: OpenWFWorld) -> None:
@@ -54,16 +83,8 @@ def set_all_location_rules(world: OpenWFWorld) -> None:
         if node.quest_reqs:
             world.set_rule(world.get_location(node.name), quest_access_rule(node.quest_reqs))
 
-    # The goal event needs the goal quest's access item (and those of its prerequisites) plus any planets the
-    # quests need to be started.
-    rules: list[Rule] = []
-    planets: set[str] = set()
-    for quest_name in world.goal_quest_chain:
-        quest = game_data.QUESTS[quest_name]
-        rules.append(Has(quest.access_item))
-        planets.update(quest.requires_planets)
-    rules += [CanReachRegion(planet) for planet in sorted(planets)]
-    world.set_rule(world.get_location(goal_location_name(world.goal_quest)), And(*rules))
+    # The goal event needs the goal quest completed, which includes its prerequisites, segments and planets.
+    world.set_rule(world.get_location(goal_location_name(world.goal_quest)), quest_access_rule(world.goal_quest_chain))
 
 
 def set_completion_condition(world: OpenWFWorld) -> None:

@@ -11254,5 +11254,202 @@
     "/Lotus/Types/Items/MiscItems/NarmerBountyResource"
    ]
   }
+ ],
+ "segments": [
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/AdvancedOrdisFeatureItem",
+   "name": "Advanced Cephalon Segment",
+   "id": 7001963
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/AlchemyRoomFeatureItem",
+   "name": "Helminth Segment",
+   "id": 7001964
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/AlertsFeatureItem",
+   "name": "Alerts Segment",
+   "id": 7001965
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/ArsenalFeatureItem",
+   "name": "Arsenal Segment",
+   "id": 7001966
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/ArsenalMeleeFeatureItem",
+   "name": "Melee Upgrade Segment",
+   "id": 7001967
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/CeresNavigationFeatureItem",
+   "name": "Ceres Nav Segment",
+   "id": 7001968
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/ClanFeatureItem",
+   "name": "Clan Segment",
+   "id": 7001969
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/EarthNavigationFeatureItem",
+   "name": "Earth Nav Segment",
+   "id": 7001970
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/ErisNavigationFeatureItem",
+   "name": "Eris Nav Segment",
+   "id": 7001971
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/EuropaNavigationFeatureItem",
+   "name": "Europa Nav Segment",
+   "id": 7001972
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/FoundryConcurrentBuildFormaFeatureItem",
+   "name": "Auxiliary Forma Crucible",
+   "id": 7001973
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/FoundryFeatureItem",
+   "name": "Foundry Segment",
+   "id": 7001974
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/FoundryVesselUpgradeFeatureItem",
+   "name": "Landing Craft Foundry Segment",
+   "id": 7001975
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryCatbrowUpgradeFeatureItem",
+   "name": "Kavat Incubator Upgrade Segment",
+   "id": 7001976
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryFeatureItem",
+   "name": "Incubator Segment",
+   "id": 7001977
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryUpgradeFeatureItem",
+   "name": "Nutrio Incubator Upgrade Segment",
+   "id": 7001978
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardFeatureItem",
+   "name": "Helminth Archon Shard Segment",
+   "id": 7001979
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardUpgradeFeatureItem",
+   "name": "Helminth Coalescent Segment",
+   "id": 7001980
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryItem",
+   "name": "Helminth Segment (InfestedFoundryItem)",
+   "id": 7001981
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryUpgradeFeatureItem",
+   "name": "Helminth Invigoration Segment",
+   "id": 7001982
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/JupiterNavigationFeatureItem",
+   "name": "Jupiter Nav Segment",
+   "id": 7001983
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/MarketTierOneFeatureItem",
+   "name": "Market Tier 1 Segment",
+   "id": 7001984
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/MarketTierTwoFeatureItem",
+   "name": "Market Tier 2 Segment",
+   "id": 7001985
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/MarsNavigationFeatureItem",
+   "name": "Mars Nav Segment",
+   "id": 7001986
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/MercuryNavigationFeatureItem",
+   "name": "Galleon Nav Coordinates",
+   "id": 7001987
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/ModsFeatureItem",
+   "name": "Mod Segment",
+   "id": 7001988
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/ModsFusionFeatureItem",
+   "name": "Mod Fusion Segment",
+   "id": 7001989
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/ModsTransmuteFeatureItem",
+   "name": "Mod Transmute Segment",
+   "id": 7001990
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/NeptuneNavigationFeatureItem",
+   "name": "Neptune Nav Segment",
+   "id": 7001991
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/PersonalQuartersFeatureItem",
+   "name": "Personal Quarters Segment",
+   "id": 7001992
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/PhobosNavigationFeatureItem",
+   "name": "Phobos Nav Segment",
+   "id": 7001993
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/PlutoNavigationFeatureItem",
+   "name": "Pluto Nav Segment",
+   "id": 7001994
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/SaturnNavigationFeatureItem",
+   "name": "Saturn Nav Segment",
+   "id": 7001995
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/SednaNavigationFeatureItem",
+   "name": "Sedna Nav Segment",
+   "id": 7001996
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/SocialMenuFeatureItem",
+   "name": "Comms Segment",
+   "id": 7001997
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/SolarChartFeatureItem",
+   "name": "Star Chart Segment",
+   "id": 7001998
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/UranusNavigationFeatureItem",
+   "name": "Uranus Nav Segment",
+   "id": 7001999
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/VenusNavigationFeatureItem",
+   "name": "Venus Nav Segment",
+   "id": 7002000
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/VoidProjectionFeatureItem",
+   "name": "Void Relic Segment",
+   "id": 7002001
+  }
  ]
 }

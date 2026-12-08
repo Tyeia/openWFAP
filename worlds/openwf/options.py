@@ -68,6 +68,15 @@ class ComponentBlueprints(Toggle):
     display_name = "Component Blueprints"
 
 
+class OrbiterSegments(DefaultOnToggle):
+    """
+    Add every Orbiter segment (Personal Quarters, Arsenal, the navigation segments, and so on) to the item pool.
+    Segments that a quest needs are always in the pool, whatever this option is set to.
+    """
+
+    display_name = "Orbiter Segments"
+
+
 class WarframeShare(Range):
     """
     Of the pool slots used for Warframes and weapons, the percentage given to Warframes.
@@ -118,6 +127,7 @@ class OpenWFOptions(PerGameCommonOptions):
     warframe_items: WarframeItems
     weapon_items: WeaponItems
     component_blueprints: ComponentBlueprints
+    orbiter_segments: OrbiterSegments
     warframe_share: WarframeShare
     filler_percentage: FillerPercentage
     resource_bundle_filler: ResourceBundleFiller
@@ -131,7 +141,7 @@ option_groups = [
     OptionGroup("Logic", [JunctionActivationUnlocksPrevious]),
     OptionGroup(
         "Item Pool",
-        [WarframeItems, WeaponItems, ComponentBlueprints, WarframeShare, FillerPercentage, ResourceBundleFiller, EndoBundleFiller, SyndicateMedallionFiller],
+        [WarframeItems, WeaponItems, ComponentBlueprints, OrbiterSegments, WarframeShare, FillerPercentage, ResourceBundleFiller, EndoBundleFiller, SyndicateMedallionFiller],
     ),
     OptionGroup("Multiworld", [DeathLink]),
 ]

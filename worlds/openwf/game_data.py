@@ -57,6 +57,7 @@ class Quest(NamedTuple):
     name: str
     prerequisites: tuple[str, ...]
     requires_planets: tuple[str, ...]
+    requires_segments: tuple[str, ...]  # names of Orbiter segment items needed to start the quest
     access_item: str
     access_id: int
 
@@ -119,11 +120,13 @@ FRAMES: list[Gear] = [_gear(f) for f in _items_raw["frames"]]
 WEAPONS: list[Gear] = [_gear(w) for w in _items_raw["weapons"]]
 
 QUESTS: dict[str, Quest] = {
-    q["name"]: Quest(q["key"], q["name"], tuple(q["prerequisites"]), tuple(q["requires_planets"]), q["access_item"], q["access_id"])
+    q["name"]: Quest(q["key"], q["name"], tuple(q["prerequisites"]), tuple(q["requires_planets"]), tuple(q["requires_segments"]), q["access_item"], q["access_id"])
     for q in _quests_raw
 }
 
 FILLER: dict[str, tuple[str, int]] = {f["key"]: (f["name"], f["id"]) for f in _items_raw["filler"]}
+
+SEGMENTS: dict[str, tuple[int, str]] = {s["name"]: (s["id"], s["key"]) for s in _items_raw["segments"]}
 
 MEDALLION_BUNDLES: dict[str, int] = {b["name"]: b["id"] for b in _items_raw["medallion_bundles"]}
 

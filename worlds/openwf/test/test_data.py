@@ -24,3 +24,8 @@ class TestStaticData(unittest.TestCase):
     def test_world_registers_all_names(self) -> None:
         self.assertEqual(OpenWFWorld.item_name_to_id, items.ITEM_NAME_TO_ID)
         self.assertEqual(OpenWFWorld.location_name_to_id, locations.LOCATION_NAME_TO_ID)
+
+    def test_quest_planets_are_real_regions(self) -> None:
+        for quest in game_data.QUESTS.values():
+            for region in quest.requires_planets:
+                self.assertIn(region, game_data.REGION_NAMES, f"{quest.name}: unknown region '{region}'")

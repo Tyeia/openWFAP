@@ -21,6 +21,7 @@ ITEM_GROUPS: dict[str, set[str]] = {
     "Blueprints": set(),
     "Filler": set(),
     "Syndicate Medallion Bundles": set(),
+    "Orbiter Segments": set(),
 }
 
 
@@ -55,6 +56,15 @@ for _filler_name, _filler_id in game_data.FILLER.values():
     _register(_filler_name, _filler_id, ItemClassification.filler, "Filler")
 
 
+# Segments that a quest needs are progression items; the rest are merely useful.
+_LOGIC_SEGMENTS = {name for quest in game_data.QUESTS.values() for name in quest.requires_segments}
+for _segment_name, (_segment_id, _segment_key) in game_data.SEGMENTS.items():
+    _register(
+        _segment_name,
+        _segment_id,
+        ItemClassification.progression if _segment_name in _LOGIC_SEGMENTS else ItemClassification.useful,
+        "Orbiter Segments",
+    )
 for _bundle_name, _bundle_id in game_data.MEDALLION_BUNDLES.items():
     _register(_bundle_name, _bundle_id, ItemClassification.filler, "Syndicate Medallion Bundles")
     ITEM_GROUPS["Filler"].add(_bundle_name)
@@ -90,7 +100,9 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
     every quest that gates a node (with their prerequisites)."""
     names = [p.junction_item for p in game_data.PLANETS.values() if p.junction_item is not None]
     for quest_name in world.gating_quests:
-        names.append(game_data.QUESTS[quest_name].access_item)
+        quest = game_data.QUESTS[quest_name]
+        names.append(quest.access_item)
+        names += [segment for segment in quest.requires_segments if segment not in names]
     return names
 
 
@@ -123,6 +135,14 @@ def create_all_items(world: OpenWFWorld) -> None:
 
     itempool = [world.create_item(name) for name in required]
     remaining = unfilled - len(required)
+
+    # Orbiter segments: all of them if they fit (random ones otherwise), before Warframes and weapons.
+    if world.options.orbiter_segments:
+        segments = [name for name in game_data.SEGMENTS if name not in required]
+        world.random.shuffle(segments)
+        segments = segments[:remaining]
+        itempool += [world.create_item(name) for name in segments]
+        remaining -= len(segments)
 
     gear_budget = remaining - round(remaining * world.options.filler_percentage / 100)
     frames_on, weapons_on = bool(world.options.warframe_items), bool(world.options.weapon_items)

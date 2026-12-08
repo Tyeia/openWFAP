@@ -1,7 +1,12 @@
+import unittest
+from unittest import mock
+
 from BaseClasses import CollectionState
+from test.general import setup_multiworld
 
 from . import bases
 from .. import game_data
+from ..world import OpenWFWorld
 
 
 class TestAreas(bases.OpenWFTestBase):
@@ -73,3 +78,27 @@ class TestAreas(bases.OpenWFTestBase):
         for node in game_data.NODES:
             for quest in node.quest_reqs:
                 self.assertIn(game_data.QUESTS[quest].access_item, names)
+
+
+class TestQuestPlanets(unittest.TestCase):
+    """requires_planets lists the places a quest sends you to. Anything that depends on the quest needs them too."""
+
+    def test_planets_needed_during_a_quest_gate_what_depends_on_it(self) -> None:
+        node = next(n for n in game_data.NODES if n.name == "Lua: Plato")
+        quest_name = node.quest_reqs[0]
+        patched = game_data.QUESTS[quest_name]._replace(requires_planets=("Venus",))
+        with mock.patch.dict(game_data.QUESTS, {quest_name: patched}):
+            multiworld = setup_multiworld(OpenWFWorld)
+            venus_item = game_data.PLANETS["Venus"].junction_item
+
+            def state_without(*excluded: str) -> CollectionState:
+                state = CollectionState(multiworld)
+                for item in multiworld.itempool:
+                    if item.name not in excluded:
+                        state.collect(item, prevent_sweep=True)
+                return state
+
+            self.assertTrue(state_without().can_reach_location("Lua: Plato", 1))
+            without_venus = state_without(venus_item)
+            self.assertTrue(without_venus.can_reach_region("Lua", 1))
+            self.assertFalse(without_venus.can_reach_location("Lua: Plato", 1))

@@ -1,5 +1,6 @@
 import unittest
 
+from BaseClasses import CollectionState
 from Options import OptionError
 from test.general import setup_multiworld
 
@@ -55,6 +56,7 @@ class TestFillerOnly(bases.OpenWFTestBase):
     options = {
         "warframe_items": False,
         "weapon_items": False,
+        "orbiter_segments": False,
         "endo_bundle_filler": False,
         "syndicate_medallion_filler": False,
     }
@@ -73,6 +75,7 @@ class TestMedallionFillerOnly(bases.OpenWFTestBase):
     options = {
         "warframe_items": False,
         "weapon_items": False,
+        "orbiter_segments": False,
         "resource_bundle_filler": False,
         "endo_bundle_filler": False,
         "filler_percentage": 100,
@@ -93,13 +96,52 @@ class TestMedallionFillerOnly(bases.OpenWFTestBase):
 class TestMedallionsOffByDefaultMix(bases.OpenWFTestBase):
     """With every filler kind on, all three kinds appear in a default-sized pool."""
 
-    options = {"warframe_items": False, "weapon_items": False, "filler_percentage": 100}
+    options = {"warframe_items": False, "weapon_items": False, "orbiter_segments": False, "filler_percentage": 100}
 
     def test_all_kinds_present(self) -> None:
         names = {item.name for item in self.multiworld.itempool}
         self.assertTrue(names & set(game_data.MEDALLION_BUNDLES))
         self.assertIn(game_data.FILLER["resource_small"][0], names)
         self.assertIn(game_data.FILLER["endo_small"][0], names)
+
+
+class TestOrbiterSegments(bases.OpenWFTestBase):
+    def test_every_segment_is_in_the_pool(self) -> None:
+        names = {item.name for item in self.multiworld.itempool}
+        self.assertTrue(game_data.SEGMENTS)
+        self.assertEqual(set(game_data.SEGMENTS) - names, set())
+
+
+class TestOrbiterSegmentsOff(bases.OpenWFTestBase):
+    options = {"orbiter_segments": False}
+
+    def test_no_segments_unless_a_quest_needs_them(self) -> None:
+        needed = {s for q in self.world.gating_quests for s in game_data.QUESTS[q].requires_segments}
+        in_pool = {item.name for item in self.multiworld.itempool} & set(game_data.SEGMENTS)
+        self.assertEqual(in_pool, needed)
+
+
+class TestQuestNeedingASegment(bases.OpenWFTestBase):
+    """Apostasy Prologue needs the Personal Quarters Segment. It is in the pool and required even with segments off."""
+
+    options = {"goal_quest": sorted(game_data.QUESTS).index("Apostasy Prologue"), "orbiter_segments": False}
+
+    def test_segment_is_required_for_the_goal(self) -> None:
+        self.assertEqual(game_data.QUESTS["Apostasy Prologue"].requires_segments, ("Personal Quarters Segment",))
+        names = {item.name for item in self.multiworld.itempool}
+        self.assertIn("Personal Quarters Segment", names)
+        state = CollectionState(self.multiworld)
+        for item in self.multiworld.itempool:
+            if item.name != "Personal Quarters Segment":
+                state.collect(item, prevent_sweep=True)
+        state.sweep_for_advancements()
+        self.assertFalse(self.multiworld.can_beat_game(state))
+        state.collect(self.get_item_by_name("Personal Quarters Segment"))
+        state.sweep_for_advancements()
+        self.assertTrue(self.multiworld.can_beat_game(state))
+
+    def test_segment_is_progression(self) -> None:
+        self.assertTrue(self.get_item_by_name("Personal Quarters Segment").advancement)
 
 
 class TestEveryQuestAsGoal(unittest.TestCase):

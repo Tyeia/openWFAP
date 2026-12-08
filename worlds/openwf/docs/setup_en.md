@@ -13,5 +13,9 @@
 
 ## Notes
 
-Quest prerequisites are not part of the public game data. They are listed in `data/quests.json` inside the world,
-under `prerequisites` and `requires_planets`. Fill them in to make quest goals depend on other quests and planets.
+Quest prerequisites are not part of the public game data. They are listed in `data/quests.json` inside the world:
+
+- `prerequisites`: names of quests that must be completed first (exactly as in the `name` field).
+- `requires_planets`: planets or areas (see `data/planets.json` and `data/areas.json`) you have to reach to complete the
+  quest. Anything that depends on the quest, such as quest-gated nodes, needs them too.
+- `requires_segments`: names of Orbiter segment items needed to start the quest.
