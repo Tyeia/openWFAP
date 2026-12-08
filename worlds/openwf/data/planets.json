@@ -1,0 +1,86 @@
+[
+ {
+  "name": "Mercury",
+  "host": "Venus",
+  "junction_key": "VenusToMercuryJunction",
+  "system_index": 0
+ },
+ {
+  "name": "Venus",
+  "host": "Earth",
+  "junction_key": "EarthToVenusJunction",
+  "system_index": 1
+ },
+ {
+  "name": "Earth",
+  "host": null,
+  "junction_key": null,
+  "system_index": 2
+ },
+ {
+  "name": "Mars",
+  "host": "Earth",
+  "junction_key": "EarthToMarsJunction",
+  "system_index": 3
+ },
+ {
+  "name": "Jupiter",
+  "host": "Ceres",
+  "junction_key": "CeresToJupiterJunction",
+  "system_index": 4
+ },
+ {
+  "name": "Saturn",
+  "host": "Jupiter",
+  "junction_key": "JupiterToSaturnJunction",
+  "system_index": 5
+ },
+ {
+  "name": "Uranus",
+  "host": "Saturn",
+  "junction_key": "SaturnToUranusJunction",
+  "system_index": 6
+ },
+ {
+  "name": "Neptune",
+  "host": "Uranus",
+  "junction_key": "UranusToNeptuneJunction",
+  "system_index": 7
+ },
+ {
+  "name": "Pluto",
+  "host": "Neptune",
+  "junction_key": "NeptuneToPlutoJunction",
+  "system_index": 8
+ },
+ {
+  "name": "Ceres",
+  "host": "Mars",
+  "junction_key": "MarsToCeresJunction",
+  "system_index": 9
+ },
+ {
+  "name": "Eris",
+  "host": "Pluto",
+  "junction_key": "PlutoToErisJunction",
+  "system_index": 10
+ },
+ {
+  "name": "Sedna",
+  "host": "Eris",
+  "junction_key": "ErisToSednaJunction",
+  "system_index": 11
+ },
+ {
+  "name": "Europa",
+  "host": "Jupiter",
+  "junction_key": "JupiterToEuropaJunction",
+  "system_index": 12
+ },
+ {
+  "name": "Phobos",
+  "host": "Mars",
+  "junction_key": "MarsToPhobosJunction",
+  "system_index": 15
+ }
+]

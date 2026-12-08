@@ -1,0 +1,26 @@
+import unittest
+
+from .. import game_data, items, locations
+from ..world import OpenWFWorld
+
+
+class TestStaticData(unittest.TestCase):
+    def test_ids_unique(self) -> None:
+        self.assertEqual(len(items.ITEM_NAME_TO_ID), len(set(items.ITEM_NAME_TO_ID.values())))
+        self.assertEqual(len(locations.LOCATION_NAME_TO_ID), len(set(locations.LOCATION_NAME_TO_ID.values())))
+
+    def test_start_planet_is_the_only_unhosted_planet(self) -> None:
+        unhosted = [p.name for p in game_data.PLANETS.values() if p.host is None]
+        self.assertEqual(unhosted, [game_data.START_PLANET])
+
+    def test_every_planet_has_nodes(self) -> None:
+        for planet, nodes in game_data.NODES_BY_PLANET.items():
+            self.assertTrue(nodes, f"{planet} has no nodes")
+
+    def test_quest_prerequisites_resolve(self) -> None:
+        for name in game_data.QUESTS:
+            game_data.required_quests(name)
+
+    def test_world_registers_all_names(self) -> None:
+        self.assertEqual(OpenWFWorld.item_name_to_id, items.ITEM_NAME_TO_ID)
+        self.assertEqual(OpenWFWorld.location_name_to_id, locations.LOCATION_NAME_TO_ID)

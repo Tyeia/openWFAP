@@ -1,0 +1,135 @@
+"""Static game data (starchart, gear, quests) loaded from the generated JSON files in ./data."""
+from __future__ import annotations
+
+import json
+import pkgutil
+import re
+from typing import Any, NamedTuple
+
+
+def _load(name: str) -> Any:
+    raw = pkgutil.get_data(__package__, f"data/{name}")
+    if raw is None:
+        raise FileNotFoundError(f"OpenWF data file missing: data/{name}")
+    return json.loads(raw.decode("utf-8"))
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", text.lower().replace("'", "").replace("’", "")).strip("_")
+
+
+class Planet(NamedTuple):
+    name: str
+    host: str | None  # the planet whose junction leads here; None for the starting planet
+    junction_item: str | None  # name of the junction activation item, None for the starting planet
+
+
+class Node(NamedTuple):
+    name: str  # full location name, e.g. "Earth: Lith"
+    id: int
+    planet: str
+    key: str  # SolNode key as used by SpaceNinjaServer
+    mission_type: str
+    mastery_req: int
+
+
+class Gear(NamedTuple):
+    key: str
+    name: str
+    id: int
+    category: str  # "Warframe", or the weapon category
+    blueprint: tuple[str, int]  # (item name, id) of the main blueprint
+    parts: tuple[tuple[str, int], ...]  # (item name, id) of each component blueprint
+
+
+class Quest(NamedTuple):
+    key: str
+    name: str
+    prerequisites: tuple[str, ...]
+    requires_planets: tuple[str, ...]
+    access_item: str
+    access_id: int
+
+
+START_PLANET = "Earth"
+
+_planets_raw = _load("planets.json")
+_nodes_raw = _load("nodes.json")
+_items_raw = _load("items.json")
+_quests_raw = _load("quests.json")
+
+EXPORT_VERSION: str = _items_raw["export_version"]
+
+_junction_items = {j["planet"]: (j["name"], j["id"]) for j in _items_raw["junctions"]}
+
+PLANETS: dict[str, Planet] = {
+    p["name"]: Planet(p["name"], p["host"], _junction_items[p["name"]][0] if p["name"] in _junction_items else None)
+    for p in _planets_raw
+}
+
+NODES: list[Node] = [
+    Node(f"{n['planet']}: {n['name']}", n["id"], n["planet"], n["key"], n["mission_type"], n["mastery_req"])
+    for n in _nodes_raw
+]
+
+NODES_BY_PLANET: dict[str, list[Node]] = {name: [] for name in PLANETS}
+for _node in NODES:
+    NODES_BY_PLANET[_node.planet].append(_node)
+
+
+def _gear(raw: dict[str, Any]) -> Gear:
+    return Gear(
+        raw["key"],
+        raw["name"],
+        raw["id"],
+        raw.get("category", "Warframe"),
+        (raw["blueprint"]["name"], raw["blueprint"]["id"]),
+        tuple((p["name"], p["id"]) for p in raw["parts"]),
+    )
+
+
+FRAMES: list[Gear] = [_gear(f) for f in _items_raw["frames"]]
+WEAPONS: list[Gear] = [_gear(w) for w in _items_raw["weapons"]]
+
+QUESTS: dict[str, Quest] = {
+    q["name"]: Quest(q["key"], q["name"], tuple(q["prerequisites"]), tuple(q["requires_planets"]), q["access_item"], q["access_id"])
+    for q in _quests_raw
+}
+
+FILLER: dict[str, tuple[str, int]] = {f["key"]: (f["name"], f["id"]) for f in _items_raw["filler"]}
+
+MEDALLION_BUNDLES: dict[str, int] = {b["name"]: b["id"] for b in _items_raw["medallion_bundles"]}
+
+JUNCTION_ITEM_IDS: dict[str, int] = {name: item_id for name, item_id in _junction_items.values()}
+
+
+def descendants(planet: str) -> list[str]:
+    """All planets that are (transitively) reached through `planet`'s junction chain, excluding `planet` itself."""
+    result: list[str] = []
+    frontier = [planet]
+    while frontier:
+        current = frontier.pop()
+        for other in PLANETS.values():
+            if other.host == current:
+                result.append(other.name)
+                frontier.append(other.name)
+    return sorted(result)
+
+
+def required_quests(goal_quest: str) -> list[str]:
+    """The goal quest plus all of its prerequisites (transitively), prerequisites first."""
+    ordered: list[str] = []
+
+    def visit(name: str, stack: tuple[str, ...]) -> None:
+        if name in ordered:
+            return
+        if name in stack:
+            raise ValueError(f"Quest prerequisite cycle: {' -> '.join(stack + (name,))}")
+        if name not in QUESTS:
+            raise KeyError(f"Unknown quest '{name}' in quests.json")
+        for prereq in QUESTS[name].prerequisites:
+            visit(prereq, stack + (name,))
+        ordered.append(name)
+
+    visit(goal_quest, ())
+    return ordered

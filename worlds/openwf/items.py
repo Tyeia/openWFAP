@@ -1,0 +1,148 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from BaseClasses import Item, ItemClassification
+from Options import OptionError
+
+from . import game_data
+
+if TYPE_CHECKING:
+    from .world import OpenWFWorld
+
+ITEM_NAME_TO_ID: dict[str, int] = {}
+DEFAULT_CLASSIFICATION: dict[str, ItemClassification] = {}
+
+ITEM_GROUPS: dict[str, set[str]] = {
+    "Junction Activations": set(),
+    "Quest Access": set(),
+    "Warframes": set(),
+    "Weapons": set(),
+    "Blueprints": set(),
+    "Filler": set(),
+    "Syndicate Medallion Bundles": set(),
+}
+
+
+def _register(name: str, item_id: int, classification: ItemClassification, group: str) -> None:
+    if name in ITEM_NAME_TO_ID:
+        # Shared component blueprints are listed under several items; anything else is a data error.
+        if ITEM_NAME_TO_ID[name] != item_id or group != "Blueprints":
+            raise ValueError(f"Duplicate OpenWF item name: {name}")
+        return
+    ITEM_NAME_TO_ID[name] = item_id
+    DEFAULT_CLASSIFICATION[name] = classification
+    ITEM_GROUPS[group].add(name)
+
+
+for _planet in game_data.PLANETS.values():
+    if _planet.junction_item is not None:
+        _register(
+            _planet.junction_item,
+            game_data.JUNCTION_ITEM_IDS[_planet.junction_item],
+            ItemClassification.progression,
+            "Junction Activations",
+        )
+for _quest in game_data.QUESTS.values():
+    _register(_quest.access_item, _quest.access_id, ItemClassification.progression, "Quest Access")
+for _gear_list, _group in ((game_data.FRAMES, "Warframes"), (game_data.WEAPONS, "Weapons")):
+    for _gear in _gear_list:
+        _register(_gear.name, _gear.id, ItemClassification.useful, _group)
+        _register(_gear.blueprint[0], _gear.blueprint[1], ItemClassification.useful, "Blueprints")
+        for _part_name, _part_id in _gear.parts:
+            _register(_part_name, _part_id, ItemClassification.useful, "Blueprints")
+for _filler_name, _filler_id in game_data.FILLER.values():
+    _register(_filler_name, _filler_id, ItemClassification.filler, "Filler")
+
+
+for _bundle_name, _bundle_id in game_data.MEDALLION_BUNDLES.items():
+    _register(_bundle_name, _bundle_id, ItemClassification.filler, "Syndicate Medallion Bundles")
+    ITEM_GROUPS["Filler"].add(_bundle_name)
+
+
+class OpenWFItem(Item):
+    game = "OpenWF"
+
+
+def create_item_with_correct_classification(world: OpenWFWorld, name: str) -> OpenWFItem:
+    return OpenWFItem(name, DEFAULT_CLASSIFICATION[name], ITEM_NAME_TO_ID[name], world.player)
+
+
+def enabled_filler_categories(world: OpenWFWorld) -> list[list[str]]:
+    """Each enabled kind of filler as a list of names. Small bundles are weighted three times as heavily as large ones."""
+    categories: list[list[str]] = []
+    if world.options.resource_bundle_filler:
+        categories.append([game_data.FILLER["resource_small"][0]] * 3 + [game_data.FILLER["resource_large"][0]])
+    if world.options.endo_bundle_filler:
+        categories.append([game_data.FILLER["endo_small"][0]] * 3 + [game_data.FILLER["endo_large"][0]])
+    if world.options.syndicate_medallion_filler and game_data.MEDALLION_BUNDLES:
+        categories.append(sorted(game_data.MEDALLION_BUNDLES))
+    return categories
+
+
+def get_random_filler_item_name(world: OpenWFWorld) -> str:
+    # Pick the kind first so that the many syndicate bundles do not crowd out resources and Endo.
+    return world.random.choice(world.random.choice(enabled_filler_categories(world)))
+
+
+def required_item_names(world: OpenWFWorld) -> list[str]:
+    """Items that logic depends on: every junction activation plus the access items of the goal quest chain."""
+    names = [p.junction_item for p in game_data.PLANETS.values() if p.junction_item is not None]
+    for quest_name in world.goal_quest_chain:
+        names.append(game_data.QUESTS[quest_name].access_item)
+    return names
+
+
+def _packages(world: OpenWFWorld, gear_list: list[game_data.Gear]) -> list[list[str]]:
+    """Randomly ordered bundles of items: the finished item, plus its blueprints when those are enabled."""
+    packages = []
+    for gear in gear_list:
+        package = [gear.name]
+        if world.options.component_blueprints:
+            package.append(gear.blueprint[0])
+            package += [part_name for part_name, _ in gear.parts]
+        packages.append(package)
+    world.random.shuffle(packages)
+    return packages
+
+
+def _take(packages: list[list[str]], budget: int) -> list[str]:
+    chosen: list[str] = []
+    for package in packages:
+        if len(chosen) + len(package) <= budget:
+            chosen += package
+    return chosen
+
+
+def create_all_items(world: OpenWFWorld) -> None:
+    unfilled = len(world.multiworld.get_unfilled_locations(world.player))
+    required = required_item_names(world)
+    if len(required) > unfilled:
+        raise OptionError(f"OpenWF: {world.player_name} has {unfilled} locations but {len(required)} required items.")
+
+    itempool = [world.create_item(name) for name in required]
+    remaining = unfilled - len(required)
+
+    gear_budget = remaining - round(remaining * world.options.filler_percentage / 100)
+    frames_on, weapons_on = bool(world.options.warframe_items), bool(world.options.weapon_items)
+    if frames_on and weapons_on:
+        frame_budget = round(gear_budget * world.options.warframe_share / 100)
+        weapon_budget = gear_budget - frame_budget
+    else:
+        frame_budget = gear_budget if frames_on else 0
+        weapon_budget = gear_budget if weapons_on else 0
+
+    chosen: list[str] = []
+    if frame_budget:
+        chosen += _take(_packages(world, game_data.FRAMES), frame_budget)
+    if weapon_budget:
+        chosen += _take(_packages(world, game_data.WEAPONS), weapon_budget)
+    itempool += [world.create_item(name) for name in chosen]
+
+    # Everything left over (reserved filler plus any unused gear budget) is filler.
+    if not enabled_filler_categories(world):
+        raise OptionError(
+            "OpenWF: at least one of Resource Bundle Filler, Endo Bundle Filler and Syndicate Medallion Filler must be enabled."
+        )
+    itempool += [world.create_filler() for _ in range(unfilled - len(itempool))]
+    world.multiworld.itempool += itempool
