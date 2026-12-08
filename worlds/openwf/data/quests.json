@@ -35,7 +35,7 @@
   "key": "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain",
   "name": "Chains of Harrow",
   "prerequisites": ["The War Within"],
-  "requires_planets": ["Earth", "Pluto", "Mars", "Uranus", "Europa"],
+  "requires_planets": ["Earth", "Pluto", "Deimos", "Uranus", "Void (Tiwaz)"],
   "access_item": "Chains of Harrow Quest Access",
   "access_id": 7001904
  },
@@ -59,7 +59,7 @@
   "key": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
   "name": "Heart of Deimos",
   "prerequisites": [],
-  "requires_planets": ["Mars", "Mars"],
+  "requires_planets": ["Mars", "Deimos"],
   "access_item": "Heart of Deimos Quest Access",
   "access_id": 7001907
  },
@@ -331,7 +331,7 @@
   "key": "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain",
   "name": "Whispers in the Walls",
   "prerequisites": ["Heart of Deimos", "The New War"],
-  "requires_planets": ["Mars"],
+  "requires_planets": ["Deimos"],
   "access_item": "Whispers in the Walls Quest Access",
   "access_id": 7001941
  }
