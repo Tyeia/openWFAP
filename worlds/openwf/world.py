@@ -7,7 +7,7 @@ from typing import Any, ClassVar
 
 from worlds.AutoWorld import World
 
-from . import game_data, items, locations, regions, rules, server_config, web_world
+from . import game_data, items, locations, patch, regions, rules, server_config, web_world
 from . import options as openwf_options
 from .world_settings import OpenWFSettings
 
@@ -108,12 +108,56 @@ class OpenWFWorld(World):
         return items.get_random_filler_item_name(self)
 
     def generate_output(self, output_directory: str) -> None:
-        """Writes the SpaceNinjaServer config.json for this slot next to the other output files."""
+        """Writes the .apopenwf patch file that the SpaceNinjaServer uses to play this slot."""
         sns_path = str(self.settings.sns_path) if self.settings.sns_path else None
-        base, source = server_config.load_base_config(sns_path)
+        base, _source = server_config.load_base_config(sns_path)
         config = server_config.build_config(base, server_config.build_overrides(self), self.player_name)
-        path = Path(output_directory) / f"{self.multiworld.get_out_file_name_base(self.player)}_config.json"
-        path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+
+        player_names = self.multiworld.player_name
+        received: dict[int, dict[str, Any]] = {}
+        locations: dict[int, dict[str, Any]] = {}
+        for location in self.multiworld.get_locations(self.player):
+            if location.address is None:
+                continue
+            item = location.item
+            assert item is not None
+            locations[location.address] = {
+                "name": location.name,
+                "trigger": game_data.LOCATION_TRIGGERS[location.name],
+                "item": {
+                    "name": item.name,
+                    "player": player_names[item.player],
+                    "game": item.game,
+                    "classification": int(item.classification),
+                },
+            }
+        for location in self.multiworld.get_filled_locations():
+            item = location.item
+            if item is not None and item.player == self.player and item.code is not None:
+                received[item.code] = {"name": item.name, "grant": game_data.ITEM_GRANTS[item.name]}
+        for item in self.multiworld.precollected_items[self.player]:
+            if item.code is not None:
+                received[item.code] = {"name": item.name, "grant": game_data.ITEM_GRANTS[item.name]}
+
+        slot = {
+            "format": patch.PATCH_FORMAT_VERSION,
+            "game": self.game,
+            "world_version": "0.1.0",
+            "seed_name": self.multiworld.seed_name,
+            "player": self.player,
+            "slot_name": self.player_name,
+            "slot_data": self.fill_slot_data(),
+        }
+        files = {
+            "config.json": json.dumps(config, indent=2) + "\n",
+            "slot.json": json.dumps(slot, indent=1) + "\n",
+            "items.json": json.dumps(received, indent=1) + "\n",
+            "locations.json": json.dumps(locations, indent=1) + "\n",
+        }
+        out_path = Path(output_directory) / f"{self.multiworld.get_out_file_name_base(self.player)}{patch.OpenWFPatch.patch_file_ending}"
+        patch.OpenWFPatch(
+            path=str(out_path), player=self.player, player_name=self.player_name, files=files
+        ).write()
 
     def fill_slot_data(self) -> Mapping[str, Any]:
         slot_data: dict[str, Any] = self.options.as_dict(*SLOT_OPTION_NAMES)

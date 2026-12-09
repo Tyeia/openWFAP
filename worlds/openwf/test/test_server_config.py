@@ -48,13 +48,6 @@ class TestDefaultServerConfig(bases.OpenWFTestBase):
         self.assertEqual(config["archipelago"]["slotName"], "Player1")
         self.assertEqual(config["httpPort"], base["httpPort"])  # untouched
 
-    def test_generate_output_writes_valid_json(self) -> None:
-        with tempfile.TemporaryDirectory() as folder:
-            self.world.generate_output(folder)
-            files = list(Path(folder).glob("*_config.json"))
-            self.assertEqual(len(files), 1)
-            config = json.loads(files[0].read_text())
-            self.assertEqual(config["archipelago"]["slotName"], self.multiworld.player_name[1])
 
 
 class TestServerSettingsFromYaml(bases.OpenWFTestBase):

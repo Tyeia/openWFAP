@@ -11,17 +11,22 @@
 2. Place it in the `custom_worlds` folder of your Archipelago installation (or double-click it).
 3. Generate a YAML with the Options Creator and run your multiworld.
 
-## Server settings
+## The patch file
 
-Generation also writes a SpaceNinjaServer `config.json` for each OpenWF slot, named like
-`AP_<seed>_P<slot>_<name>_config.json`, into the generated archive. It starts from SNS's own `config-vanilla.json` and
-applies the **Server Settings** from your YAML (skip tutorial, disable the web UI, boosts, and any other setting
-through `server_config_overrides` with dotted keys). It also fills in the `archipelago` block with your slot name. You
-still need to add the room's address (and password) to it.
+Generation writes a patch file for each OpenWF slot, `AP_<seed>_P<slot>_<name>.apopenwf`, into the generated archive.
+It is to the server what a ROM patch is to an emulator: SpaceNinjaServer reads it to learn how to play your slot. It is a
+zip with:
 
-Copy that file to your SNS folder as `config.json`, or merge it into your own. If you would rather not overwrite your
-own `config.json`, the same changes (only the changes) are in the slot data, so the Archipelago integration in
-SpaceNinjaServer can apply them when it connects.
+- `config.json`: the SpaceNinjaServer config for your slot. It starts from SNS's own `config-vanilla.json`, applies the
+  **Server Settings** from your YAML (skip tutorial, disable the web UI, boosts, and any other setting through
+  `server_config_overrides` with dotted keys), and fills in the `archipelago` block with your slot name. You still need to
+  add the room's address (and password).
+- `slot.json`: your slot name, the seed, and the slot data.
+- `items.json`: every item your slot can receive, and what to do with each (unlock a junction, give an item, ...).
+- `locations.json`: every location in your slot, which game event completes it, and what is in it.
+
+The file contains where items are, as ROM patches for other games do, so do not open it before you play if you want to
+avoid spoilers.
 
 **Using your own SNS version as the base:** in `host.yaml` (the Archipelago generator's settings), set
 

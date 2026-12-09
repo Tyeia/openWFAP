@@ -204,3 +204,59 @@ def required_quests(goal_quest: str) -> list[str]:
 
     visit(goal_quest, ())
     return ordered
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# What the server needs to know about each item and location. These go into the .apopenwf patch file, so that the
+# server never has to ship this world's data itself.
+
+def _build_grants() -> dict[str, dict[str, Any]]:
+    grants: dict[str, dict[str, Any]] = {}
+    for planet in PLANETS.values():
+        if planet.junction_item is not None:
+            grants[planet.junction_item] = {"kind": "junction", "planet": planet.name}
+    for quest in QUESTS.values():
+        grants[quest.access_item] = {"kind": "quest_access", "quest": quest.key}
+    for raw_list in (_items_raw["frames"], _items_raw["weapons"]):
+        for raw in raw_list:
+            grants[raw["name"]] = {"kind": "item", "type": raw["key"], "category": raw.get("category", "Warframe")}
+            grants[raw["blueprint"]["name"]] = {"kind": "item", "type": raw["blueprint"]["key"]}
+            for part in raw["parts"]:
+                grants[part["name"]] = {"kind": "item", "type": part["key"]}
+    for segment in _items_raw["segments"]:
+        grants[segment["name"]] = {"kind": "ship_feature", "type": segment["key"]}
+    for bundle in _items_raw["medallion_bundles"]:
+        grants[bundle["name"]] = {
+            "kind": "medallion_bundle",
+            "syndicate": bundle["syndicate"],
+            "types": bundle["medallion_types"],
+        }
+    for filler in _items_raw["filler"]:
+        grants[filler["name"]] = {"kind": "filler", "filler": filler["key"]}
+    for reward_item in _items_raw["quest_reward_items"]:
+        grants[reward_item["name"]] = {"kind": "item", "type": reward_item["key"]}
+    return grants
+
+
+def _build_triggers() -> dict[str, dict[str, Any]]:
+    triggers: dict[str, dict[str, Any]] = {}
+    for node in NODES:
+        triggers[node.name] = {"kind": "node", "node": node.key, "region": node.region}
+    for reward in QUEST_REWARDS:
+        triggers[reward.name] = {
+            "kind": "quest_reward",
+            "quest": QUESTS[reward.quest].key,
+            "type": reward.item_type,
+            "trigger": reward.trigger,
+        }
+    for unlock in QUEST_UNLOCKS:
+        triggers[unlock.name] = {
+            "kind": "quest_unlock",
+            "target": QUESTS[unlock.target].key,
+            "sources": [QUESTS[source].key for source in unlock.sources],
+        }
+    return triggers
+
+
+ITEM_GRANTS: dict[str, dict[str, Any]] = _build_grants()
+LOCATION_TRIGGERS: dict[str, dict[str, Any]] = _build_triggers()
