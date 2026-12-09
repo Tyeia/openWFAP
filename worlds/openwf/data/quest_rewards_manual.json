@@ -1,0 +1,11 @@
+{
+ "_comment": "Hand-maintained. Rewards and unlock rules that the public export does not contain but SpaceNinjaServer implements in code (src/services/questService.ts). Preserved by generate_data.py, which never writes this file. Quests are given by name.",
+ "rewards": [
+  {"quest": "The Second Dream", "item_type": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoSmallSword", "trigger": "completion"},
+  {"quest": "The Second Dream", "item_type": "/Lotus/Upgrades/Skins/Sigils/ScarSigil", "trigger": "completion"}
+ ],
+ "unlocks": [
+  {"target": "Whispers in the Walls", "sources": ["The New War", "Heart of Deimos"]},
+  {"target": "The Hex", "sources": ["The Lotus Eaters", "The Duviri Paradox"]}
+ ]
+}

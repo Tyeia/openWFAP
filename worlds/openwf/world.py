@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+import json
 from collections.abc import Mapping
+from pathlib import Path
 from typing import Any, ClassVar
 
 from worlds.AutoWorld import World
 
-from . import game_data, items, locations, regions, rules, web_world
+from . import game_data, items, locations, regions, rules, server_config, web_world
 from . import options as openwf_options
+from .world_settings import OpenWFSettings
 
 # Options that are copied into slot data. The server integration reads them, and Universal Tracker uses them to
 # regenerate the same world without the player's YAML.
@@ -18,6 +21,8 @@ SLOT_OPTION_NAMES = (
     "weapon_items",
     "component_blueprints",
     "orbiter_segments",
+    "quest_rewards",
+    "quest_unlocks",
     "death_link",
 )
 
@@ -33,6 +38,8 @@ class OpenWFWorld(World):
 
     options_dataclass = openwf_options.OpenWFOptions
     options: openwf_options.OpenWFOptions
+    settings_key = "openwf_options"
+    settings: ClassVar[OpenWFSettings]
 
     location_name_to_id = locations.LOCATION_NAME_TO_ID
     item_name_to_id = items.ITEM_NAME_TO_ID
@@ -57,12 +64,21 @@ class OpenWFWorld(World):
         quest_names = sorted(game_data.QUESTS)
         self.goal_quest = quest_names[self.options.goal_quest.value]
         self.goal_quest_chain = game_data.required_quests(self.goal_quest)
-        self.gating_quests = list(self.goal_quest_chain)
+        # Every quest that logic needs completed, with its prerequisites: the goal, quest-gated nodes, and the quests
+        # whose rewards or unlocks are locations. Their access items must be in the pool.
+        needed = [*self.goal_quest_chain]
         for node in game_data.NODES:
-            for quest_name in node.quest_reqs:
-                for name in game_data.required_quests(quest_name):
-                    if name not in self.gating_quests:
-                        self.gating_quests.append(name)
+            needed += node.quest_reqs
+        if self.options.quest_rewards:
+            needed += [reward.quest for reward in game_data.QUEST_REWARDS]
+        if self.options.quest_unlocks:
+            for unlock in game_data.QUEST_UNLOCKS:
+                needed += unlock.sources
+        self.gating_quests = []
+        for quest_name in needed:
+            for name in game_data.required_quests(quest_name):
+                if name not in self.gating_quests:
+                    self.gating_quests.append(name)
 
     def apply_slot_data(self, slot_data: Mapping[str, Any]) -> None:
         for name in SLOT_OPTION_NAMES:
@@ -91,10 +107,20 @@ class OpenWFWorld(World):
     def get_filler_item_name(self) -> str:
         return items.get_random_filler_item_name(self)
 
+    def generate_output(self, output_directory: str) -> None:
+        """Writes the SpaceNinjaServer config.json for this slot next to the other output files."""
+        sns_path = str(self.settings.sns_path) if self.settings.sns_path else None
+        base, source = server_config.load_base_config(sns_path)
+        config = server_config.build_config(base, server_config.build_overrides(self), self.player_name)
+        path = Path(output_directory) / f"{self.multiworld.get_out_file_name_base(self.player)}_config.json"
+        path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+
     def fill_slot_data(self) -> Mapping[str, Any]:
         slot_data: dict[str, Any] = self.options.as_dict(*SLOT_OPTION_NAMES)
         slot_data["goal_quest_key"] = game_data.QUESTS[self.goal_quest].key
         slot_data["required_quest_keys"] = [game_data.QUESTS[q].key for q in self.goal_quest_chain]
+        slot_data["server_config_overrides"] = server_config.build_overrides(self)
+        slot_data["slot_name"] = self.player_name
         slot_data["data_version"] = game_data.EXPORT_VERSION
         slot_data["world_version"] = "0.1.0"
         return slot_data

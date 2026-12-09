@@ -11451,5 +11451,132 @@
    "name": "Void Relic Segment",
    "id": 7002001
   }
+ ],
+ "quest_reward_items": [
+  {
+   "key": "/Lotus/Types/Gameplay/Zariman/Resources/VoidAngelItem",
+   "name": "Voidplume Pinion",
+   "id": 7002002
+  },
+  {
+   "key": "/Lotus/Types/Recipes/Weapons/BallasSwordBlueprint",
+   "name": "Paracesis Blueprint",
+   "id": 7002003
+  },
+  {
+   "key": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosHub",
+   "name": "Deimos Necralisk Scene",
+   "id": 7002004
+  },
+  {
+   "key": "/Lotus/Types/Keys/BardQuest/BardQuestSequencerBlueprint",
+   "name": "Mandachord Blueprint",
+   "id": 7002005
+  },
+  {
+   "key": "/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+   "name": "Railjack Cephalon Blueprint",
+   "id": 7002006
+  },
+  {
+   "key": "/Lotus/Types/Game/CrewShip/Ships/RailJack",
+   "name": "Railjack",
+   "id": 7002007
+  },
+  {
+   "key": "/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingBlueprint",
+   "name": "Odonata Blueprint",
+   "id": 7002008
+  },
+  {
+   "key": "/Lotus/Weapons/Tenno/Archwing/Primary/FoldingMachineGun/ArchMachineGun",
+   "name": "Imperator",
+   "id": 7002009
+  },
+  {
+   "key": "/Lotus/Weapons/Tenno/Archwing/Melee/Archsword/ArchSwordWeapon",
+   "name": "Veritux",
+   "id": 7002010
+  },
+  {
+   "key": "/Lotus/Types/Restoratives/MotorcycleSummon",
+   "name": "Atomicycle Summon",
+   "id": 7002011
+  },
+  {
+   "key": "/Lotus/Types/Keys/LimboQuest/LimboSystemsKeyBlueprint",
+   "name": "Limbo Systems Theorem Blueprint",
+   "id": 7002012
+  },
+  {
+   "key": "/Lotus/Types/Keys/LimboQuest/LimboChassisKeyBlueprint",
+   "name": "Limbo Chassis Theorem Blueprint",
+   "id": 7002013
+  },
+  {
+   "key": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint",
+   "name": "Scorched Beacon Blueprint",
+   "id": 7002014
+  },
+  {
+   "key": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint",
+   "name": "Chroma Signal Blueprint",
+   "id": 7002015
+  },
+  {
+   "key": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint",
+   "name": "Chroma Mark Blueprint",
+   "id": 7002016
+  },
+  {
+   "key": "/Lotus/Types/Recipes/WarframeRecipes/ExcaliburUmbraBlueprint",
+   "name": "Excalibur Umbra Blueprint",
+   "id": 7002017
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Rifle/WeaponElectricityDamageMod",
+   "name": "Stormbringer",
+   "id": 7002019
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Rifle/WeaponFreezeDamageMod",
+   "name": "Cryo Rounds",
+   "id": 7002020
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Warframe/AvatarHealthMaxMod",
+   "name": "Vitality",
+   "id": 7002021
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipDecos/YareliQuestComic",
+   "name": "Waverider #1",
+   "id": 7002022
+  },
+  {
+   "key": "/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint",
+   "name": "Ascaris Negator Blueprint",
+   "id": 7002023
+  },
+  {
+   "key": "/Lotus/Types/Restoratives/HoverboardSummon",
+   "name": "K-Drive Launcher",
+   "id": 7002024
+  },
+  {
+   "key": "/Lotus/Weapons/Tenno/Grimoire/TnGrimoire",
+   "name": "Grimoire",
+   "id": 7002025
+  },
+  {
+   "key": "/Lotus/Types/Gameplay/EntratiLab/Quest/GargoyleRecipeItem",
+   "name": "Jahu Gargoyle Blueprint",
+   "id": 7002026
+  },
+  {
+   "key": "/Lotus/Upgrades/Skins/Sigils/ScarSigil",
+   "name": "Scar Sigil",
+   "id": 7002028
+  }
  ]
 }

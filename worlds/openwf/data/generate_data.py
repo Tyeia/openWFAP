@@ -12,7 +12,8 @@ Output files (all written next to this script by default):
     areas.json    - groups of nodes outside the junction planets (Void branches, Deimos, Lua, ...) and how to enter them
     items.json    - frames, weapons and their component blueprints
     quests.json   - quests; `prerequisites`, `requires_planets` and `requires_segments` are hand-curated and preserved
-                    on re-runs
+                    on re-runs. `unlocked_by` is computed.
+    quest_rewards.json  - items quests give (a check each) and quest unlocks that completing quests triggers
     ids.json      - append-only registry of AP ids. Existing ids are never changed or reused.
 """
 from __future__ import annotations
@@ -432,6 +433,148 @@ def main() -> None:
     for key, name in FILLER_ITEMS:
         filler.append({"key": key, "name": unique(name, key), "id": registry.item(f"filler:{key}")})
 
+    # ---------------------------------------------------------------- quest rewards and quest unlocks
+    # Sources, in the order SpaceNinjaServer applies them: items given at chain stages (ExportKeys), the quest's
+    # completion rewards (SNS's questCompletionRewards.json when it has an entry for the quest, otherwise the export's
+    # `rewards`), and extra rewards and unlock rules that SNS implements in code (quest_rewards_manual.json).
+    completion_path = out_dir / "sns_quest_completion_rewards.json"
+    sns_completion = json.loads(completion_path.read_text(encoding="utf-8")) if completion_path.exists() else {}
+    manual_path = out_dir / "quest_rewards_manual.json"
+    manual = json.loads(manual_path.read_text(encoding="utf-8")) if manual_path.exists() else {"rewards": [], "unlocks": []}
+
+    def clean(text: str) -> str:
+        text = re.sub(r"<[^>]*>\s*", "", text)
+        return text.title() if text.isupper() else text
+
+    type_names: dict[str, str] = {}
+    for export_name in (
+        "ExportWarframes", "ExportWeapons", "ExportResources", "ExportGear", "ExportUpgrades", "ExportKeys",
+        "ExportCustoms", "ExportSentinels", "ExportFlavour", "ExportRailjackWeapons", "ExportRelics",
+    ):
+        for tkey, entry in load(export_dir, f"{export_name}.json").items():
+            if isinstance(entry, dict) and entry.get("name") in names:
+                type_names.setdefault(tkey, clean(names[entry["name"]]))
+
+    def normalize(item_type: str) -> str:
+        return item_type.replace("/Lotus/StoreItems/", "/Lotus/", 1)
+
+    def reward_name(item_type: str) -> str | None:
+        if item_type in type_names:
+            return type_names[item_type]
+        if item_type in recipes and recipes[item_type]["resultType"] in type_names:
+            return f"{type_names[recipes[item_type]['resultType']]} Blueprint"
+        return None
+
+    quest_by_key = {q["key"]: q for q in quests}
+    quest_by_name = {q["name"]: q for q in quests}
+    chains_by_dir: dict[str, list[str]] = collections.defaultdict(list)
+    for qkey in quest_by_key:
+        chains_by_dir[qkey.rsplit("/", 1)[0]].append(qkey)
+
+    def unlock_target(item_type: str) -> str | None:
+        """The quest that receiving `item_type` unlocks: a quest key chain, or the email that announces one."""
+        if item_type in quest_by_key:
+            return item_type
+        if item_type.endswith("EmailItem"):
+            same_dir = chains_by_dir.get(item_type.rsplit("/", 1)[0], [])
+            if len(same_dir) == 1:
+                return same_dir[0]
+        return None
+
+    raw_rewards: list[tuple[str, str, str]] = []  # (quest key, item type, trigger)
+    for qkey in quest_by_key:
+        chain = keys[qkey]
+        for index, stage in enumerate(chain["chainStages"]):
+            for item in stage.get("itemsToGiveWhenTriggered", []):
+                raw_rewards.append((qkey, normalize(item), f"stage:{index}"))
+        if qkey in sns_completion:
+            raw_rewards += [(qkey, entry["ItemType"], "completion") for entry in sns_completion[qkey]]
+        else:
+            for reward in chain.get("rewards") or []:
+                if reward.get("rewardType") in ("RT_STORE_ITEM", "RT_RESOURCE", "RT_RECIPE") and "itemType" in reward:
+                    raw_rewards.append((qkey, normalize(reward["itemType"]), "completion"))
+    for entry in manual["rewards"]:
+        raw_rewards.append((quest_by_name[entry["quest"]]["key"], entry["item_type"], entry["trigger"]))
+
+    unlock_sources: dict[str, dict[str, str]] = collections.defaultdict(dict)  # target key -> {source key: trigger}
+    for entry in manual["unlocks"]:
+        for source in entry["sources"]:
+            unlock_sources[quest_by_name[entry["target"]]["key"]][quest_by_name[source]["key"]] = "completion"
+
+    main_blueprints = {}
+    for gear in [*frame_out, *weapon_out]:
+        main_blueprints[gear["blueprint"]["key"]] = gear["blueprint"]["name"]
+    segment_by_key = {seg["key"]: seg["name"] for seg in segments}
+    gear_by_key = {g["key"]: g["name"] for g in [*frame_out, *weapon_out]}
+    gear_names = set(gear_by_key.values())
+
+    reward_items: list[dict] = []
+    reward_item_names: dict[str, str] = {}
+    quest_rewards: list[dict] = []
+    seen_rewards: set[tuple[str, str]] = set()
+    skipped_rewards: list[str] = []
+    location_names_used: set[str] = set()
+    for qkey, item_type, trigger in raw_rewards:
+        if (qkey, item_type) in seen_rewards:
+            continue
+        seen_rewards.add((qkey, item_type))
+        target = unlock_target(item_type)
+        if target is not None:
+            if target != qkey:
+                unlock_sources[target].setdefault(qkey, trigger)
+            continue
+        if item_type in segment_by_key:
+            item_name = segment_by_key[item_type]
+        elif item_type in main_blueprints:
+            item_name = main_blueprints[item_type]
+        elif item_type in gear_by_key:
+            item_name = gear_by_key[item_type]
+        elif reward_name(item_type) in gear_names:
+            # the same player-facing Warframe or weapon under another internal type (e.g. a quest version)
+            item_name = reward_name(item_type)
+        else:
+            if item_type not in reward_item_names:
+                base = reward_name(item_type)
+                if base is None:
+                    skipped_rewards.append(f"{quest_by_key[qkey]['name']}: {item_type.rsplit('/', 1)[-1]}")
+                    continue
+                name = unique(base, item_type)
+                reward_item_names[item_type] = name
+                reward_items.append({"key": item_type, "name": name, "id": registry.item(f"reward_item:{item_type}")})
+            item_name = reward_item_names[item_type]
+        loc_name = f"{quest_by_key[qkey]['name']}: {item_name}"
+        while loc_name in location_names_used:
+            loc_name += " (2)"
+        location_names_used.add(loc_name)
+        quest_rewards.append(
+            {
+                "id": registry.location(f"quest_reward:{qkey}:{item_type}"),
+                "name": loc_name,
+                "quest": qkey,
+                "item_type": item_type,
+                "item": item_name,
+                "trigger": trigger,
+            }
+        )
+    quest_unlocks = []
+    for target, sources in sorted(unlock_sources.items(), key=lambda kv: quest_by_key[kv[0]]["name"]):
+        quest_unlocks.append(
+            {
+                "id": registry.location(f"quest_unlock:{target}"),
+                "name": f"Quest Unlock: {quest_by_key[target]['name']}",
+                "target": target,
+                "sources": sorted(sources),
+                "triggers": {s: t for s, t in sorted(sources.items())},
+            }
+        )
+    unlocked_by = {u["target"]: [quest_by_key[s]["name"] for s in u["sources"]] for u in quest_unlocks}
+    for quest in quests:
+        quest["unlocked_by"] = unlocked_by.get(quest["key"], [])
+    dump(quest_path, quests)
+    dump(out_dir / "quest_rewards.json", {"rewards": quest_rewards, "unlocks": quest_unlocks})
+    if skipped_rewards:
+        print("Skipped rewards without a usable item name:", ", ".join(skipped_rewards))
+
     # One bundle per syndicate that has medallions. Nightwave seasons are excluded (their "medallions" are not standing
     # items players can use). The server decides the amount; `medallions` lists the item types a bundle may contain.
     medallion_bundles = []
@@ -455,6 +598,7 @@ def main() -> None:
         "filler": filler,
         "medallion_bundles": medallion_bundles,
         "segments": segments,
+        "quest_reward_items": reward_items,
     }
     dump(out_dir / "items.json", items_out)
     registry.save()

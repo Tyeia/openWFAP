@@ -1,0 +1,429 @@
+{
+ "rewards": [
+  {
+   "id": 7000235,
+   "name": "Angels of the Zariman: Voidplume Pinion",
+   "quest": "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain",
+   "item_type": "/Lotus/Types/Gameplay/Zariman/Resources/VoidAngelItem",
+   "item": "Voidplume Pinion",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000236,
+   "name": "Call of the Tempestarii: Sevagoth Blueprint",
+   "quest": "/Lotus/Types/Keys/WraithQuest/WraithQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+   "item": "Sevagoth Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000237,
+   "name": "Chains of Harrow: Harrow Blueprint",
+   "quest": "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+   "item": "Harrow Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000238,
+   "name": "Chimera Prologue: Paracesis Blueprint",
+   "quest": "/Lotus/Types/Keys/ChimeraQuest/ChimeraKeyChain",
+   "item_type": "/Lotus/Types/Recipes/Weapons/BallasSwordBlueprint",
+   "item": "Paracesis Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000239,
+   "name": "Erra: Shedu Blueprint",
+   "quest": "/Lotus/Types/Keys/NewWarIntroQuest/NewWarIntroKeyChain",
+   "item_type": "/Lotus/Types/Recipes/Weapons/SheduHeavyWeaponBlueprint",
+   "item": "Shedu Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000240,
+   "name": "Heart of Deimos: Deimos Necralisk Scene",
+   "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
+   "item_type": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosHub",
+   "item": "Deimos Necralisk Scene",
+   "trigger": "stage:9"
+  },
+  {
+   "id": 7000241,
+   "name": "Heart of Deimos: Xaku Blueprint",
+   "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+   "item": "Xaku Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000242,
+   "name": "Hidden Messages: Arsenal Segment",
+   "quest": "/Lotus/Types/Keys/MirageQuest/MirageQuestKeyChain",
+   "item_type": "/Lotus/Types/Items/ShipFeatureItems/ArsenalFeatureItem",
+   "item": "Arsenal Segment",
+   "trigger": "stage:0"
+  },
+  {
+   "id": 7000243,
+   "name": "Mask of the Revenant: Revenant Blueprint",
+   "quest": "/Lotus/Types/Keys/RevenantQuest/RevenantQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+   "item": "Revenant Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000244,
+   "name": "Octavia's Anthem: Mandachord Blueprint",
+   "quest": "/Lotus/Types/Keys/BardQuest/BardQuestKeyChain",
+   "item_type": "/Lotus/Types/Keys/BardQuest/BardQuestSequencerBlueprint",
+   "item": "Mandachord Blueprint",
+   "trigger": "stage:0"
+  },
+  {
+   "id": 7000245,
+   "name": "Octavia's Anthem: Octavia Blueprint",
+   "quest": "/Lotus/Types/Keys/BardQuest/BardQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+   "item": "Octavia Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000246,
+   "name": "Rising Tide: Railjack Cephalon Blueprint",
+   "quest": "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+   "item": "Railjack Cephalon Blueprint",
+   "trigger": "stage:0"
+  },
+  {
+   "id": 7000247,
+   "name": "Rising Tide: Railjack",
+   "quest": "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain",
+   "item_type": "/Lotus/Types/Game/CrewShip/Ships/RailJack",
+   "item": "Railjack",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000248,
+   "name": "The Archwing: Odonata Blueprint",
+   "quest": "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingBlueprint",
+   "item": "Odonata Blueprint",
+   "trigger": "stage:0"
+  },
+  {
+   "id": 7000249,
+   "name": "The Archwing: Imperator",
+   "quest": "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain",
+   "item_type": "/Lotus/Weapons/Tenno/Archwing/Primary/FoldingMachineGun/ArchMachineGun",
+   "item": "Imperator",
+   "trigger": "stage:6"
+  },
+  {
+   "id": 7000250,
+   "name": "The Archwing: Veritux",
+   "quest": "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain",
+   "item_type": "/Lotus/Weapons/Tenno/Archwing/Melee/Archsword/ArchSwordWeapon",
+   "item": "Veritux",
+   "trigger": "stage:6"
+  },
+  {
+   "id": 7000251,
+   "name": "The Deadlock Protocol: Protea Blueprint",
+   "quest": "/Lotus/Types/Keys/ProteaQuest/ProteaQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+   "item": "Protea Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000252,
+   "name": "The Glast Gambit: Nidus Blueprint",
+   "quest": "/Lotus/Types/Keys/IndexQuest/IndexQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+   "item": "Nidus Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000253,
+   "name": "The Hex: Atomicycle Summon",
+   "quest": "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain",
+   "item_type": "/Lotus/Types/Restoratives/MotorcycleSummon",
+   "item": "Atomicycle Summon",
+   "trigger": "stage:2"
+  },
+  {
+   "id": 7000254,
+   "name": "The Jordas Precept: Atlas Blueprint",
+   "quest": "/Lotus/Types/Keys/GolemQuest/GolemQuestKeyChainItem",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+   "item": "Atlas Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000255,
+   "name": "The Limbo Theorem: Limbo Systems Theorem Blueprint",
+   "quest": "/Lotus/Types/Keys/LimboQuest/LimboQuestKeyChain",
+   "item_type": "/Lotus/Types/Keys/LimboQuest/LimboSystemsKeyBlueprint",
+   "item": "Limbo Systems Theorem Blueprint",
+   "trigger": "stage:5"
+  },
+  {
+   "id": 7000256,
+   "name": "The Limbo Theorem: Limbo Chassis Theorem Blueprint",
+   "quest": "/Lotus/Types/Keys/LimboQuest/LimboQuestKeyChain",
+   "item_type": "/Lotus/Types/Keys/LimboQuest/LimboChassisKeyBlueprint",
+   "item": "Limbo Chassis Theorem Blueprint",
+   "trigger": "stage:10"
+  },
+  {
+   "id": 7000257,
+   "name": "The New Strange: Scorched Beacon Blueprint",
+   "quest": "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint",
+   "item": "Scorched Beacon Blueprint",
+   "trigger": "stage:6"
+  },
+  {
+   "id": 7000258,
+   "name": "The New Strange: Chroma Signal Blueprint",
+   "quest": "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint",
+   "item": "Chroma Signal Blueprint",
+   "trigger": "stage:9"
+  },
+  {
+   "id": 7000259,
+   "name": "The New Strange: Chroma Mark Blueprint",
+   "quest": "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint",
+   "item": "Chroma Mark Blueprint",
+   "trigger": "stage:12"
+  },
+  {
+   "id": 7000260,
+   "name": "The New Strange: Chroma Blueprint",
+   "quest": "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+   "item": "Chroma Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000261,
+   "name": "The New War: Advanced Cephalon Segment",
+   "quest": "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain",
+   "item_type": "/Lotus/Types/Items/ShipFeatureItems/AdvancedOrdisFeatureItem",
+   "item": "Advanced Cephalon Segment",
+   "trigger": "stage:4"
+  },
+  {
+   "id": 7000262,
+   "name": "The Sacrifice: Excalibur Umbra Blueprint",
+   "quest": "/Lotus/Types/Keys/SacrificeQuest/SacrificeQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/ExcaliburUmbraBlueprint",
+   "item": "Excalibur Umbra Blueprint",
+   "trigger": "stage:2"
+  },
+  {
+   "id": 7000263,
+   "name": "The Teacher: Thornbak",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Weapons/Tenno/LongGuns/TnModQuestRifle/TnModQuestRifleWeapon",
+   "item": "Thornbak",
+   "trigger": "stage:2"
+  },
+  {
+   "id": 7000264,
+   "name": "The Teacher: Stormbringer",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Rifle/WeaponElectricityDamageMod",
+   "item": "Stormbringer",
+   "trigger": "stage:2"
+  },
+  {
+   "id": 7000265,
+   "name": "The Teacher: Cryo Rounds",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Rifle/WeaponFreezeDamageMod",
+   "item": "Cryo Rounds",
+   "trigger": "stage:2"
+  },
+  {
+   "id": 7000266,
+   "name": "The Teacher: Vitality",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Warframe/AvatarHealthMaxMod",
+   "item": "Vitality",
+   "trigger": "stage:2"
+  },
+  {
+   "id": 7000267,
+   "name": "The Waverider: Waverider #1",
+   "quest": "/Lotus/Types/Keys/YareliQuest/YareliQuestKeyChain",
+   "item_type": "/Lotus/Types/Items/ShipDecos/YareliQuestComic",
+   "item": "Waverider #1",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000268,
+   "name": "Vor's Prize: Arsenal Segment",
+   "quest": "/Lotus/Types/Keys/VorsPrize/VorsPrizeQuestKeyChain",
+   "item_type": "/Lotus/Types/Items/ShipFeatureItems/ArsenalFeatureItem",
+   "item": "Arsenal Segment",
+   "trigger": "stage:0"
+  },
+  {
+   "id": 7000269,
+   "name": "Vor's Prize: Ascaris Negator Blueprint",
+   "quest": "/Lotus/Types/Keys/VorsPrize/VorsPrizeQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint",
+   "item": "Ascaris Negator Blueprint",
+   "trigger": "stage:2"
+  },
+  {
+   "id": 7000270,
+   "name": "Vox Solaris: K-Drive Launcher",
+   "quest": "/Lotus/Types/Keys/SolarisQuest/SolarisQuestKeyChain",
+   "item_type": "/Lotus/Types/Restoratives/HoverboardSummon",
+   "item": "K-Drive Launcher",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000271,
+   "name": "Whispers in the Walls: Grimoire",
+   "quest": "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain",
+   "item_type": "/Lotus/Weapons/Tenno/Grimoire/TnGrimoire",
+   "item": "Grimoire",
+   "trigger": "stage:1"
+  },
+  {
+   "id": 7000272,
+   "name": "Whispers in the Walls: Jahu Gargoyle Blueprint",
+   "quest": "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain",
+   "item_type": "/Lotus/Types/Gameplay/EntratiLab/Quest/GargoyleRecipeItem",
+   "item": "Jahu Gargoyle Blueprint",
+   "trigger": "stage:7"
+  },
+  {
+   "id": 7000273,
+   "name": "The Second Dream: Broken War",
+   "quest": "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain",
+   "item_type": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoSmallSword",
+   "item": "Broken War",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000274,
+   "name": "The Second Dream: Scar Sigil",
+   "quest": "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Skins/Sigils/ScarSigil",
+   "item": "Scar Sigil",
+   "trigger": "completion"
+  }
+ ],
+ "unlocks": [
+  {
+   "id": 7000275,
+   "name": "Quest Unlock: Apostasy Prologue",
+   "target": "/Lotus/Types/Keys/ApostasyQuest/ApostasyKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000276,
+   "name": "Quest Unlock: Jade Shadows: Constellations",
+   "target": "/Lotus/Types/Keys/JadeShadowsPart2Constellations/JadeShadowsPart2QuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/JadeShadows/JadeShadowQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/JadeShadows/JadeShadowQuestKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000277,
+   "name": "Quest Unlock: Rising Tide",
+   "target": "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000278,
+   "name": "Quest Unlock: The Hex",
+   "target": "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/1999PrologueQuest/1999PrologueQuestKeyChain",
+    "/Lotus/Types/Keys/DuviriQuest/DuviriQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/1999PrologueQuest/1999PrologueQuestKeyChain": "completion",
+    "/Lotus/Types/Keys/DuviriQuest/DuviriQuestKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000279,
+   "name": "Quest Unlock: The Lotus Eaters",
+   "target": "/Lotus/Types/Keys/1999PrologueQuest/1999PrologueQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000280,
+   "name": "Quest Unlock: The New War",
+   "target": "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/NewWarIntroQuest/NewWarIntroKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/NewWarIntroQuest/NewWarIntroKeyChain": "stage:0"
+   }
+  },
+  {
+   "id": 7000281,
+   "name": "Quest Unlock: The Sacrifice",
+   "target": "/Lotus/Types/Keys/SacrificeQuest/SacrificeQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/ApostasyQuest/ApostasyKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/ApostasyQuest/ApostasyKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000282,
+   "name": "Quest Unlock: The Teacher",
+   "target": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/VorsPrize/VorsPrizeQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/VorsPrize/VorsPrizeQuestKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000283,
+   "name": "Quest Unlock: Whispers in the Walls",
+   "target": "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
+    "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain": "completion",
+    "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain": "completion"
+   }
+  }
+ ]
+}

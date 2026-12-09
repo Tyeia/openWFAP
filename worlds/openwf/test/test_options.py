@@ -40,7 +40,8 @@ class TestFramesOnly(bases.OpenWFTestBase):
     options = {"weapon_items": False, "filler_percentage": 0}
 
     def test_no_weapons_in_pool(self) -> None:
-        weapons = {w.name for w in game_data.WEAPONS}
+        # Weapons that quests give (Broken War, ...) are the exception: they replace the vanilla reward.
+        weapons = {w.name for w in game_data.WEAPONS} - {r.item for r in game_data.QUEST_REWARDS}
         self.assertFalse(any(item.name in weapons for item in self.multiworld.itempool))
 
 
@@ -48,7 +49,7 @@ class TestWeaponsOnly(bases.OpenWFTestBase):
     options = {"warframe_items": False}
 
     def test_no_frames_in_pool(self) -> None:
-        frames = {f.name for f in game_data.FRAMES}
+        frames = {f.name for f in game_data.FRAMES} - {r.item for r in game_data.QUEST_REWARDS}
         self.assertFalse(any(item.name in frames for item in self.multiworld.itempool))
 
 
@@ -57,6 +58,8 @@ class TestFillerOnly(bases.OpenWFTestBase):
         "warframe_items": False,
         "weapon_items": False,
         "orbiter_segments": False,
+        "quest_rewards": False,
+        "quest_unlocks": False,
         "endo_bundle_filler": False,
         "syndicate_medallion_filler": False,
     }
@@ -76,6 +79,8 @@ class TestMedallionFillerOnly(bases.OpenWFTestBase):
         "warframe_items": False,
         "weapon_items": False,
         "orbiter_segments": False,
+        "quest_rewards": False,
+        "quest_unlocks": False,
         "resource_bundle_filler": False,
         "endo_bundle_filler": False,
         "filler_percentage": 100,
@@ -96,7 +101,14 @@ class TestMedallionFillerOnly(bases.OpenWFTestBase):
 class TestMedallionsOffByDefaultMix(bases.OpenWFTestBase):
     """With every filler kind on, all three kinds appear in a default-sized pool."""
 
-    options = {"warframe_items": False, "weapon_items": False, "orbiter_segments": False, "filler_percentage": 100}
+    options = {
+        "warframe_items": False,
+        "weapon_items": False,
+        "orbiter_segments": False,
+        "quest_rewards": False,
+        "quest_unlocks": False,
+        "filler_percentage": 100,
+    }
 
     def test_all_kinds_present(self) -> None:
         names = {item.name for item in self.multiworld.itempool}
@@ -116,7 +128,9 @@ class TestOrbiterSegmentsOff(bases.OpenWFTestBase):
     options = {"orbiter_segments": False}
 
     def test_no_segments_unless_a_quest_needs_them(self) -> None:
+        # Segments that quests give are the exception: they replace the vanilla reward.
         needed = {s for q in self.world.gating_quests for s in game_data.QUESTS[q].requires_segments}
+        needed |= {r.item for r in game_data.QUEST_REWARDS if r.item in game_data.SEGMENTS}
         in_pool = {item.name for item in self.multiworld.itempool} & set(game_data.SEGMENTS)
         self.assertEqual(in_pool, needed)
 

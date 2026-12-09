@@ -52,10 +52,30 @@ class Gear(NamedTuple):
     parts: tuple[tuple[str, int], ...]  # (item name, id) of each component blueprint
 
 
+class QuestReward(NamedTuple):
+    """An item a quest gives. Completing the quest (or reaching the stage) is a check; the vanilla item is suppressed."""
+
+    name: str  # location name, e.g. "The Second Dream: Broken War"
+    id: int
+    quest: str
+    item: str  # name of the item that replaces it in the pool
+    item_type: str  # SNS item type, so the server knows what to suppress
+    trigger: str  # "completion" or "stage:N"
+
+
+class QuestUnlock(NamedTuple):
+    """Completing the source quests would unlock `target` in the vanilla game. That unlock is a check."""
+
+    name: str
+    id: int
+    target: str
+    sources: tuple[str, ...]
+
+
 class Quest(NamedTuple):
     key: str
     name: str
-    prerequisites: tuple[str, ...]
+    prerequisites: tuple[str, ...]  # hand-written prerequisites plus the quests whose completion unlocks this one
     requires_planets: tuple[str, ...]
     requires_segments: tuple[str, ...]  # names of Orbiter segment items needed to start the quest
     access_item: str
@@ -69,6 +89,7 @@ _nodes_raw = _load("nodes.json")
 _items_raw = _load("items.json")
 _quests_raw = _load("quests.json")
 _areas_raw = _load("areas.json")
+_rewards_raw = _load("quest_rewards.json")
 
 EXPORT_VERSION: str = _items_raw["export_version"]
 
@@ -120,11 +141,31 @@ FRAMES: list[Gear] = [_gear(f) for f in _items_raw["frames"]]
 WEAPONS: list[Gear] = [_gear(w) for w in _items_raw["weapons"]]
 
 QUESTS: dict[str, Quest] = {
-    q["name"]: Quest(q["key"], q["name"], tuple(q["prerequisites"]), tuple(q["requires_planets"]), tuple(q["requires_segments"]), q["access_item"], q["access_id"])
+    q["name"]: Quest(
+        q["key"],
+        q["name"],
+        tuple(dict.fromkeys([*q["prerequisites"], *q.get("unlocked_by", [])])),
+        tuple(q["requires_planets"]),
+        tuple(q["requires_segments"]),
+        q["access_item"],
+        q["access_id"],
+    )
     for q in _quests_raw
 }
 
 FILLER: dict[str, tuple[str, int]] = {f["key"]: (f["name"], f["id"]) for f in _items_raw["filler"]}
+
+_quest_name_by_key = {q["key"]: q["name"] for q in _quests_raw}
+
+QUEST_REWARDS: list[QuestReward] = [
+    QuestReward(r["name"], r["id"], _quest_name_by_key[r["quest"]], r["item"], r["item_type"], r["trigger"])
+    for r in _rewards_raw["rewards"]
+]
+QUEST_UNLOCKS: list[QuestUnlock] = [
+    QuestUnlock(u["name"], u["id"], _quest_name_by_key[u["target"]], tuple(_quest_name_by_key[k] for k in u["sources"]))
+    for u in _rewards_raw["unlocks"]
+]
+QUEST_REWARD_ITEMS: dict[str, int] = {i["name"]: i["id"] for i in _items_raw["quest_reward_items"]}
 
 SEGMENTS: dict[str, tuple[int, str]] = {s["name"]: (s["id"], s["key"]) for s in _items_raw["segments"]}
 

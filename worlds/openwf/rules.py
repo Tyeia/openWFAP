@@ -83,6 +83,15 @@ def set_all_location_rules(world: OpenWFWorld) -> None:
         if node.quest_reqs:
             world.set_rule(world.get_location(node.name), quest_access_rule(node.quest_reqs))
 
+    # Quest rewards need the quest started and its requirements met (conservative for rewards given in early stages);
+    # a quest unlock needs every quest that triggers it to be completed.
+    if world.options.quest_rewards:
+        for reward in game_data.QUEST_REWARDS:
+            world.set_rule(world.get_location(reward.name), quest_access_rule((reward.quest,)))
+    if world.options.quest_unlocks:
+        for unlock in game_data.QUEST_UNLOCKS:
+            world.set_rule(world.get_location(unlock.name), quest_access_rule(unlock.sources))
+
     # The goal event needs the goal quest completed, which includes its prerequisites, segments and planets.
     world.set_rule(world.get_location(goal_location_name(world.goal_quest)), quest_access_rule(world.goal_quest_chain))
 

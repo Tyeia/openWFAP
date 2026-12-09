@@ -22,6 +22,7 @@ ITEM_GROUPS: dict[str, set[str]] = {
     "Filler": set(),
     "Syndicate Medallion Bundles": set(),
     "Orbiter Segments": set(),
+    "Quest Rewards": set(),
 }
 
 
@@ -65,6 +66,8 @@ for _segment_name, (_segment_id, _segment_key) in game_data.SEGMENTS.items():
         ItemClassification.progression if _segment_name in _LOGIC_SEGMENTS else ItemClassification.useful,
         "Orbiter Segments",
     )
+for _reward_name, _reward_id in game_data.QUEST_REWARD_ITEMS.items():
+    _register(_reward_name, _reward_id, ItemClassification.useful, "Quest Rewards")
 for _bundle_name, _bundle_id in game_data.MEDALLION_BUNDLES.items():
     _register(_bundle_name, _bundle_id, ItemClassification.filler, "Syndicate Medallion Bundles")
     ITEM_GROUPS["Filler"].add(_bundle_name)
@@ -103,6 +106,12 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
         quest = game_data.QUESTS[quest_name]
         names.append(quest.access_item)
         names += [segment for segment in quest.requires_segments if segment not in names]
+    if world.options.quest_unlocks:
+        # Completing a quest no longer unlocks the next one, so the access items of those quests must be in the pool.
+        for unlock in game_data.QUEST_UNLOCKS:
+            access = game_data.QUESTS[unlock.target].access_item
+            if access not in names:
+                names.append(access)
     return names
 
 
@@ -119,11 +128,13 @@ def _packages(world: OpenWFWorld, gear_list: list[game_data.Gear]) -> list[list[
     return packages
 
 
-def _take(packages: list[list[str]], budget: int) -> list[str]:
+def _take(packages: list[list[str]], budget: int, have: set[str]) -> list[str]:
+    """Take whole packages until the budget is used, leaving out anything the pool already has."""
     chosen: list[str] = []
     for package in packages:
-        if len(chosen) + len(package) <= budget:
-            chosen += package
+        new = [name for name in package if name not in have and name not in chosen]
+        if len(chosen) + len(new) <= budget:
+            chosen += new
     return chosen
 
 
@@ -144,6 +155,22 @@ def create_all_items(world: OpenWFWorld) -> None:
         itempool += [world.create_item(name) for name in segments]
         remaining -= len(segments)
 
+    # Items that quest rewards stand in for. A reward that is a finished Warframe or weapon brings its blueprints along
+    # when component blueprints are on, like any other Warframe or weapon in the pool.
+    if world.options.quest_rewards:
+        in_pool = {item.name for item in itempool}
+        gear_by_name = {gear.name: gear for gear in [*game_data.FRAMES, *game_data.WEAPONS]}
+        for reward in game_data.QUEST_REWARDS:
+            wanted = [reward.item]
+            gear = gear_by_name.get(reward.item)
+            if gear is not None and world.options.component_blueprints:
+                wanted += [gear.blueprint[0], *(part_name for part_name, _ in gear.parts)]
+            for name in wanted:
+                if name not in in_pool and remaining > 0:
+                    itempool.append(world.create_item(name))
+                    in_pool.add(name)
+                    remaining -= 1
+
     gear_budget = remaining - round(remaining * world.options.filler_percentage / 100)
     frames_on, weapons_on = bool(world.options.warframe_items), bool(world.options.weapon_items)
     if frames_on and weapons_on:
@@ -155,9 +182,9 @@ def create_all_items(world: OpenWFWorld) -> None:
 
     chosen: list[str] = []
     if frame_budget:
-        chosen += _take(_packages(world, game_data.FRAMES), frame_budget)
+        chosen += _take(_packages(world, game_data.FRAMES), frame_budget, {item.name for item in itempool})
     if weapon_budget:
-        chosen += _take(_packages(world, game_data.WEAPONS), weapon_budget)
+        chosen += _take(_packages(world, game_data.WEAPONS), weapon_budget, {item.name for item in itempool} | set(chosen))
     itempool += [world.create_item(name) for name in chosen]
 
     # Everything left over (reserved filler plus any unused gear budget) is filler.

@@ -10,10 +10,14 @@ if TYPE_CHECKING:
     from .world import OpenWFWorld
 
 LOCATION_NAME_TO_ID: dict[str, int] = {node.name: node.id for node in game_data.NODES}
+LOCATION_NAME_TO_ID.update({reward.name: reward.id for reward in game_data.QUEST_REWARDS})
+LOCATION_NAME_TO_ID.update({unlock.name: unlock.id for unlock in game_data.QUEST_UNLOCKS})
 
 LOCATION_GROUPS: dict[str, set[str]] = {
     region: {node.name for node in nodes} for region, nodes in game_data.NODES_BY_REGION.items()
 }
+LOCATION_GROUPS["Quest Rewards"] = {reward.name for reward in game_data.QUEST_REWARDS}
+LOCATION_GROUPS["Quest Unlocks"] = {unlock.name for unlock in game_data.QUEST_UNLOCKS}
 # Whole systems too, so that e.g. all four Void branches can be addressed as "Void".
 for _node in game_data.NODES:
     LOCATION_GROUPS.setdefault(_node.system, set()).add(_node.name)
@@ -27,6 +31,7 @@ class OpenWFLocation(Location):
 
 def create_all_locations(world: OpenWFWorld) -> None:
     create_node_locations(world)
+    create_quest_locations(world)
     create_events(world)
 
 
@@ -34,6 +39,14 @@ def create_node_locations(world: OpenWFWorld) -> None:
     for region_name, nodes in game_data.NODES_BY_REGION.items():
         region = world.get_region(region_name)
         region.add_locations({node.name: node.id for node in nodes}, OpenWFLocation)
+
+
+def create_quest_locations(world: OpenWFWorld) -> None:
+    menu = world.get_region("Menu")
+    if world.options.quest_rewards:
+        menu.add_locations({reward.name: reward.id for reward in game_data.QUEST_REWARDS}, OpenWFLocation)
+    if world.options.quest_unlocks:
+        menu.add_locations({unlock.name: unlock.id for unlock in game_data.QUEST_UNLOCKS}, OpenWFLocation)
 
 
 def goal_location_name(quest_name: str) -> str:

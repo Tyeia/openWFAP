@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, DeathLink, DefaultOnToggle, OptionGroup, PerGameCommonOptions, Range, Toggle
+from Options import Choice, DeathLink, DefaultOnToggle, OptionDict, OptionGroup, PerGameCommonOptions, Range, Toggle
 
 from .game_data import QUESTS, slugify
 
@@ -77,6 +77,24 @@ class OrbiterSegments(DefaultOnToggle):
     display_name = "Orbiter Segments"
 
 
+class QuestRewards(DefaultOnToggle):
+    """
+    Items that quests give (for example Broken War from The Second Dream, or a Warframe's blueprint) become locations.
+    The vanilla reward is not given; the item is in the pool instead.
+    """
+
+    display_name = "Quest Rewards"
+
+
+class QuestUnlocks(DefaultOnToggle):
+    """
+    Quests that completing another quest would unlock become locations (for example The Teacher, unlocked by
+    Vor's Prize). The quest is not unlocked by completing the other quest; you need its access item.
+    """
+
+    display_name = "Quest Unlocks"
+
+
 class WarframeShare(Range):
     """
     Of the pool slots used for Warframes and weapons, the percentage given to Warframes.
@@ -119,6 +137,84 @@ class SyndicateMedallionFiller(DefaultOnToggle):
     display_name = "Syndicate Medallion Filler"
 
 
+class SkipTutorial(Toggle):
+    """Sets SpaceNinjaServer's skipTutorial: the opening tutorial is skipped."""
+
+    display_name = "Skip Tutorial"
+
+
+class DisableWebUI(Toggle):
+    """
+    Turns off SpaceNinjaServer's web interface (webui.enabled). The web UI can add items and complete quests, which
+    defeats the randomizer, so turn this on for any run you want to be fair.
+    """
+
+    display_name = "Disable Web UI"
+
+
+class ProhibitFreecam(Toggle):
+    """Sets tunables.prohibitFreecam: the game client is told not to allow free camera."""
+
+    display_name = "Prohibit Freecam"
+
+
+class ProhibitTeleport(Toggle):
+    """Sets tunables.prohibitTeleport: the game client is told not to allow teleporting."""
+
+    display_name = "Prohibit Teleport"
+
+
+class ProhibitScripts(Toggle):
+    """
+    Sets tunables.prohibitScripts: the game client is told not to run scripts. Leave this off if you use OpenWF scripts
+    for the Archipelago client layer.
+    """
+
+    display_name = "Prohibit Scripts"
+
+
+class CreditBoost(Range):
+    """worldState.creditBoostMultiplier of SpaceNinjaServer. 0 leaves the server default."""
+
+    display_name = "Credit Boost"
+    range_start = 0
+    range_end = 100
+    default = 0
+
+
+class AffinityBoost(Range):
+    """worldState.affinityBoostMultiplier of SpaceNinjaServer. 0 leaves the server default."""
+
+    display_name = "Affinity Boost"
+    range_start = 0
+    range_end = 100
+    default = 0
+
+
+class ResourceBoost(Range):
+    """worldState.resourceBoostMultiplier of SpaceNinjaServer. 0 leaves the server default."""
+
+    display_name = "Resource Boost"
+    range_start = 0
+    range_end = 100
+    default = 0
+
+
+class ServerConfigOverrides(OptionDict):
+    """
+    Any other SpaceNinjaServer config.json setting, as dotted keys. For example:
+
+    server_config_overrides:
+      worldState.baroAlwaysAvailable: true
+      tunables.motd: "Good luck!"
+
+    These are applied after all the other server settings.
+    """
+
+    display_name = "Server Config Overrides"
+    default = {}
+
+
 @dataclass
 class OpenWFOptions(PerGameCommonOptions):
     goal: Goal
@@ -128,22 +224,48 @@ class OpenWFOptions(PerGameCommonOptions):
     weapon_items: WeaponItems
     component_blueprints: ComponentBlueprints
     orbiter_segments: OrbiterSegments
+    quest_rewards: QuestRewards
+    quest_unlocks: QuestUnlocks
     warframe_share: WarframeShare
     filler_percentage: FillerPercentage
     resource_bundle_filler: ResourceBundleFiller
     endo_bundle_filler: EndoBundleFiller
     syndicate_medallion_filler: SyndicateMedallionFiller
     death_link: DeathLink
+    skip_tutorial: SkipTutorial
+    disable_webui: DisableWebUI
+    prohibit_freecam: ProhibitFreecam
+    prohibit_teleport: ProhibitTeleport
+    prohibit_scripts: ProhibitScripts
+    credit_boost: CreditBoost
+    affinity_boost: AffinityBoost
+    resource_boost: ResourceBoost
+    server_config_overrides: ServerConfigOverrides
 
 
 option_groups = [
     OptionGroup("Goal", [Goal, GoalQuest]),
     OptionGroup("Logic", [JunctionActivationUnlocksPrevious]),
+    OptionGroup("Locations", [QuestRewards, QuestUnlocks]),
     OptionGroup(
         "Item Pool",
         [WarframeItems, WeaponItems, ComponentBlueprints, OrbiterSegments, WarframeShare, FillerPercentage, ResourceBundleFiller, EndoBundleFiller, SyndicateMedallionFiller],
     ),
     OptionGroup("Multiworld", [DeathLink]),
+    OptionGroup(
+        "Server Settings",
+        [
+            SkipTutorial,
+            DisableWebUI,
+            ProhibitFreecam,
+            ProhibitTeleport,
+            ProhibitScripts,
+            CreditBoost,
+            AffinityBoost,
+            ResourceBoost,
+            ServerConfigOverrides,
+        ],
+    ),
 ]
 
 option_presets: dict = {}
