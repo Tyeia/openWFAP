@@ -97,6 +97,9 @@ class TestPatchFile(unittest.TestCase):
     def test_junction_and_quest_access_grants(self) -> None:
         data = self.load("items.json")
         by_name = {v["name"]: v["grant"] for v in data.values()}
-        self.assertEqual(by_name["Mars Junction Activation"], {"kind": "junction", "planet": "Mars"})
+        self.assertEqual(
+            by_name["Mars Junction Activation"],
+            {"kind": "junction", "planet": "Mars", "node": "EarthToMarsJunction"},
+        )
         quest = game_data.QUESTS[self.world.goal_quest]
         self.assertEqual(by_name[quest.access_item], {"kind": "quest_access", "quest": quest.key})

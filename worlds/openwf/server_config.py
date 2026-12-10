@@ -25,11 +25,21 @@ BASE_CONFIG_NAME = "config-vanilla.json"
 
 # (option attribute, dotted config key, value to write when the option is on) for toggles; ranges write their value.
 TOGGLE_SETTINGS: tuple[tuple[str, str, Any], ...] = (
-    ("skip_tutorial", "skipTutorial", True),
+    ("skip_tutorial", "skipTutorial", False),
     ("disable_webui", "webui.enabled", False),
     ("prohibit_freecam", "tunables.prohibitFreecam", True),
     ("prohibit_teleport", "tunables.prohibitTeleport", True),
     ("prohibit_scripts", "tunables.prohibitScripts", True),
+    ("fullyStockedVendors", "fullyStockedVendors", True),
+    ("resourceBoostAffectsAllPickups", "worldState.resourceBoostAffectsAllPickups", False),
+    ("baroAlwaysAvailable", "worldState.baroAlwaysAvailable", True),
+    ("baroFullyStocked", "worldState.baroFullyStocked", True),
+    ("infinitePlatinum", "webui.nonAdminPermissions.toggleCheat.infinitePlatinum", True),
+    ("infiniteRegalAya", "webui.nonAdminPermissions.toggleCheat.infiniteRegalAya", True),
+    ("noDailyStandingLimits", "webui.nonAdminPermissions.toggleCheat.noDailyStandingLimits", True),
+    ("noDailyFocusLimit", "webui.nonAdminPermissions.toggleCheat.noDailyFocusLimit", True),
+    ("noArgonCrystalDecay", "webui.nonAdminPermissions.toggleCheat.noArgonCrystalDecay", True),
+    ("noArgonCrystalDecay", "webui.nonAdminPermissions.toggleCheat.noArgonCrystalDecay", True),
 )
 VALUE_SETTINGS: tuple[tuple[str, str], ...] = (
     ("credit_boost", "worldState.creditBoostMultiplier"),

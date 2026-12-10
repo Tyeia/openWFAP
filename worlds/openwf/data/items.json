@@ -3191,18 +3191,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartBodyA",
-   "name": "Adlet Core",
-   "category": "Pistols",
-   "id": 7000589,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartBodyABlueprint",
-    "name": "Adlet Core Blueprint",
-    "id": 7000590
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Grineer/ThrowingWeapons/GrnVorStickyBomb/GrnVorStickyBomb",
    "name": "Aegrit",
    "category": "Pistols",
@@ -3211,18 +3199,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/GrnVorStickyBombBlueprint",
     "name": "Aegrit Blueprint",
     "id": 7000592
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadAegron",
-   "name": "Aegron Gyro",
-   "category": "Pistols",
-   "id": 7000593,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetPayloadAegronBlueprint",
-    "name": "Aegron Gyro Blueprint",
-    "id": 7000594
    },
    "parts": []
   },
@@ -3531,18 +3507,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetEngineArcotek",
-   "name": "Alcrom Core",
-   "category": "Pistols",
-   "id": 7000646,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetEngineArcotekBlueprint",
-    "name": "Alcrom Core Blueprint",
-    "id": 7000647
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/LongGuns/GyreRifle/GyreRifleWeapon",
    "name": "Alternox",
    "category": "LongGuns",
@@ -3690,30 +3654,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Grip/SentAmpSet2GripPartA",
-   "name": "Anspatha Brace",
-   "category": "Pistols",
-   "id": 7000673,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Grip/SentAmpSet2GripPartABlueprint",
-    "name": "Anspatha Brace Blueprint",
-    "id": 7000674
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAEngine",
-   "name": "Arc Twelve",
-   "category": "Pistols",
-   "id": 7000675,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAEngineBlueprint",
-    "name": "Arc Twelve Blueprint",
-    "id": 7000676
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
    "name": "Arca Plasmor",
    "category": "LongGuns",
@@ -3746,18 +3686,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/CorpusHammerWeaponBlueprint",
     "name": "Arca Titron Blueprint",
     "id": 7000682
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Clips/InfSmallClip/InfModularClipSmallCritStatPart",
-   "name": "Arcroid",
-   "category": "Pistols",
-   "id": 7000683,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Clips/InfSmallClip/InfModularClipSmallCritStatBlueprint",
-    "name": "Arcroid Blueprint",
-    "id": 7000684
    },
    "parts": []
   },
@@ -3818,18 +3746,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/AstillaPrimeBlueprint",
     "name": "Astilla Prime Blueprint",
     "id": 7000694
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadThermocor",
-   "name": "Atheca Gyro",
-   "category": "Pistols",
-   "id": 7000695,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetPayloadThermocorBlueprint",
-    "name": "Atheca Gyro Blueprint",
-    "id": 7000696
    },
    "parts": []
   },
@@ -3918,30 +3834,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisADeck",
-   "name": "Bad Baby",
-   "category": "Pistols",
-   "id": 7000711,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisADeckBlueprint",
-    "name": "Bad Baby Blueprint",
-    "id": 7000712
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipOne",
-   "name": "Balla",
-   "category": "Pistols",
-   "id": 7000713,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipOneBlueprint",
-    "name": "Balla Blueprint",
-    "id": 7000714
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow",
    "name": "Ballistica",
    "category": "Pistols",
@@ -3962,18 +3854,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/PrimeBallisticaBlueprint",
     "name": "Ballistica Prime Blueprint",
     "id": 7000718
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritICapIClipPart",
-   "name": "Bashrack",
-   "category": "Pistols",
-   "id": 7000719,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritICapIClipPartBlueprint",
-    "name": "Bashrack Blueprint",
-    "id": 7000720
    },
    "parts": []
   },
@@ -4022,42 +3902,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/BazaPrimeBlueprint",
     "name": "Baza Prime Blueprint",
     "id": 7000728
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAFront",
-   "name": "Beaky",
-   "category": "Pistols",
-   "id": 7000729,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAFrontBlueprint",
-    "name": "Beaky Blueprint",
-    "id": 7000730
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCapIIClipPart",
-   "name": "Bellows",
-   "category": "Pistols",
-   "id": 7000731,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCapIIClipPartBlueprint",
-    "name": "Bellows Blueprint",
-    "id": 7000732
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadB",
-   "name": "Bhaira Hound",
-   "category": "Pistols",
-   "id": 7000733,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartHeadBBlueprint",
-    "name": "Bhaira Hound Blueprint",
-    "id": 7000734
    },
    "parts": []
   },
@@ -4166,18 +4010,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/BrakkBlueprint",
     "name": "Brakk Blueprint",
     "id": 7000752
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleAPart",
-   "name": "Brash",
-   "category": "Pistols",
-   "id": 7000753,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleAPartBlueprint",
-    "name": "Brash Blueprint",
-    "id": 7000754
    },
    "parts": []
   },
@@ -4338,18 +4170,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartA",
-   "name": "Cantic Prism",
-   "category": "Pistols",
-   "id": 7000781,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartABlueprint",
-    "name": "Cantic Prism Blueprint",
-    "id": 7000782
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/CarminePenta",
    "name": "Carmine Penta",
    "category": "LongGuns",
@@ -4398,18 +4218,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelAPart",
-   "name": "Catchmoon",
-   "category": "Pistols",
-   "id": 7000791,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelAPartBlueprint",
-    "name": "Catchmoon Blueprint",
-    "id": 7000792
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Infested/Melee/InfEmbolistScythe/InfestedScythe",
    "name": "Caustacyst",
    "category": "Melee",
@@ -4442,18 +4250,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/CedoPrimeBlueprint",
     "name": "Cedo Prime Blueprint",
     "id": 7000798
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartLegsA",
-   "name": "Cela Bracket",
-   "category": "Pistols",
-   "id": 7000799,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartLegsABlueprint",
-    "name": "Cela Bracket Blueprint",
-    "id": 7000800
    },
    "parts": []
   },
@@ -4502,18 +4298,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/PrimeCernosBlueprint",
     "name": "Cernos Prime Blueprint",
     "id": 7000808
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Grip/CorpAmpSet1GripPartC",
-   "name": "Certus Brace",
-   "category": "Pistols",
-   "id": 7000809,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Grip/CorpAmpSet1GripPartCBlueprint",
-    "name": "Certus Brace Blueprint",
-    "id": 7000810
    },
    "parts": []
   },
@@ -4575,18 +4359,6 @@
    ]
   },
   {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Grip/SentAmpSet1GripPartA",
-   "name": "Clapkra Brace",
-   "category": "Pistols",
-   "id": 7000821,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Grip/SentAmpSet1GripPartABlueprint",
-    "name": "Clapkra Brace Blueprint",
-    "id": 7000822
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/PacifistShieldAndSword/PacifistShieldSword",
    "name": "Cobra & Crane",
    "category": "Melee",
@@ -4607,18 +4379,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/CobraCranePrimeBlueprint",
     "name": "Cobra & Crane Prime Blueprint",
     "id": 7000826
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAEngine",
-   "name": "Coldfusor",
-   "category": "Pistols",
-   "id": 7000827,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAEngineBlueprint",
-    "name": "Coldfusor Blueprint",
-    "id": 7000828
    },
    "parts": []
   },
@@ -4691,18 +4451,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/CrpSentAmalgPistolBlueprint",
     "name": "Cyanex Blueprint",
     "id": 7000840
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipFour",
-   "name": "Cyath",
-   "category": "Pistols",
-   "id": 7000841,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipFourBlueprint",
-    "name": "Cyath Blueprint",
-    "id": 7000842
    },
    "parts": []
   },
@@ -4791,30 +4539,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCapIClipPart",
-   "name": "Deepbreath",
-   "category": "Pistols",
-   "id": 7000857,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCapIClipPartBlueprint",
-    "name": "Deepbreath Blueprint",
-    "id": 7000858
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipFive",
-   "name": "Dehtat",
-   "category": "Pistols",
-   "id": 7000859,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipFiveBlueprint",
-    "name": "Dehtat Blueprint",
-    "id": 7000860
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/ClanTech/Energy/EnergyRifle",
    "name": "Dera",
    "category": "LongGuns",
@@ -4871,54 +4595,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint",
     "name": "Detron Blueprint",
     "id": 7000870
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBFront",
-   "name": "Dink-A-Donk",
-   "category": "Pistols",
-   "id": 7000871,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBFrontBlueprint",
-    "name": "Dink-A-Donk Blueprint",
-    "id": 7000872
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Chassis/CorpAmpSet1ChassisPartB",
-   "name": "Dissic Scaffold",
-   "category": "Pistols",
-   "id": 7000873,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Chassis/CorpAmpSet1ChassisPartBBlueprint",
-    "name": "Dissic Scaffold Blueprint",
-    "id": 7000874
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Tip/TipEleven",
-   "name": "Dokrahm",
-   "category": "Pistols",
-   "id": 7000875,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Tip/TipElevenBlueprint",
-    "name": "Dokrahm Blueprint",
-    "id": 7000876
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadA",
-   "name": "Dorma Hound",
-   "category": "Pistols",
-   "id": 7000877,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartHeadABlueprint",
-    "name": "Dorma Hound Blueprint",
-    "id": 7000878
    },
    "parts": []
   },
@@ -4988,30 +4664,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/StalkerBowBlueprint",
     "name": "Dread Blueprint",
     "id": 7000890
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetEngineThricore",
-   "name": "Drex Core",
-   "category": "Pistols",
-   "id": 7000891,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetEngineThricoreBlueprint",
-    "name": "Drex Core Blueprint",
-    "id": 7000892
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetLegA",
-   "name": "Drimper Bracket",
-   "category": "Pistols",
-   "id": 7000893,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetLegABlueprint",
-    "name": "Drimper Bracket Blueprint",
-    "id": 7000894
    },
    "parts": []
   },
@@ -5287,78 +4939,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIStatusII",
-   "name": "Ekwana II Jai",
-   "category": "Pistols",
-   "id": 7000941,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIStatusIIBlueprint",
-    "name": "Ekwana II Jai Blueprint",
-    "id": 7000942
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIStatusII",
-   "name": "Ekwana II Ruhang",
-   "category": "Pistols",
-   "id": 7000943,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIStatusIIBlueprint",
-    "name": "Ekwana II Ruhang Blueprint",
-    "id": 7000944
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIStatusI",
-   "name": "Ekwana Jai",
-   "category": "Pistols",
-   "id": 7000945,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIStatusIBlueprint",
-    "name": "Ekwana Jai Blueprint",
-    "id": 7000946
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIIStatusI",
-   "name": "Ekwana Jai II",
-   "category": "Pistols",
-   "id": 7000947,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIIStatusIBlueprint",
-    "name": "Ekwana Jai II Blueprint",
-    "id": 7000948
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIStatusI",
-   "name": "Ekwana Ruhang",
-   "category": "Pistols",
-   "id": 7000949,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIStatusIBlueprint",
-    "name": "Ekwana Ruhang Blueprint",
-    "id": 7000950
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIIStatusI",
-   "name": "Ekwana Ruhang II",
-   "category": "Pistols",
-   "id": 7000951,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIIStatusIBlueprint",
-    "name": "Ekwana Ruhang II Blueprint",
-    "id": 7000952
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Infested/Pistols/InfestedPistol",
    "name": "Embolist",
    "category": "Pistols",
@@ -5495,18 +5075,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Chassis/CorpAmpSet1ChassisPartA",
-   "name": "Exard Scaffold",
-   "category": "Pistols",
-   "id": 7000976,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Chassis/CorpAmpSet1ChassisPartABlueprint",
-    "name": "Exard Scaffold Blueprint",
-    "id": 7000977
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun",
    "name": "Exergis",
    "category": "LongGuns",
@@ -5555,18 +5123,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBJet",
-   "name": "Fatboys",
-   "category": "Pistols",
-   "id": 7000986,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBJetBlueprint",
-    "name": "Fatboys Blueprint",
-    "id": 7000987
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun",
    "name": "Felarx",
    "category": "LongGuns",
@@ -5587,42 +5143,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/CorpusRailgunBlueprint",
     "name": "Ferrox Blueprint",
     "id": 7000991
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBDeck",
-   "name": "Feverspine",
-   "category": "Pistols",
-   "id": 7000992,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBDeckBlueprint",
-    "name": "Feverspine Blueprint",
-    "id": 7000993
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusADeck",
-   "name": "Flatbelly",
-   "category": "Pistols",
-   "id": 7000994,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusADeckBlueprint",
-    "name": "Flatbelly Blueprint",
-    "id": 7000995
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatIIReloadIClipPart",
-   "name": "Flutterfire",
-   "category": "Pistols",
-   "id": 7000996,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatIIReloadIClipPartBlueprint",
-    "name": "Flutterfire Blueprint",
-    "id": 7000997
    },
    "parts": []
   },
@@ -5659,18 +5179,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/FragorPrimeBlueprint",
     "name": "Fragor Prime Blueprint",
     "id": 7001003
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartTailC",
-   "name": "Frak Stabilizer",
-   "category": "Pistols",
-   "id": 7001004,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartTailCBlueprint",
-    "name": "Frak Stabilizer Blueprint",
-    "id": 7001005
    },
    "parts": []
   },
@@ -5818,30 +5326,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartBodyB",
-   "name": "Garmr Core",
-   "category": "Pistols",
-   "id": 7001030,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartBodyBBlueprint",
-    "name": "Garmr Core Blueprint",
-    "id": 7001031
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetLegD",
-   "name": "Gauth Bracket",
-   "category": "Pistols",
-   "id": 7001032,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetLegDBlueprint",
-    "name": "Gauth Bracket Blueprint",
-    "id": 7001033
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/Melee/PersianMachete/DjinnMachete",
    "name": "Gazal Machete",
    "category": "Melee",
@@ -5850,18 +5334,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/DjinnMacheteBlueprint",
     "name": "Gazal Machete Blueprint",
     "id": 7001035
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelDPart",
-   "name": "Gaze",
-   "category": "Pistols",
-   "id": 7001036,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelDPartBlueprint",
-    "name": "Gaze Blueprint",
-    "id": 7001037
    },
    "parts": []
   },
@@ -5897,18 +5369,6 @@
      "id": 7001043
     }
    ]
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleDPart",
-   "name": "Gibber",
-   "category": "Pistols",
-   "id": 7001044,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleDPartBlueprint",
-    "name": "Gibber Blueprint",
-    "id": 7001045
-   },
-   "parts": []
   },
   {
    "key": "/Lotus/Weapons/Tenno/Melee/Glaives/LightGlaive/LightGlaiveWeapon",
@@ -5995,18 +5455,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartC",
-   "name": "Granmu Prism",
-   "category": "Pistols",
-   "id": 7001060,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartCBlueprint",
-    "name": "Granmu Prism Blueprint",
-    "id": 7001061
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Grineer/LongGuns/GrineerLeverActionRifle/GLARifle",
    "name": "Grinlok",
    "category": "LongGuns",
@@ -6015,18 +5463,6 @@
     "key": "/Lotus/Weapons/ClanTech/Chemical/GLARifleBlueprint",
     "name": "Grinlok Blueprint",
     "id": 7001063
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBEngine",
-   "name": "Gristlebuck",
-   "category": "Pistols",
-   "id": 7001064,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBEngineBlueprint",
-    "name": "Gristlebuck Blueprint",
-    "id": 7001065
    },
    "parts": []
   },
@@ -6115,18 +5551,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadDarta",
-   "name": "Harpen Gyro",
-   "category": "Pistols",
-   "id": 7001080,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetPayloadDartaBlueprint",
-    "name": "Harpen Gyro Blueprint",
-    "id": 7001081
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/Melee/Scythe/StalkerScytheWeapon",
    "name": "Hate",
    "category": "Melee",
@@ -6135,18 +5559,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/StalkerReaperBlueprint",
     "name": "Hate Blueprint",
     "id": 7001083
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleCPart",
-   "name": "Haymaker",
-   "category": "Pistols",
-   "id": 7001084,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleCPartBlueprint",
-    "name": "Haymaker Blueprint",
-    "id": 7001085
    },
    "parts": []
   },
@@ -6171,18 +5583,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/HeatSwordBlueprint",
     "name": "Heat Sword Blueprint",
     "id": 7001089
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadC",
-   "name": "Hec Hound",
-   "category": "Pistols",
-   "id": 7001090,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartHeadCBlueprint",
-    "name": "Hec Hound Blueprint",
-    "id": 7001091
    },
    "parts": []
   },
@@ -6246,18 +5646,6 @@
    ]
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadHextra",
-   "name": "Hextra Gyro",
-   "category": "Pistols",
-   "id": 7001102,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetPayloadHextraBlueprint",
-    "name": "Hextra Gyro Blueprint",
-    "id": 7001103
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/LongGuns/Gunbrella/ShrineMaidenGunbrellaWeapon",
    "name": "Higasa",
    "category": "LongGuns",
@@ -6284,18 +5672,6 @@
      "id": 7001108
     }
    ]
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCEngine",
-   "name": "Highbrow",
-   "category": "Pistols",
-   "id": 7001109,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCEngineBlueprint",
-    "name": "Highbrow Blueprint",
-    "id": 7001110
-   },
-   "parts": []
   },
   {
    "key": "/Lotus/Weapons/Tenno/ThrowingWeapons/TennoStars",
@@ -6334,18 +5710,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartTailB",
-   "name": "Hinta Stabilizer",
-   "category": "Pistols",
-   "id": 7001117,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartTailBBlueprint",
-    "name": "Hinta Stabilizer Blueprint",
-    "id": 7001118
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Infested/Melee/InfWFAccompanyingSparring/InfestedKogake",
    "name": "Hirudo",
    "category": "Melee",
@@ -6354,30 +5718,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/InfestedKogakeBlueprint",
     "name": "Hirudo Blueprint",
     "id": 7001120
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetLegMelee",
-   "name": "Hona Bracket",
-   "category": "Pistols",
-   "id": 7001121,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetLegMeleeBlueprint",
-    "name": "Hona Bracket Blueprint",
-    "id": 7001122
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBEngine",
-   "name": "Hothead",
-   "category": "Pistols",
-   "id": 7001123,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBEngineBlueprint",
-    "name": "Hothead Blueprint",
-    "id": 7001124
    },
    "parts": []
   },
@@ -6442,30 +5782,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedI",
-   "name": "Jai",
-   "category": "Pistols",
-   "id": 7001135,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIBlueprint",
-    "name": "Jai Blueprint",
-    "id": 7001136
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedII",
-   "name": "Jai II",
-   "category": "Pistols",
-   "id": 7001137,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIIBlueprint",
-    "name": "Jai II Blueprint",
-    "id": 7001138
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Grineer/Melee/GrineerJetPoweredPolearm/GrineerJetPolearm",
    "name": "Jat Kittag",
    "category": "Melee",
@@ -6510,42 +5826,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/JawBlueprint",
     "name": "Jaw Sword Blueprint",
     "id": 7001146
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleFive",
-   "name": "Jayap",
-   "category": "Pistols",
-   "id": 7001147,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleFiveBlueprint",
-    "name": "Jayap Blueprint",
-    "id": 7001148
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetLegC",
-   "name": "Jonsin Bracket",
-   "category": "Pistols",
-   "id": 7001149,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetLegCBlueprint",
-    "name": "Jonsin Bracket Blueprint",
-    "id": 7001150
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Grip/SentAmpSet1GripPartB",
-   "name": "Juttni Brace",
-   "category": "Pistols",
-   "id": 7001151,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Grip/SentAmpSet1GripPartBBlueprint",
-    "name": "Juttni Brace Blueprint",
-    "id": 7001152
    },
    "parts": []
   },
@@ -6653,42 +5933,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/KestrelPrimeBlueprint",
     "name": "Kestrel Prime Blueprint",
     "id": 7001170
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritIIReloadIClipPart",
-   "name": "Killstream",
-   "category": "Pistols",
-   "id": 7001171,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritIIReloadIClipPartBlueprint",
-    "name": "Killstream Blueprint",
-    "id": 7001172
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartC",
-   "name": "Klamora Prism",
-   "category": "Pistols",
-   "id": 7001173,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartCBlueprint",
-    "name": "Klamora Prism Blueprint",
-    "id": 7001174
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Chassis/SentAmpSet1ChassisPartC",
-   "name": "Klebrik Scaffold",
-   "category": "Pistols",
-   "id": 7001175,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Chassis/SentAmpSet1ChassisPartCBlueprint",
-    "name": "Klebrik Scaffold Blueprint",
-    "id": 7001176
    },
    "parts": []
   },
@@ -6812,18 +6056,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Handle/HandleNine",
-   "name": "Korb",
-   "category": "Pistols",
-   "id": 7001197,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Handle/HandleNineBlueprint",
-    "name": "Korb Blueprint",
-    "id": 7001198
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Grineer/Melee/GrnSparring/GrnSpiderSparring/GrnSpiderSparring",
    "name": "Korrudo",
    "category": "Melee",
@@ -6860,18 +6092,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetEngineKrisys",
-   "name": "Krisys Core",
-   "category": "Pistols",
-   "id": 7001205,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetEngineKrisysBlueprint",
-    "name": "Krisys Core Blueprint",
-    "id": 7001206
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Grineer/Melee/GrnEgyptSwd/GrnEgyptSwdWeapon",
    "name": "Krohkur",
    "category": "Melee",
@@ -6904,30 +6124,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/KronenPrimeBlueprint",
     "name": "Kronen Prime Blueprint",
     "id": 7001212
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipSix",
-   "name": "Kronsh",
-   "category": "Pistols",
-   "id": 7001213,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipSixBlueprint",
-    "name": "Kronsh Blueprint",
-    "id": 7001214
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleSix",
-   "name": "Kroostra",
-   "category": "Pistols",
-   "id": 7001215,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleSixBlueprint",
-    "name": "Kroostra Blueprint",
-    "id": 7001216
    },
    "parts": []
   },
@@ -7184,18 +6380,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleThree",
-   "name": "Kwath",
-   "category": "Pistols",
-   "id": 7001259,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleThreeBlueprint",
-    "name": "Kwath Blueprint",
-    "id": 7001260
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerMios/StalkerMios",
    "name": "Lacera",
    "category": "Melee",
@@ -7216,30 +6400,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/Evolving/ZarimanHeavyPistolBlueprint",
     "name": "Laetum Blueprint",
     "id": 7001264
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleTwo",
-   "name": "Laka",
-   "category": "Pistols",
-   "id": 7001265,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleTwoBlueprint",
-    "name": "Laka Blueprint",
-    "id": 7001266
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadLambeo",
-   "name": "Lambeo Moa",
-   "category": "Pistols",
-   "id": 7001267,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetHeadLambeoBlueprint",
-    "name": "Lambeo Moa Blueprint",
-    "id": 7001268
    },
    "parts": []
   },
@@ -7316,30 +6476,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartB",
-   "name": "Lega Prism",
-   "category": "Pistols",
-   "id": 7001281,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartBBlueprint",
-    "name": "Lega Prism Blueprint",
-    "id": 7001282
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MeleeMoaPetEngine",
-   "name": "Lehan Core",
-   "category": "Pistols",
-   "id": 7001283,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetEngineMeleeBlueprint",
-    "name": "Lehan Core Blueprint",
-    "id": 7001284
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Corpus/Bow/Longbow/CrpBow",
    "name": "Lenz",
    "category": "LongGuns",
@@ -7376,30 +6512,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Grip/SentAmpSet1GripPartC",
-   "name": "Lohrin Brace",
-   "category": "Pistols",
-   "id": 7001291,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Grip/SentAmpSet1GripPartCBlueprint",
-    "name": "Lohrin Brace Blueprint",
-    "id": 7001292
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleBPart",
-   "name": "Lovetap",
-   "category": "Pistols",
-   "id": 7001293,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleBPartBlueprint",
-    "name": "Lovetap Blueprint",
-    "id": 7001294
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/Machete",
    "name": "Machete",
    "category": "Melee",
@@ -7408,30 +6520,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/MacheteBlueprint",
     "name": "Machete Blueprint",
     "id": 7001296
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Clips/InfClipBig/InfModularClipBigPart",
-   "name": "Macro Arcroid",
-   "category": "Pistols",
-   "id": 7001297,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Clips/InfClipBig/InfModularClipBigBlueprint",
-    "name": "Macro Arcroid Blueprint",
-    "id": 7001298
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Clips/InfClipBig/InfModularClipBigCritStatPart",
-   "name": "Macro Thymoid",
-   "category": "Pistols",
-   "id": 7001299,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Clips/InfClipBig/InfModularClipBigCritStatBlueprint",
-    "name": "Macro Thymoid Blueprint",
-    "id": 7001300
    },
    "parts": []
   },
@@ -7508,18 +6596,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipThree",
-   "name": "Mewan",
-   "category": "Pistols",
-   "id": 7001313,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipThreeBlueprint",
-    "name": "Mewan Blueprint",
-    "id": 7001314
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Infested/Melee/Swords/Mios/Mios",
    "name": "Mios",
    "category": "Melee",
@@ -7552,18 +6628,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/MiterBlueprint",
     "name": "Miter Blueprint",
     "id": 7001320
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadMunitron",
-   "name": "Munit Gyro",
-   "category": "Pistols",
-   "id": 7001321,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetPayloadMunitronBlueprint",
-    "name": "Munit Gyro Blueprint",
-    "id": 7001322
    },
    "parts": []
   },
@@ -7652,18 +6716,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBDeck",
-   "name": "Needlenose",
-   "category": "Pistols",
-   "id": 7001337,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBDeckBlueprint",
-    "name": "Needlenose Blueprint",
-    "id": 7001338
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Katana",
    "name": "Nikana",
    "category": "Melee",
@@ -7712,18 +6764,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBFront",
-   "name": "Nodulite",
-   "category": "Pistols",
-   "id": 7001347,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBFrontBlueprint",
-    "name": "Nodulite Blueprint",
-    "id": 7001348
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Grineer/Pistols/GrineerMicrowavegun/GrnMicrowavePistol",
    "name": "Nukor",
    "category": "Pistols",
@@ -7732,18 +6772,6 @@
     "key": "/Lotus/Weapons/ClanTech/Chemical/GrnMicrowavePistolBlueprint",
     "name": "Nukor Blueprint",
     "id": 7001350
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadMelee",
-   "name": "Nychus Moa",
-   "category": "Pistols",
-   "id": 7001351,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetHeadMeleeBlueprint",
-    "name": "Nychus Moa Blueprint",
-    "id": 7001352
    },
    "parts": []
   },
@@ -7820,18 +6848,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadOloro",
-   "name": "Oloro Moa",
-   "category": "Pistols",
-   "id": 7001365,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetHeadOloroBlueprint",
-    "name": "Oloro Moa Blueprint",
-    "id": 7001366
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Thanotech/EntratiWristGun/EntratiWristGunWeapon",
    "name": "Onos",
    "category": "Pistols",
@@ -7840,18 +6856,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/EntratiWristGunBlueprint",
     "name": "Onos Blueprint",
     "id": 7001368
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipTwo",
-   "name": "Ooltha",
-   "category": "Pistols",
-   "id": 7001369,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipTwoBlueprint",
-    "name": "Ooltha Blueprint",
-    "id": 7001370
    },
    "parts": []
   },
@@ -7900,18 +6904,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/TeshinGlaiveBlueprint",
     "name": "Orvius Blueprint",
     "id": 7001378
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Handles/InfPrimaryHandle/InfModularPrimaryHandlePart",
-   "name": "Palmaris",
-   "category": "Pistols",
-   "id": 7001379,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Handles/InfPrimaryHandle/InfModularPrimaryHandleBlueprint",
-    "name": "Palmaris Blueprint",
-    "id": 7001380
    },
    "parts": []
   },
@@ -7988,18 +6980,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadPara",
-   "name": "Para Moa",
-   "category": "Pistols",
-   "id": 7001393,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetHeadParaBlueprint",
-    "name": "Para Moa Blueprint",
-    "id": 7001394
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Infested/LongGuns/QuantaFullyInfested/InfQuantaRifle",
    "name": "Paracyst",
    "category": "LongGuns",
@@ -8044,18 +7024,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/InfBoomerangBlueprint",
     "name": "Pathocyst Blueprint",
     "id": 7001402
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Chassis/SentAmpSet1ChassisPartA",
-   "name": "Pencha Scaffold",
-   "category": "Pistols",
-   "id": 7001403,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Chassis/SentAmpSet1ChassisPartABlueprint",
-    "name": "Pencha Scaffold Blueprint",
-    "id": 7001404
    },
    "parts": []
   },
@@ -8108,18 +7076,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleOne",
-   "name": "Peye",
-   "category": "Pistols",
-   "id": 7001413,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleOneBlueprint",
-    "name": "Peye Blueprint",
-    "id": 7001414
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Infested/LongGuns/Tentacluster/InfestedShotgun",
    "name": "Phage",
    "category": "LongGuns",
@@ -8128,18 +7084,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/InfestedShotgunBlueprint",
     "name": "Phage Blueprint",
     "id": 7001416
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Chassis/SentAmpSet2ChassisPartA",
-   "name": "Phahd Scaffold",
-   "category": "Pistols",
-   "id": 7001417,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Chassis/SentAmpSet2ChassisPartABlueprint",
-    "name": "Phahd Scaffold Blueprint",
-    "id": 7001418
    },
    "parts": []
   },
@@ -8168,18 +7112,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadTazron",
-   "name": "Phazor Gyro",
-   "category": "Pistols",
-   "id": 7001423,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetPayloadTazronBlueprint",
-    "name": "Phazor Gyro Blueprint",
-    "id": 7001424
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle",
    "name": "Phenmor",
    "category": "LongGuns",
@@ -8188,66 +7120,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/Evolving/ZarimanSemiAutoRifleBlueprint",
     "name": "Phenmor Blueprint",
     "id": 7001426
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Grip/CorpAmpSet1GripPartB",
-   "name": "Plaga Brace",
-   "category": "Pistols",
-   "id": 7001427,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Grip/CorpAmpSet1GripPartBBlueprint",
-    "name": "Plaga Brace Blueprint",
-    "id": 7001428
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Handles/InfestedHandleOne",
-   "name": "Plague Akwin",
-   "category": "Pistols",
-   "id": 7001429,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Handles/InfestedHandleOneBlueprint",
-    "name": "Plague Akwin Blueprint",
-    "id": 7001430
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Handles/InfestedHandleTwo",
-   "name": "Plague Bokwin",
-   "category": "Pistols",
-   "id": 7001431,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Handles/InfestedHandleTwoBlueprint",
-    "name": "Plague Bokwin Blueprint",
-    "id": 7001432
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipTwo",
-   "name": "Plague Keewar",
-   "category": "Pistols",
-   "id": 7001433,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipTwoBlueprint",
-    "name": "Plague Keewar Blueprint",
-    "id": 7001434
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipOne",
-   "name": "Plague Kripath",
-   "category": "Pistols",
-   "id": 7001435,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipOneBlueprint",
-    "name": "Plague Kripath Blueprint",
-    "id": 7001436
    },
    "parts": []
   },
@@ -8336,18 +7208,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/DerelictCernosBlueprint",
     "name": "Proboscis Cernos Blueprint",
     "id": 7001451
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Chassis/CorpAmpSet1ChassisPartC",
-   "name": "Propa Scaffold",
-   "category": "Pistols",
-   "id": 7001452,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Chassis/CorpAmpSet1ChassisPartCBlueprint",
-    "name": "Propa Scaffold Blueprint",
-    "id": 7001453
    },
    "parts": []
   },
@@ -8512,90 +7372,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Tip/TipTen",
-   "name": "Rabvee",
-   "category": "Pistols",
-   "id": 7001481,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Tip/TipTenBlueprint",
-    "name": "Rabvee Blueprint",
-    "id": 7001482
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Barrel/SentAmpSet2BarrelPartA",
-   "name": "Rahn Prism",
-   "category": "Pistols",
-   "id": 7001483,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Barrel/SentAmpSet2BarrelPartABlueprint",
-    "name": "Rahn Prism Blueprint",
-    "id": 7001484
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartBodyC",
-   "name": "Raiju Core",
-   "category": "Pistols",
-   "id": 7001485,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartBodyCBlueprint",
-    "name": "Raiju Core Blueprint",
-    "id": 7001486
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleAPart",
-   "name": "Ramble",
-   "category": "Pistols",
-   "id": 7001487,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleAPartBlueprint",
-    "name": "Ramble Blueprint",
-    "id": 7001488
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatIICapIClipPart",
-   "name": "Ramflare",
-   "category": "Pistols",
-   "id": 7001489,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatIICapIClipPartBlueprint",
-    "name": "Ramflare Blueprint",
-    "id": 7001490
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartA",
-   "name": "Raplak Prism",
-   "category": "Pistols",
-   "id": 7001491,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartABlueprint",
-    "name": "Raplak Prism Blueprint",
-    "id": 7001492
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelCPart",
-   "name": "Rattleguts",
-   "category": "Pistols",
-   "id": 7001493,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelCPartBlueprint",
-    "name": "Rattleguts Blueprint",
-    "id": 7001494
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/LongGuns/PaxDuviricusShotgun/PaxDuviricusShotgun",
    "name": "Rauta",
    "category": "LongGuns",
@@ -8732,42 +7508,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/RubicoPrimeBlueprint",
     "name": "Rubico Prime Blueprint",
     "id": 7001518
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageI",
-   "name": "Ruhang",
-   "category": "Pistols",
-   "id": 7001519,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIBlueprint",
-    "name": "Ruhang Blueprint",
-    "id": 7001520
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageII",
-   "name": "Ruhang II",
-   "category": "Pistols",
-   "id": 7001521,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIIBlueprint",
-    "name": "Ruhang II Blueprint",
-    "id": 7001522
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCDeck",
-   "name": "Runway",
-   "category": "Pistols",
-   "id": 7001523,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCDeckBlueprint",
-    "name": "Runway Blueprint",
-    "id": 7001524
    },
    "parts": []
   },
@@ -8949,18 +7689,6 @@
    ]
   },
   {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleFour",
-   "name": "Seekalla",
-   "category": "Pistols",
-   "id": 7001555,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleFourBlueprint",
-    "name": "Seekalla Blueprint",
-    "id": 7001556
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Grineer/GrineerPistol/GrnScopedPistolPlayer",
    "name": "Seer",
    "category": "Pistols",
@@ -8969,18 +7697,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/VorsPistolBlueprint",
     "name": "Seer Blueprint",
     "id": 7001558
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Tip/TipNine",
-   "name": "Sepfahn",
-   "category": "Pistols",
-   "id": 7001559,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Tip/TipNineBlueprint",
-    "name": "Sepfahn Blueprint",
-    "id": 7001560
    },
    "parts": []
   },
@@ -9040,54 +7756,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/SheduHeavyWeaponBlueprint",
     "name": "Shedu Blueprint",
     "id": 7001570
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Chassis/SentAmpSet1ChassisPartB",
-   "name": "Shraksun Scaffold",
-   "category": "Pistols",
-   "id": 7001571,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Chassis/SentAmpSet1ChassisPartBBlueprint",
-    "name": "Shraksun Scaffold Blueprint",
-    "id": 7001572
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleBPart",
-   "name": "Shrewd",
-   "category": "Pistols",
-   "id": 7001573,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleBPartBlueprint",
-    "name": "Shrewd Blueprint",
-    "id": 7001574
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Handle/HandleTen",
-   "name": "Shtung",
-   "category": "Pistols",
-   "id": 7001575,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Handle/HandleTenBlueprint",
-    "name": "Shtung Blueprint",
-    "id": 7001576
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartB",
-   "name": "Shwaak Prism",
-   "category": "Pistols",
-   "id": 7001577,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartBBlueprint",
-    "name": "Shwaak Prism Blueprint",
-    "id": 7001578
    },
    "parts": []
   },
@@ -9176,30 +7844,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularReloadIClipPart",
-   "name": "Slap",
-   "category": "Pistols",
-   "id": 7001593,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularReloadIClipPartBlueprint",
-    "name": "Slap Blueprint",
-    "id": 7001594
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritIReloadIClipPart",
-   "name": "Slapneedle",
-   "category": "Pistols",
-   "id": 7001595,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritIReloadIClipPartBlueprint",
-    "name": "Slapneedle Blueprint",
-    "id": 7001596
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Grineer/Melee/GrnSharbola/GrnSharbolaWeapon",
    "name": "Slaytra",
    "category": "Melee",
@@ -9256,18 +7900,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/CrpAirPistolArrayBlueprint",
     "name": "Sonicor Blueprint",
     "id": 7001606
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatICapIClipPart",
-   "name": "Sparkfire",
-   "category": "Pistols",
-   "id": 7001607,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatICapIClipPartBlueprint",
-    "name": "Sparkfire Blueprint",
-    "id": 7001608
    },
    "parts": []
   },
@@ -9348,30 +7980,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritIICapIClipPart",
-   "name": "Splat",
-   "category": "Pistols",
-   "id": 7001622,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritIICapIClipPartBlueprint",
-    "name": "Splat Blueprint",
-    "id": 7001623
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelEgg/InfModularBarrelEggPart",
-   "name": "Sporelacer",
-   "category": "Pistols",
-   "id": 7001624,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelEgg/InfModularBarrelEggBlueprint",
-    "name": "Sporelacer Blueprint",
-    "id": 7001625
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Infested/LongGuns/InfSniperRifle/InfSniperRifle",
    "name": "Sporothrix",
    "category": "LongGuns",
@@ -9408,30 +8016,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleCPart",
-   "name": "Steadyslam",
-   "category": "Pistols",
-   "id": 7001632,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleCPartBlueprint",
-    "name": "Steadyslam Blueprint",
-    "id": 7001633
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBJet",
-   "name": "Steeba",
-   "category": "Pistols",
-   "id": 7001634,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBJetBlueprint",
-    "name": "Steeba Blueprint",
-    "id": 7001635
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/LongGuns/TnoLotusPodShotgun/TnoLotusPodShotgun",
    "name": "Steflos",
    "category": "LongGuns",
@@ -9440,30 +8024,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/TnoLotusPodShotgunBlueprint",
     "name": "Steflos Blueprint",
     "id": 7001637
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAJet",
-   "name": "Step Tens",
-   "category": "Pistols",
-   "id": 7001638,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAJetBlueprint",
-    "name": "Step Tens Blueprint",
-    "id": 7001639
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritICapIIClipPart",
-   "name": "Stitch",
-   "category": "Pistols",
-   "id": 7001640,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritICapIIClipPartBlueprint",
-    "name": "Stitch Blueprint",
-    "id": 7001641
    },
    "parts": []
   },
@@ -9552,18 +8112,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Grip/CorpAmpSet1GripPartA",
-   "name": "Suo Brace",
-   "category": "Pistols",
-   "id": 7001656,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Grip/CorpAmpSet1GripPartABlueprint",
-    "name": "Suo Brace Blueprint",
-    "id": 7001657
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/ClanTech/Energy/CrpHeavyRifle",
    "name": "Supra",
    "category": "LongGuns",
@@ -9572,18 +8120,6 @@
     "key": "/Lotus/Weapons/ClanTech/Energy/CrpHeavyRifleBlueprint",
     "name": "Supra Blueprint",
     "id": 7001659
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatIReloadIClipPart",
-   "name": "Swiftfire",
-   "category": "Pistols",
-   "id": 7001660,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatIReloadIClipPartBlueprint",
-    "name": "Swiftfire Blueprint",
-    "id": 7001661
    },
    "parts": []
   },
@@ -9960,54 +8496,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCJet",
-   "name": "Thugs",
-   "category": "Pistols",
-   "id": 7001724,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCJetBlueprint",
-    "name": "Thugs Blueprint",
-    "id": 7001725
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatICapIIClipPart",
-   "name": "Thunderdrum",
-   "category": "Pistols",
-   "id": 7001726,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatICapIIClipPartBlueprint",
-    "name": "Thunderdrum Blueprint",
-    "id": 7001727
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Clips/InfSmallClip/InfModularClipSmallPart",
-   "name": "Thymoid",
-   "category": "Pistols",
-   "id": 7001728,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Clips/InfSmallClip/InfModularClipSmallBlueprint",
-    "name": "Thymoid Blueprint",
-    "id": 7001729
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetLegB",
-   "name": "Tian Bracket",
-   "category": "Pistols",
-   "id": 7001730,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetLegBBlueprint",
-    "name": "Tian Bracket Blueprint",
-    "id": 7001731
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle",
    "name": "Tiberon",
    "category": "LongGuns",
@@ -10080,18 +8568,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelBPart",
-   "name": "Tombfinger",
-   "category": "Pistols",
-   "id": 7001744,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelBPartBlueprint",
-    "name": "Tombfinger Blueprint",
-    "id": 7001745
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/Melee/Polearms/FlowerPowerPolearm/FlowerPowerPolearmWep",
    "name": "Tonbo",
    "category": "Melee",
@@ -10124,18 +8600,6 @@
     "key": "/Lotus/Weapons/ClanTech/Bio/BioWeaponBlueprint",
     "name": "Torid Blueprint",
     "id": 7001751
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleDPart",
-   "name": "Tremor",
-   "category": "Pistols",
-   "id": 7001752,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleDPartBlueprint",
-    "name": "Tremor Blueprint",
-    "id": 7001753
    },
    "parts": []
   },
@@ -10180,18 +8644,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadCryoxion",
-   "name": "Trux Gyro",
-   "category": "Pistols",
-   "id": 7001761,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetPayloadCryoxionBlueprint",
-    "name": "Trux Gyro Blueprint",
-    "id": 7001762
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Grineer/Melee/GrnDualFireAxe/GrnDualFireAxe",
    "name": "Twin Basolk",
    "category": "Melee",
@@ -10224,18 +8676,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/GremlinBlueprint",
     "name": "Twin Gremlins Blueprint",
     "id": 7001768
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAJet",
-   "name": "Twin Kavats",
-   "category": "Pistols",
-   "id": 7001769,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAJetBlueprint",
-    "name": "Twin Kavats Blueprint",
-    "id": 7001770
    },
    "parts": []
   },
@@ -10288,30 +8728,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCFront",
-   "name": "Two-Sloops",
-   "category": "Pistols",
-   "id": 7001779,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCFrontBlueprint",
-    "name": "Two-Sloops Blueprint",
-    "id": 7001780
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MeleeMoaPetPayload",
-   "name": "Tyli Gyro",
-   "category": "Pistols",
-   "id": 7001781,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/MoaPetParts/MoaPetPayloadMeleeBlueprint",
-    "name": "Tyli Gyro Blueprint",
-    "id": 7001782
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol",
    "name": "Tysis",
    "category": "Pistols",
@@ -10324,30 +8740,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Handles/InfSecondaryHandle/InfModularSecondaryHandlePart",
-   "name": "Ulnaris",
-   "category": "Pistols",
-   "id": 7001785,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Handles/InfSecondaryHandle/InfModularSecondaryHandleBlueprint",
-    "name": "Ulnaris Blueprint",
-    "id": 7001786
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartLegsB",
-   "name": "Urga Bracket",
-   "category": "Pistols",
-   "id": 7001787,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartLegsBBlueprint",
-    "name": "Urga Bracket Blueprint",
-    "id": 7001788
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/LongGuns/PrimeLightningGun/PrimeLightningGun",
    "name": "Vadarya Prime",
    "category": "LongGuns",
@@ -10356,78 +8748,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/PrimeLightningGunBlueprint",
     "name": "Vadarya Prime Blueprint",
     "id": 7001790
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedICritII",
-   "name": "Vargeet II Jai",
-   "category": "Pistols",
-   "id": 7001791,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedICritIIBlueprint",
-    "name": "Vargeet II Jai Blueprint",
-    "id": 7001792
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageICritII",
-   "name": "Vargeet II Ruhang",
-   "category": "Pistols",
-   "id": 7001793,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageICritIIBlueprint",
-    "name": "Vargeet II Ruhang Blueprint",
-    "id": 7001794
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedICritI",
-   "name": "Vargeet Jai",
-   "category": "Pistols",
-   "id": 7001795,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedICritIBlueprint",
-    "name": "Vargeet Jai Blueprint",
-    "id": 7001796
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIICritI",
-   "name": "Vargeet Jai II",
-   "category": "Pistols",
-   "id": 7001797,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIICritIBlueprint",
-    "name": "Vargeet Jai II Blueprint",
-    "id": 7001798
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageICritI",
-   "name": "Vargeet Ruhang",
-   "category": "Pistols",
-   "id": 7001799,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageICritIBlueprint",
-    "name": "Vargeet Ruhang Blueprint",
-    "id": 7001800
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIICritI",
-   "name": "Vargeet Ruhang II",
-   "category": "Pistols",
-   "id": 7001801,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIICritIBlueprint",
-    "name": "Vargeet Ruhang II Blueprint",
-    "id": 7001802
    },
    "parts": []
   },
@@ -10564,18 +8884,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelBeam/InfModularBarrelBeamPart",
-   "name": "Vermisplicer",
-   "category": "Pistols",
-   "id": 7001825,
-   "blueprint": {
-    "key": "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelBeam/InfModularBarrelBeamBlueprint",
-    "name": "Vermisplicer Blueprint",
-    "id": 7001826
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Lasria/LasSilencedPistol/LasSilencedPistolWeapon",
    "name": "Vesper 77",
    "category": "Pistols",
@@ -10697,18 +9005,6 @@
    "parts": []
   },
   {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartTailA",
-   "name": "Wanz Stabilizer",
-   "category": "Pistols",
-   "id": 7001848,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartTailABlueprint",
-    "name": "Wanz Stabilizer Blueprint",
-    "id": 7001849
-   },
-   "parts": []
-  },
-  {
    "key": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoGreatSword",
    "name": "War",
    "category": "Melee",
@@ -10717,18 +9013,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/StalkerTwoGreatswordBlueprint",
     "name": "War Blueprint",
     "id": 7001851
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAFront",
-   "name": "Wingnut",
-   "category": "Pistols",
-   "id": 7001852,
-   "blueprint": {
-    "key": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAFrontBlueprint",
-    "name": "Wingnut Blueprint",
-    "id": 7001853
    },
    "parts": []
   },
@@ -10853,54 +9137,6 @@
     "key": "/Lotus/Types/Recipes/Weapons/ZhugePrimeBlueprint",
     "name": "Zhuge Prime Blueprint",
     "id": 7001872
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularReloadIIClipPart",
-   "name": "Zip",
-   "category": "Pistols",
-   "id": 7001873,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularReloadIIClipPartBlueprint",
-    "name": "Zip Blueprint",
-    "id": 7001874
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatIReloadIIClipPart",
-   "name": "Zipfire",
-   "category": "Pistols",
-   "id": 7001875,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularStatIReloadIIClipPartBlueprint",
-    "name": "Zipfire Blueprint",
-    "id": 7001876
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritIReloadIIClipPart",
-   "name": "Zipneedle",
-   "category": "Pistols",
-   "id": 7001877,
-   "blueprint": {
-    "key": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritIReloadIIClipPartBlueprint",
-    "name": "Zipneedle Blueprint",
-    "id": 7001878
-   },
-   "parts": []
-  },
-  {
-   "key": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartLegsC",
-   "name": "Zubb Bracket",
-   "category": "Pistols",
-   "id": 7001879,
-   "blueprint": {
-    "key": "/Lotus/Types/Recipes/ZanukaPetParts/ZanukaPetPartLegsCBlueprint",
-    "name": "Zubb Bracket Blueprint",
-    "id": 7001880
    },
    "parts": []
   },

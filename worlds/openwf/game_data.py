@@ -212,9 +212,11 @@ def required_quests(goal_quest: str) -> list[str]:
 
 def _build_grants() -> dict[str, dict[str, Any]]:
     grants: dict[str, dict[str, Any]] = {}
+    junction_keys = {p["name"]: p["junction_key"] for p in _planets_raw}
     for planet in PLANETS.values():
         if planet.junction_item is not None:
-            grants[planet.junction_item] = {"kind": "junction", "planet": planet.name}
+            # SNS records a completed junction as a completed "mission" with the junction's key as its tag.
+            grants[planet.junction_item] = {"kind": "junction", "planet": planet.name, "node": junction_keys[planet.name]}
     for quest in QUESTS.values():
         grants[quest.access_item] = {"kind": "quest_access", "quest": quest.key}
     for raw_list in (_items_raw["frames"], _items_raw["weapons"]):

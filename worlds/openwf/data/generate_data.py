@@ -347,6 +347,8 @@ def main() -> None:
             continue
         if weapon.get("productCategory") not in WEAPON_CATEGORIES or key not in recipe_by_result:
             continue
+        if weapon.get("totalDamage", 1) == 0:
+            continue  # modular parts (Zaw and Kitgun parts, amp parts, hoverboard and companion parts), not weapons
         if weapon["name"] not in names:
             continue
         candidates.append((key, tr(weapon["name"]), weapon["productCategory"]))
