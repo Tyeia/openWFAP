@@ -4,7 +4,7 @@ from unittest import mock
 from BaseClasses import CollectionState
 
 from . import bases
-from .. import game_data
+from .. import game_data, options
 
 
 class TestTutorialChecks(bases.OpenWFTestBase):
@@ -33,8 +33,8 @@ class TestTutorialChecksOff(bases.OpenWFTestBase):
             self.assertNotIn(pickup.name, names)
 
 
-class TestStartingLoadout(bases.OpenWFTestBase):
-    def test_default_is_excalibur_and_the_tutorial_weapons(self) -> None:
+class TestDefaultStartingGear(bases.OpenWFTestBase):
+    def test_default_is_the_tutorial_gear(self) -> None:
         self.assertEqual(self.world.starting_items, ["Excalibur", "Braton", "Lato", "Skana"])
         precollected = {item.name for item in self.multiworld.precollected_items[1]}
         self.assertEqual(precollected, set(self.world.starting_items))
@@ -44,19 +44,80 @@ class TestStartingLoadout(bases.OpenWFTestBase):
         self.assertFalse(in_pool & set(self.world.starting_items))
 
 
-class TestOtherStartingFrames(bases.OpenWFTestBase):
-    options = {"starting_loadout": "volt"}
+class TestChosenStartingGear(bases.OpenWFTestBase):
+    options = {
+        "starting_warframe": "mirage_prime",
+        "starting_primary": "soma",
+        "starting_secondary": "kunai",
+        "starting_melee": "galatine",
+    }
 
-    def test_volt(self) -> None:
-        self.assertEqual(self.world.starting_items[0], "Volt")
+    def test_exactly_what_was_chosen(self) -> None:
+        self.assertEqual(self.world.starting_items, ["Mirage Prime", "Soma", "Kunai", "Galatine"])
+        precollected = {item.name for item in self.multiworld.precollected_items[1]}
+        self.assertEqual(precollected, set(self.world.starting_items))
 
 
-class TestNoStartingLoadout(bases.OpenWFTestBase):
-    options = {"starting_loadout": "none"}
+class TestAnyStartingGear(bases.OpenWFTestBase):
+    options = {
+        "starting_warframe": "any",
+        "starting_primary": "any",
+        "starting_secondary": "any",
+        "starting_melee": "any",
+    }
+
+    def test_one_of_each_kind_from_the_right_list(self) -> None:
+        frame, primary, secondary, melee = self.world.starting_items
+        self.assertIn(frame, game_data.starting_candidates("warframe"))
+        self.assertIn(primary, game_data.starting_candidates("primary"))
+        self.assertIn(secondary, game_data.starting_candidates("secondary"))
+        self.assertIn(melee, game_data.starting_candidates("melee"))
+
+
+class TestNoStartingGear(bases.OpenWFTestBase):
+    options = {
+        "starting_warframe": "none",
+        "starting_primary": "none",
+        "starting_secondary": "none",
+        "starting_melee": "none",
+    }
 
     def test_nothing_is_given(self) -> None:
         self.assertEqual(self.world.starting_items, [])
         self.assertEqual(len(self.multiworld.precollected_items[1]), 0)
+
+
+class TestSomeStartingGear(bases.OpenWFTestBase):
+    options = {"starting_warframe": "volt", "starting_primary": "none", "starting_melee": "none"}
+
+    def test_only_the_named_slots(self) -> None:
+        self.assertEqual(self.world.starting_items, ["Volt", "Lato"])
+
+
+class TestStartingGearChoices(unittest.TestCase):
+    def test_every_choice_is_an_item_of_the_right_kind(self) -> None:
+        for slot, option in (
+            ("warframe", options.StartingWarframe),
+            ("primary", options.StartingPrimary),
+            ("secondary", options.StartingSecondary),
+            ("melee", options.StartingMelee),
+        ):
+            candidates = game_data.starting_candidates(slot)
+            self.assertEqual(sorted(options.STARTING_CHOICES[slot].values()), sorted(candidates))
+            self.assertEqual(len(option.options), len(candidates) + 3)  # plus default, any and none
+            for value, name in options.STARTING_CHOICES[slot].items():
+                self.assertEqual(option.from_text(option.name_lookup[value]).value, value)
+                self.assertIn(name, candidates)
+
+    def test_the_defaults_can_be_chosen(self) -> None:
+        for slot, name in game_data.STARTING_DEFAULTS.items():
+            self.assertIn(name, game_data.starting_candidates(slot))
+
+    def test_a_weapon_is_only_offered_for_its_own_slot(self) -> None:
+        self.assertIn("Galatine", game_data.starting_candidates("melee"))
+        self.assertNotIn("Galatine", game_data.starting_candidates("primary"))
+        self.assertIn("Kunai", game_data.starting_candidates("secondary"))
+        self.assertNotIn("Kunai", game_data.starting_candidates("melee"))
 
 
 class TestQuestDataValidation(unittest.TestCase):

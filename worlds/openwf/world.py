@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, ClassVar
 
+from Options import Choice
 from worlds.AutoWorld import World
 
 from . import game_data, items, locations, patch, regions, rules, server_config, web_world
@@ -22,7 +23,6 @@ SLOT_OPTION_NAMES = (
     "component_blueprints",
     "orbiter_segments",
     "tutorial_checks",
-    "starting_loadout",
     "quest_rewards",
     "quest_unlocks",
     "death_link",
@@ -67,10 +67,16 @@ class OpenWFWorld(World):
         quest_names = sorted(game_data.QUESTS)
         self.goal_quest = quest_names[self.options.goal_quest.value]
         self.goal_quest_chain = game_data.required_quests(self.goal_quest)
-        self.starting_items = []
-        loadout = self.options.starting_loadout
-        if loadout != loadout.option_none:
-            self.starting_items = [game_data.STARTING_FRAMES[loadout.value], *game_data.STARTING_WEAPONS]
+        self.starting_items = [
+            name
+            for name in (
+                self.pick_starting_item("warframe", self.options.starting_warframe),
+                self.pick_starting_item("primary", self.options.starting_primary),
+                self.pick_starting_item("secondary", self.options.starting_secondary),
+                self.pick_starting_item("melee", self.options.starting_melee),
+            )
+            if name is not None
+        ]
 
         # Every quest that logic needs completed, with its prerequisites: the goal, quest-gated nodes, and the quests
         # whose rewards or unlocks are locations. Their access items must be in the pool.
@@ -87,6 +93,16 @@ class OpenWFWorld(World):
             for name in game_data.required_quests(quest_name):
                 if name not in self.gating_quests:
                     self.gating_quests.append(name)
+
+    def pick_starting_item(self, slot: str, option: Choice) -> str | None:
+        """The item for a starting gear option: the tutorial's, a random one, none, or the one that was chosen."""
+        if option.value == option.option_none:
+            return None
+        if option.value == option.option_any:
+            return self.random.choice(game_data.starting_candidates(slot))
+        if option.value == option.option_default:
+            return game_data.STARTING_DEFAULTS[slot]
+        return openwf_options.STARTING_CHOICES[slot][option.value]
 
     def apply_slot_data(self, slot_data: Mapping[str, Any]) -> None:
         for name in SLOT_OPTION_NAMES:

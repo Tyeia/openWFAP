@@ -25,8 +25,9 @@ Version 0.1.0 (Phase 1):
   blueprints, Orbiter segments, and so on). The vanilla item is not granted; it is an item in the pool instead.
 - **Quest unlocks:** quests that completing another quest would unlock (for example The Teacher after Vor's Prize).
   The unlock is a check, and you need the unlocked quest's access item to play it.
-- **Starting gear:** the tutorial's own gear is not given out, so the multiworld gives you a starting loadout when
-  you connect: Excalibur, Mag or Volt (your choice in the YAML) with the Braton, Lato and Skana.
+- **Starting gear:** the tutorial's own gear is not given out, so the multiworld gives you a starting Warframe and a
+  primary, secondary and melee weapon when you connect. By default that is Excalibur, Braton, Lato and Skana. Each of
+  the four can be set to any Warframe or weapon of that kind, to a random one (`any`), or to nothing.
 - **Items:** Junction Activations, quest access items for every quest that gates a node (and for the goal quest),
   Warframes, weapons, optional blueprints, and resource, Endo and syndicate medallion bundles as filler.
 - **Gating:** planets need their Junction Activation. Void branches, Deimos and Lua open by completing a node on

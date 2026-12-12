@@ -187,9 +187,9 @@ TUTORIAL: list[TutorialPickup] = [
     TutorialPickup(t["name"], t["id"], t["slot"]) for t in _rewards_raw.get("tutorial", [])
 ]
 
-# What a player starts with when the tutorial's gear is theirs from the beginning (see the starting_loadout option).
-STARTING_FRAMES = ("Excalibur", "Mag", "Volt")
-STARTING_WEAPONS = ("Braton", "Lato", "Skana")
+# What a player starts with when the tutorial's gear is theirs from the beginning (the starting_* options).
+STARTING_DEFAULTS = {"warframe": "Excalibur", "primary": "Braton", "secondary": "Lato", "melee": "Skana"}
+STARTING_WEAPON_CATEGORIES = {"primary": "LongGuns", "secondary": "Pistols", "melee": "Melee"}
 
 QUEST_REWARD_ITEMS: dict[str, int] = {i["name"]: i["id"] for i in _items_raw["quest_reward_items"]}
 
@@ -292,6 +292,13 @@ ITEM_GRANTS: dict[str, dict[str, Any]] = _build_grants()
 LOCATION_TRIGGERS: dict[str, dict[str, Any]] = _build_triggers()
 
 
+def starting_candidates(slot: str) -> list[str]:
+    """Names that can be chosen as the starting Warframe or the starting primary, secondary or melee weapon."""
+    if slot == "warframe":
+        return [frame.name for frame in FRAMES]
+    return [weapon.name for weapon in WEAPONS if weapon.category == STARTING_WEAPON_CATEGORIES[slot]]
+
+
 def _validate() -> None:
     """Hand-edited data (data/quests.json) is checked as a whole, so one run reports every mistake."""
     problems: list[str] = []
@@ -305,12 +312,11 @@ def _validate() -> None:
         for segment in quest.requires_segments:
             if segment not in SEGMENTS:
                 problems.append(f"{quest.name}: requires_segments '{segment}' is not an Orbiter segment")
-    for weapon in STARTING_WEAPONS:
-        if weapon not in {w.name for w in WEAPONS}:
-            problems.append(f"starting weapon '{weapon}' is not in the weapon list")
-    for frame in STARTING_FRAMES:
-        if frame not in {f.name for f in FRAMES}:
-            problems.append(f"starting Warframe '{frame}' is not in the Warframe list")
+    for slot, category in STARTING_WEAPON_CATEGORIES.items():
+        if STARTING_DEFAULTS[slot] not in starting_candidates(slot):
+            problems.append(f"default {slot} weapon '{STARTING_DEFAULTS[slot]}' is not in the {category} list")
+    if STARTING_DEFAULTS["warframe"] not in starting_candidates("warframe"):
+        problems.append(f"default Warframe '{STARTING_DEFAULTS['warframe']}' is not in the Warframe list")
     if problems:
         raise ValueError("OpenWF data problems:\n  " + "\n  ".join(problems))
 
