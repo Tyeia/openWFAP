@@ -158,7 +158,7 @@ def create_all_items(world: OpenWFWorld) -> None:
     # Items that quest rewards stand in for. A reward that is a finished Warframe or weapon brings its blueprints along
     # when component blueprints are on, like any other Warframe or weapon in the pool.
     if world.options.quest_rewards:
-        in_pool = {item.name for item in itempool}
+        in_pool = {item.name for item in itempool} | set(world.starting_items)
         gear_by_name = {gear.name: gear for gear in [*game_data.FRAMES, *game_data.WEAPONS]}
         for reward in game_data.QUEST_REWARDS:
             wanted = [reward.item]
@@ -182,9 +182,14 @@ def create_all_items(world: OpenWFWorld) -> None:
 
     chosen: list[str] = []
     if frame_budget:
-        chosen += _take(_packages(world, game_data.FRAMES), frame_budget, {item.name for item in itempool})
+        chosen += _take(
+            _packages(world, game_data.FRAMES),
+            frame_budget,
+            {item.name for item in itempool} | set(world.starting_items),
+        )
     if weapon_budget:
-        chosen += _take(_packages(world, game_data.WEAPONS), weapon_budget, {item.name for item in itempool} | set(chosen))
+        chosen += _take(_packages(world, game_data.WEAPONS), weapon_budget, {item.name for item in itempool} | set(chosen) | set(world.starting_items),
+        )
     itempool += [world.create_item(name) for name in chosen]
 
     # Everything left over (reserved filler plus any unused gear budget) is filler.

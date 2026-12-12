@@ -23,23 +23,31 @@ logger = logging.getLogger("OpenWF")
 
 BASE_CONFIG_NAME = "config-vanilla.json"
 
-# (option attribute, dotted config key, value to write when the option is on) for toggles; ranges write their value.
+# Settings every OpenWF slot gets, so that nobody runs into the live-service limits that the game is built around.
+FIXED_SETTINGS: dict[str, Any] = {
+    "fullyStockedVendors": True,
+    "worldState.resourceBoostAffectsAllPickups": False,
+    "worldState.baroAlwaysAvailable": True,
+    "worldState.baroFullyStocked": True,
+}
+
+# Cheats that SNS stores on the account's inventory rather than in config.json (the web UI toggles them). The server
+# turns these on for the account that plays the slot; see `account_cheats` in the slot data.
+ACCOUNT_CHEATS: tuple[str, ...] = (
+    "infinitePlatinum",
+    "infiniteRegalAya",
+    "noDailyStandingLimits",
+    "noDailyFocusLimit",
+    "noArgonCrystalDecay",
+)
+
+# (option attribute, dotted config key, value to write when the option is on) for the toggles in the YAML.
 TOGGLE_SETTINGS: tuple[tuple[str, str, Any], ...] = (
-    ("skip_tutorial", "skipTutorial", False),
+    ("skip_tutorial", "skipTutorial", True),
     ("disable_webui", "webui.enabled", False),
     ("prohibit_freecam", "tunables.prohibitFreecam", True),
     ("prohibit_teleport", "tunables.prohibitTeleport", True),
     ("prohibit_scripts", "tunables.prohibitScripts", True),
-    ("fullyStockedVendors", "fullyStockedVendors", True),
-    ("resourceBoostAffectsAllPickups", "worldState.resourceBoostAffectsAllPickups", False),
-    ("baroAlwaysAvailable", "worldState.baroAlwaysAvailable", True),
-    ("baroFullyStocked", "worldState.baroFullyStocked", True),
-    ("infinitePlatinum", "webui.nonAdminPermissions.toggleCheat.infinitePlatinum", True),
-    ("infiniteRegalAya", "webui.nonAdminPermissions.toggleCheat.infiniteRegalAya", True),
-    ("noDailyStandingLimits", "webui.nonAdminPermissions.toggleCheat.noDailyStandingLimits", True),
-    ("noDailyFocusLimit", "webui.nonAdminPermissions.toggleCheat.noDailyFocusLimit", True),
-    ("noArgonCrystalDecay", "webui.nonAdminPermissions.toggleCheat.noArgonCrystalDecay", True),
-    ("noArgonCrystalDecay", "webui.nonAdminPermissions.toggleCheat.noArgonCrystalDecay", True),
 )
 VALUE_SETTINGS: tuple[tuple[str, str], ...] = (
     ("credit_boost", "worldState.creditBoostMultiplier"),
@@ -83,6 +91,8 @@ def deep_merge(base: Mapping[str, Any], overrides: Mapping[str, Any]) -> dict[st
 def build_overrides(world: OpenWFWorld) -> dict[str, Any]:
     """The config changes this slot's YAML asks for, as a nested dictionary."""
     overrides: dict[str, Any] = {}
+    for dotted_key, value in FIXED_SETTINGS.items():
+        set_dotted(overrides, dotted_key, value)
     for option_name, dotted_key, value in TOGGLE_SETTINGS:
         if getattr(world.options, option_name):
             set_dotted(overrides, dotted_key, value)

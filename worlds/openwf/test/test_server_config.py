@@ -39,8 +39,12 @@ class TestBaseConfig(unittest.TestCase):
 
 
 class TestDefaultServerConfig(bases.OpenWFTestBase):
-    def test_default_has_no_overrides(self) -> None:
-        self.assertEqual(server_config.build_overrides(self.world), {})
+    def test_default_overrides_are_the_fixed_settings(self) -> None:
+        overrides = server_config.build_overrides(self.world)
+        self.assertTrue(overrides["fullyStockedVendors"])
+        self.assertTrue(overrides["worldState"]["baroAlwaysAvailable"])
+        self.assertTrue(overrides["worldState"]["baroFullyStocked"])
+        self.assertNotIn("skipTutorial", overrides)
 
     def test_config_adds_the_archipelago_block(self) -> None:
         base, _ = server_config.load_base_config(None)
@@ -64,10 +68,16 @@ class TestServerSettingsFromYaml(bases.OpenWFTestBase):
         self.assertEqual(
             overrides,
             {
+                "fullyStockedVendors": True,
                 "skipTutorial": True,
                 "webui": {"enabled": False},
                 "tunables": {"prohibitTeleport": True, "motd": "Hi"},
-                "worldState": {"creditBoostMultiplier": 3, "baroAlwaysAvailable": True},
+                "worldState": {
+                    "resourceBoostAffectsAllPickups": False,
+                    "baroAlwaysAvailable": True,
+                    "baroFullyStocked": True,
+                    "creditBoostMultiplier": 3,
+                },
             },
         )
 
@@ -85,3 +95,4 @@ class TestServerSettingsFromYaml(bases.OpenWFTestBase):
         slot_data = self.world.fill_slot_data()
         self.assertEqual(slot_data["server_config_overrides"], server_config.build_overrides(self.world))
         self.assertEqual(slot_data["slot_name"], self.multiworld.player_name[1])
+        self.assertEqual(slot_data["account_cheats"], list(server_config.ACCOUNT_CHEATS))

@@ -5,7 +5,7 @@ from Options import OptionError
 from test.general import setup_multiworld
 
 from . import bases
-from .. import game_data
+from .. import game_data, items
 from ..world import OpenWFWorld
 
 
@@ -66,9 +66,7 @@ class TestFillerOnly(bases.OpenWFTestBase):
 
     def test_only_resource_filler(self) -> None:
         allowed = {game_data.FILLER["resource_small"][0], game_data.FILLER["resource_large"][0]}
-        required = {p.junction_item for p in game_data.PLANETS.values()} | {
-            game_data.QUESTS[q].access_item for q in self.world.gating_quests
-        }
+        required = set(items.required_item_names(self.world))
         for item in self.multiworld.itempool:
             if item.name not in required:
                 self.assertIn(item.name, allowed)
@@ -91,9 +89,7 @@ class TestMedallionFillerOnly(bases.OpenWFTestBase):
         self.assertTrue(bundles)
         names = [item.name for item in self.multiworld.itempool]
         self.assertTrue(bundles & set(names))
-        required = {p.junction_item for p in game_data.PLANETS.values()} | {
-            game_data.QUESTS[q].access_item for q in self.world.gating_quests
-        }
+        required = set(items.required_item_names(self.world))
         for name in names:
             self.assertTrue(name in bundles or name in required, name)
 
