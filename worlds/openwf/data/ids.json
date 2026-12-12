@@ -1,6 +1,6 @@
 {
  "next_item_id": 7002029,
- "next_location_id": 7000284,
+ "next_location_id": 7000287,
  "items": {
   "frame:/Lotus/Powersuits/Ninja/Ninja": 7000001,
   "bp:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint": 7000002,
@@ -2314,6 +2314,9 @@
   "quest_unlock:/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain": 7000280,
   "quest_unlock:/Lotus/Types/Keys/SacrificeQuest/SacrificeQuestKeyChain": 7000281,
   "quest_unlock:/Lotus/Types/Keys/ModQuest/ModQuestKeyChain": 7000282,
-  "quest_unlock:/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain": 7000283
+  "quest_unlock:/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain": 7000283,
+  "tutorial:LongGuns": 7000284,
+  "tutorial:Pistols": 7000285,
+  "tutorial:Melee": 7000286
  }
 }

@@ -19,10 +19,14 @@ Version 0.1.0 (Phase 1):
     Neptune, Pluto, Eris, Sedna),
   - the four Void branches (Teshub from Phobos, Tiwaz from Europa, Ukko from Neptune, Aten from Sedna),
   - Deimos (from Mars), Lua (from Earth), Kuva Fortress, Zariman, Duviri, Hollvania and Dark Refractory.
+- **Tutorial checks:** the weapons the tutorial (Awakening) hands out, a primary, a secondary and a melee weapon.
+  Picking them up sends the checks. If you skip the tutorial, the server sends them for you.
 - **Quest rewards:** items that quests give, on completion or at a stage (Broken War from The Second Dream, Warframe
   blueprints, Orbiter segments, and so on). The vanilla item is not granted; it is an item in the pool instead.
 - **Quest unlocks:** quests that completing another quest would unlock (for example The Teacher after Vor's Prize).
   The unlock is a check, and you need the unlocked quest's access item to play it.
+- **Starting gear:** the tutorial's own gear is not given out, so the multiworld gives you a starting loadout when
+  you connect: Excalibur, Mag or Volt (your choice in the YAML) with the Braton, Lato and Skana.
 - **Items:** Junction Activations, quest access items for every quest that gates a node (and for the goal quest),
   Warframes, weapons, optional blueprints, and resource, Endo and syndicate medallion bundles as filler.
 - **Gating:** planets need their Junction Activation. Void branches, Deimos and Lua open by completing a node on

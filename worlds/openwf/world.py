@@ -21,6 +21,8 @@ SLOT_OPTION_NAMES = (
     "weapon_items",
     "component_blueprints",
     "orbiter_segments",
+    "tutorial_checks",
+    "starting_loadout",
     "quest_rewards",
     "quest_unlocks",
     "death_link",
@@ -53,6 +55,7 @@ class OpenWFWorld(World):
 
     goal_quest: str
     goal_quest_chain: list[str]
+    starting_items: list[str]  # given as start inventory (the tutorial's own gear is not given out)
     gating_quests: list[str]  # every quest whose access item is in the pool: the goal chain plus node gates
 
     def generate_early(self) -> None:
@@ -64,6 +67,11 @@ class OpenWFWorld(World):
         quest_names = sorted(game_data.QUESTS)
         self.goal_quest = quest_names[self.options.goal_quest.value]
         self.goal_quest_chain = game_data.required_quests(self.goal_quest)
+        self.starting_items = []
+        loadout = self.options.starting_loadout
+        if loadout != loadout.option_none:
+            self.starting_items = [game_data.STARTING_FRAMES[loadout.value], *game_data.STARTING_WEAPONS]
+
         # Every quest that logic needs completed, with its prerequisites: the goal, quest-gated nodes, and the quests
         # whose rewards or unlocks are locations. Their access items must be in the pool.
         needed = [*self.goal_quest_chain]
@@ -99,6 +107,8 @@ class OpenWFWorld(World):
         rules.set_all_rules(self)
 
     def create_items(self) -> None:
+        for name in self.starting_items:
+            self.multiworld.push_precollected(self.create_item(name))
         items.create_all_items(self)
 
     def create_item(self, name: str) -> items.OpenWFItem:
@@ -163,6 +173,7 @@ class OpenWFWorld(World):
         slot_data: dict[str, Any] = self.options.as_dict(*SLOT_OPTION_NAMES)
         slot_data["goal_quest_key"] = game_data.QUESTS[self.goal_quest].key
         slot_data["required_quest_keys"] = [game_data.QUESTS[q].key for q in self.goal_quest_chain]
+        slot_data["account_cheats"] = list(server_config.ACCOUNT_CHEATS)
         slot_data["server_config_overrides"] = server_config.build_overrides(self)
         slot_data["slot_name"] = self.player_name
         slot_data["data_version"] = game_data.EXPORT_VERSION

@@ -95,6 +95,33 @@ class QuestUnlocks(DefaultOnToggle):
     display_name = "Quest Unlocks"
 
 
+class TutorialChecks(DefaultOnToggle):
+    """
+    The weapons the tutorial (Awakening) hands out, a primary, a secondary and a melee weapon, become locations.
+    Picking them up in the tutorial sends the checks. If you skip the tutorial (Skip Tutorial), the server sends them
+    for you.
+    """
+
+    display_name = "Tutorial Checks"
+
+
+class StartingLoadout(Choice):
+    """
+    The gear you start with, given to you by the multiworld as soon as you connect. The tutorial's own gear is not
+    given out (see Tutorial Checks), so without a starting loadout you would have nothing to play with.
+
+    Excalibur, Mag, Volt: that Warframe, plus the Braton, Lato and Skana.
+    None: nothing. You start with whatever your start inventory gives you.
+    """
+
+    display_name = "Starting Loadout"
+    option_excalibur = 0
+    option_mag = 1
+    option_volt = 2
+    option_none = 3
+    default = option_excalibur
+
+
 class WarframeShare(Range):
     """
     Of the pool slots used for Warframes and weapons, the percentage given to Warframes.
@@ -224,6 +251,8 @@ class OpenWFOptions(PerGameCommonOptions):
     weapon_items: WeaponItems
     component_blueprints: ComponentBlueprints
     orbiter_segments: OrbiterSegments
+    tutorial_checks: TutorialChecks
+    starting_loadout: StartingLoadout
     quest_rewards: QuestRewards
     quest_unlocks: QuestUnlocks
     warframe_share: WarframeShare
@@ -246,7 +275,8 @@ class OpenWFOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup("Goal", [Goal, GoalQuest]),
     OptionGroup("Logic", [JunctionActivationUnlocksPrevious]),
-    OptionGroup("Locations", [QuestRewards, QuestUnlocks]),
+    OptionGroup("Locations", [TutorialChecks, QuestRewards, QuestUnlocks]),
+    OptionGroup("Starting Gear", [StartingLoadout]),
     OptionGroup(
         "Item Pool",
         [WarframeItems, WeaponItems, ComponentBlueprints, OrbiterSegments, WarframeShare, FillerPercentage, ResourceBundleFiller, EndoBundleFiller, SyndicateMedallionFiller],

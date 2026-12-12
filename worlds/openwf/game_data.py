@@ -140,13 +140,21 @@ def _gear(raw: dict[str, Any]) -> Gear:
 FRAMES: list[Gear] = [_gear(f) for f in _items_raw["frames"]]
 WEAPONS: list[Gear] = [_gear(w) for w in _items_raw["weapons"]]
 
+# Quests that are never in the pool and that every player is assumed to have done by the time anything depends on them.
+# Awakening is the tutorial: it is not a quest with an access item, and what it gives is covered by the tutorial checks.
+ASSUMED_COMPLETE_QUESTS = frozenset({"Awakening"})
+
 QUESTS: dict[str, Quest] = {
     q["name"]: Quest(
         q["key"],
         q["name"],
-        tuple(dict.fromkeys([*q["prerequisites"], *q.get("unlocked_by", [])])),
-        tuple(q["requires_planets"]),
-        tuple(q["requires_segments"]),
+        tuple(
+            name
+            for name in dict.fromkeys([*q.get("prerequisites", []), *q.get("unlocked_by", [])])
+            if name not in ASSUMED_COMPLETE_QUESTS
+        ),
+        tuple(q.get("requires_planets", [])),
+        tuple(q.get("requires_segments", [])),
         q["access_item"],
         q["access_id"],
     )
@@ -165,6 +173,24 @@ QUEST_UNLOCKS: list[QuestUnlock] = [
     QuestUnlock(u["name"], u["id"], _quest_name_by_key[u["target"]], tuple(_quest_name_by_key[k] for k in u["sources"]))
     for u in _rewards_raw["unlocks"]
 ]
+
+
+class TutorialPickup(NamedTuple):
+    """A weapon the tutorial hands out. Picking it up (or skipping the tutorial) is a check."""
+
+    name: str
+    id: int
+    slot: str  # "LongGuns", "Pistols" or "Melee": which of the tutorial's weapons
+
+
+TUTORIAL: list[TutorialPickup] = [
+    TutorialPickup(t["name"], t["id"], t["slot"]) for t in _rewards_raw.get("tutorial", [])
+]
+
+# What a player starts with when the tutorial's gear is theirs from the beginning (see the starting_loadout option).
+STARTING_FRAMES = ("Excalibur", "Mag", "Volt")
+STARTING_WEAPONS = ("Braton", "Lato", "Skana")
+
 QUEST_REWARD_ITEMS: dict[str, int] = {i["name"]: i["id"] for i in _items_raw["quest_reward_items"]}
 
 SEGMENTS: dict[str, tuple[int, str]] = {s["name"]: (s["id"], s["key"]) for s in _items_raw["segments"]}
@@ -251,6 +277,8 @@ def _build_triggers() -> dict[str, dict[str, Any]]:
             "type": reward.item_type,
             "trigger": reward.trigger,
         }
+    for pickup in TUTORIAL:
+        triggers[pickup.name] = {"kind": "tutorial_gear", "slot": pickup.slot}
     for unlock in QUEST_UNLOCKS:
         triggers[unlock.name] = {
             "kind": "quest_unlock",
@@ -262,3 +290,29 @@ def _build_triggers() -> dict[str, dict[str, Any]]:
 
 ITEM_GRANTS: dict[str, dict[str, Any]] = _build_grants()
 LOCATION_TRIGGERS: dict[str, dict[str, Any]] = _build_triggers()
+
+
+def _validate() -> None:
+    """Hand-edited data (data/quests.json) is checked as a whole, so one run reports every mistake."""
+    problems: list[str] = []
+    for quest in QUESTS.values():
+        for name in quest.prerequisites:
+            if name not in QUESTS:
+                problems.append(f"{quest.name}: prerequisite '{name}' is not a quest")
+        for region in quest.requires_planets:
+            if region not in REGION_NAMES:
+                problems.append(f"{quest.name}: requires_planets '{region}' is not a planet or area")
+        for segment in quest.requires_segments:
+            if segment not in SEGMENTS:
+                problems.append(f"{quest.name}: requires_segments '{segment}' is not an Orbiter segment")
+    for weapon in STARTING_WEAPONS:
+        if weapon not in {w.name for w in WEAPONS}:
+            problems.append(f"starting weapon '{weapon}' is not in the weapon list")
+    for frame in STARTING_FRAMES:
+        if frame not in {f.name for f in FRAMES}:
+            problems.append(f"starting Warframe '{frame}' is not in the Warframe list")
+    if problems:
+        raise ValueError("OpenWF data problems:\n  " + "\n  ".join(problems))
+
+
+_validate()

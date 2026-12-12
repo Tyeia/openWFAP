@@ -34,6 +34,8 @@ WEAPON_CATEGORIES = {"Pistols", "Melee", "LongGuns"}
 PART_RENAMES = {"Helmet": "Neuroptics"}
 # Filler is defined here (not derived from the export). The server decides the actual contents of each bundle.
 SEGMENT_PREFIX = "/Lotus/Types/Items/ShipFeatureItems/"
+# The weapons the tutorial (Awakening) hands out. SNS gives them in addStartingGear(); each becomes a check.
+TUTORIAL_PICKUPS = (("LongGuns", "Primary"), ("Pistols", "Secondary"), ("Melee", "Melee"))
 # Quest requirements that are not quests or planets and are not in the game data. Applied the first time a quest is
 # written to quests.json; after that, quests.json is the source of truth and edits to it are preserved.
 DEFAULT_QUEST_SEGMENTS = {"Apostasy Prologue": ["Personal Quarters Segment"]}
@@ -573,7 +575,11 @@ def main() -> None:
     for quest in quests:
         quest["unlocked_by"] = unlocked_by.get(quest["key"], [])
     dump(quest_path, quests)
-    dump(out_dir / "quest_rewards.json", {"rewards": quest_rewards, "unlocks": quest_unlocks})
+    tutorial = [
+        {"id": registry.location(f"tutorial:{slot}"), "name": f"Awakening: {label} Weapon", "slot": slot}
+        for slot, label in TUTORIAL_PICKUPS
+    ]
+    dump(out_dir / "quest_rewards.json", {"rewards": quest_rewards, "unlocks": quest_unlocks, "tutorial": tutorial})
     if skipped_rewards:
         print("Skipped rewards without a usable item name:", ", ".join(skipped_rewards))
 

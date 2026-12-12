@@ -26,7 +26,8 @@ class TestSpecsCoverEverything(unittest.TestCase):
             {"junction", "quest_access", "item", "ship_feature", "medallion_bundle", "filler"},
         )
         self.assertLessEqual(
-            {t["kind"] for t in game_data.LOCATION_TRIGGERS.values()}, {"node", "quest_reward", "quest_unlock"}
+            {t["kind"] for t in game_data.LOCATION_TRIGGERS.values()},
+            {"node", "quest_reward", "quest_unlock", "tutorial_gear"},
         )
 
 
@@ -70,14 +71,16 @@ class TestPatchFile(unittest.TestCase):
         self.assertEqual(slot["seed_name"], "1234567890")
         self.assertEqual(slot["game"], "OpenWF")
         self.assertTrue(slot["slot_data"]["junction_unlocks_previous"])
-        self.assertEqual(slot["slot_data"]["server_config_overrides"], {"skipTutorial": True})
+        self.assertTrue(slot["slot_data"]["server_config_overrides"]["skipTutorial"])
+        self.assertTrue(slot["slot_data"]["server_config_overrides"]["worldState"]["baroAlwaysAvailable"])
+        self.assertIn("noDailyStandingLimits", slot["slot_data"]["account_cheats"])
 
     def test_locations(self) -> None:
         data = self.load("locations.json")
         expected = {loc.address for loc in self.multiworld.get_locations(1) if loc.address is not None}
         self.assertEqual({int(k) for k in data}, expected)
         for entry in data.values():
-            self.assertIn(entry["trigger"]["kind"], {"node", "quest_reward", "quest_unlock"})
+            self.assertIn(entry["trigger"]["kind"], {"node", "quest_reward", "quest_unlock", "tutorial_gear"})
             self.assertEqual(set(entry["item"]), {"name", "player", "game", "classification"})
             self.assertEqual(entry["item"]["game"], "OpenWF")
         node = next(n for n in game_data.NODES if n.name == "Earth: Lith")
@@ -90,6 +93,7 @@ class TestPatchFile(unittest.TestCase):
             for loc in self.multiworld.get_filled_locations()
             if loc.item.player == 1 and loc.item.code is not None
         }
+        received.update({item.code: item.name for item in self.multiworld.precollected_items[1]})
         self.assertEqual({int(k): v["name"] for k, v in data.items()}, received)
         for entry in data.values():
             self.assertIn("kind", entry["grant"])
