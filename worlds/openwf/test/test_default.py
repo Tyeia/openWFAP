@@ -6,8 +6,13 @@ from .. import game_data
 
 class TestDefaultOptions(bases.OpenWFTestBase):
     def test_pool_matches_locations(self) -> None:
-        # Nodes, quest rewards and quest unlocks (the locked goal event is not counted).
-        expected = len(game_data.NODES) + len(game_data.QUEST_REWARDS) + len(game_data.QUEST_UNLOCKS)
+        # Nodes, quest rewards, quest unlocks and tutorial pickups (the locked goal event is not counted).
+        expected = (
+            len(game_data.NODES)
+            + len(game_data.QUEST_REWARDS)
+            + len(game_data.QUEST_UNLOCKS)
+            + len(game_data.TUTORIAL)
+        )
         self.assertEqual(len(self.multiworld.get_unfilled_locations(1)), expected)
 
     def test_start_planet_needs_no_items(self) -> None:

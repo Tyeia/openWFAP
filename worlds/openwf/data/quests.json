@@ -32,7 +32,7 @@
  {
   "key": "/Lotus/Types/Keys/WraithQuest/WraithQuestKeyChain",
   "name": "Call of the Tempestarii",
-  "prerequisites": ["Deadlock Protocol", "Rising Tide"],
+  "prerequisites": ["The Deadlock Protocol", "Rising Tide"],
   "requires_planets": [],
   "access_item": "Call of the Tempestarii Quest Access",
   "access_id": 7001903,

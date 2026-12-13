@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from Options import Choice, DeathLink, DefaultOnToggle, OptionDict, OptionGroup, PerGameCommonOptions, Range, Toggle
 
-from .game_data import QUESTS, slugify
+from .game_data import QUESTS, STARTING_DEFAULTS, slugify, starting_candidates
 
 _DEFAULT_QUEST = "The War Within"
 
@@ -93,6 +93,104 @@ class QuestUnlocks(DefaultOnToggle):
     """
 
     display_name = "Quest Unlocks"
+
+
+class TutorialChecks(DefaultOnToggle):
+    """
+    The weapons the tutorial (Awakening) hands out, a primary, a secondary and a melee weapon, become locations.
+    Picking them up in the tutorial sends the checks. If you skip the tutorial (Skip Tutorial), the server sends them
+    for you.
+    """
+
+    display_name = "Tutorial Checks"
+
+
+def _unique_slugs(names: list[str]) -> dict[str, str]:
+    """A YAML-safe option name for each item name, made unique if two names would collapse to the same slug."""
+    slugs: dict[str, str] = {}
+    used = {"default", "any", "none"}
+    for name in names:
+        slug = slugify(name) or "item"
+        candidate, counter = slug, 2
+        while candidate in used:
+            candidate, counter = f"{slug}_{counter}", counter + 1
+        used.add(candidate)
+        slugs[name] = candidate
+    return slugs
+
+
+# Which item each starting gear option value stands for: STARTING_CHOICES[slot][value] -> item name.
+STARTING_CHOICES: dict[str, dict[int, str]] = {}
+_FIRST_NAMED_VALUE = 3
+
+_STARTING_GEAR_HELP = """
+    default: the tutorial's gear ({default}).
+    any: one picked at random from all of them.
+    none: nothing.
+    Anything else is that exact item. Writing "random" picks one of all the options, including none.
+    """
+
+
+class StartingWarframe(Choice):
+    __doc__ = (
+        "The Warframe you start with, given to you by the multiworld when you connect. The tutorial's own gear is not "
+        "given out (see Tutorial Checks), so without starting gear you would have nothing to play with."
+        + _STARTING_GEAR_HELP.format(default=STARTING_DEFAULTS["warframe"])
+    )
+    display_name = "Starting Warframe"
+    option_default = 0
+    option_any = 1
+    option_none = 2
+    default = option_default
+    _names = starting_candidates("warframe")
+    for _value, (_name, _slug) in enumerate(_unique_slugs(_names).items(), start=_FIRST_NAMED_VALUE):
+        vars()[f"option_{_slug}"] = _value
+    STARTING_CHOICES["warframe"] = {_i: _n for _i, _n in enumerate(_names, start=_FIRST_NAMED_VALUE)}
+    del _names, _value, _name, _slug
+
+
+class StartingPrimary(Choice):
+    __doc__ = "The primary weapon you start with." + _STARTING_GEAR_HELP.format(default=STARTING_DEFAULTS["primary"])
+    display_name = "Starting Primary Weapon"
+    option_default = 0
+    option_any = 1
+    option_none = 2
+    default = option_default
+    _names = starting_candidates("primary")
+    for _value, (_name, _slug) in enumerate(_unique_slugs(_names).items(), start=_FIRST_NAMED_VALUE):
+        vars()[f"option_{_slug}"] = _value
+    STARTING_CHOICES["primary"] = {_i: _n for _i, _n in enumerate(_names, start=_FIRST_NAMED_VALUE)}
+    del _names, _value, _name, _slug
+
+
+class StartingSecondary(Choice):
+    __doc__ = "The secondary weapon you start with." + _STARTING_GEAR_HELP.format(
+        default=STARTING_DEFAULTS["secondary"]
+    )
+    display_name = "Starting Secondary Weapon"
+    option_default = 0
+    option_any = 1
+    option_none = 2
+    default = option_default
+    _names = starting_candidates("secondary")
+    for _value, (_name, _slug) in enumerate(_unique_slugs(_names).items(), start=_FIRST_NAMED_VALUE):
+        vars()[f"option_{_slug}"] = _value
+    STARTING_CHOICES["secondary"] = {_i: _n for _i, _n in enumerate(_names, start=_FIRST_NAMED_VALUE)}
+    del _names, _value, _name, _slug
+
+
+class StartingMelee(Choice):
+    __doc__ = "The melee weapon you start with." + _STARTING_GEAR_HELP.format(default=STARTING_DEFAULTS["melee"])
+    display_name = "Starting Melee Weapon"
+    option_default = 0
+    option_any = 1
+    option_none = 2
+    default = option_default
+    _names = starting_candidates("melee")
+    for _value, (_name, _slug) in enumerate(_unique_slugs(_names).items(), start=_FIRST_NAMED_VALUE):
+        vars()[f"option_{_slug}"] = _value
+    STARTING_CHOICES["melee"] = {_i: _n for _i, _n in enumerate(_names, start=_FIRST_NAMED_VALUE)}
+    del _names, _value, _name, _slug
 
 
 class WarframeShare(Range):
@@ -224,6 +322,11 @@ class OpenWFOptions(PerGameCommonOptions):
     weapon_items: WeaponItems
     component_blueprints: ComponentBlueprints
     orbiter_segments: OrbiterSegments
+    tutorial_checks: TutorialChecks
+    starting_warframe: StartingWarframe
+    starting_primary: StartingPrimary
+    starting_secondary: StartingSecondary
+    starting_melee: StartingMelee
     quest_rewards: QuestRewards
     quest_unlocks: QuestUnlocks
     warframe_share: WarframeShare
@@ -246,7 +349,8 @@ class OpenWFOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup("Goal", [Goal, GoalQuest]),
     OptionGroup("Logic", [JunctionActivationUnlocksPrevious]),
-    OptionGroup("Locations", [QuestRewards, QuestUnlocks]),
+    OptionGroup("Locations", [TutorialChecks, QuestRewards, QuestUnlocks]),
+    OptionGroup("Starting Gear", [StartingWarframe, StartingPrimary, StartingSecondary, StartingMelee]),
     OptionGroup(
         "Item Pool",
         [WarframeItems, WeaponItems, ComponentBlueprints, OrbiterSegments, WarframeShare, FillerPercentage, ResourceBundleFiller, EndoBundleFiller, SyndicateMedallionFiller],

@@ -18,6 +18,7 @@ It is to the server what a ROM patch is to an emulator: SpaceNinjaServer reads i
 zip with:
 
 - `config.json`: the SpaceNinjaServer config for your slot. It starts from SNS's own `config-vanilla.json`, applies the
+  fixed settings every slot gets (fully stocked vendors, Baro always available and fully stocked) and the
   **Server Settings** from your YAML (skip tutorial, disable the web UI, boosts, and any other setting through
   `server_config_overrides` with dotted keys), and fills in the `archipelago` block with your slot name. You still need to
   add the room's address (and password).
@@ -50,3 +51,9 @@ Quest prerequisites are not part of the public game data. They are listed in `da
 
 `data/quest_rewards_manual.json` holds rewards and unlock rules that SpaceNinjaServer implements in code and the public
 game data lacks (Broken War from The Second Dream, for example). Add to it by hand; the generator never overwrites it.
+
+## Quality of life
+
+Every OpenWF slot also gets these cheats turned on for the account that plays it, so nobody has to deal with the
+game's daily limits: infinite platinum, infinite Regal Aya, no daily standing limits, no daily Focus limit, and no
+Argon Crystal decay. The server applies them when it starts; they are listed as `account_cheats` in the slot data.

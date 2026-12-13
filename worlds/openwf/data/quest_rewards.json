@@ -425,5 +425,22 @@
     "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain": "completion"
    }
   }
+ ],
+ "tutorial": [
+  {
+   "id": 7000284,
+   "name": "Awakening: Primary Weapon",
+   "slot": "LongGuns"
+  },
+  {
+   "id": 7000285,
+   "name": "Awakening: Secondary Weapon",
+   "slot": "Pistols"
+  },
+  {
+   "id": 7000286,
+   "name": "Awakening: Melee Weapon",
+   "slot": "Melee"
+  }
  ]
 }
