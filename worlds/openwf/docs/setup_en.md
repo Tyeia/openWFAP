@@ -49,8 +49,9 @@ zip with:
 - `config.json`: the SpaceNinjaServer config for your slot. It starts from SNS's own `config-vanilla.json`, applies the
   fixed settings every slot gets (fully stocked vendors, Baro always available and fully stocked) and the
   **Server Settings** from your YAML (skip tutorial, disable the web UI, boosts, and any other setting through
-  `server_config_overrides` with dotted keys), and fills in the `archipelago` block with your slot name. You still need to
-  add the room's address (and password).
+  `server_config_overrides` with dotted keys). Your chosen starting Warframe and weapons are also written to
+  `inventoryDefaults`. The `archipelago` block is filled in with your slot name. You still need to add the room's
+  address (and password).
 - `slot.json`: your slot name, the seed, and the slot data.
 - `items.json`: every item your slot can receive, and what to do with each (unlock a junction, give an item, ...).
 - `locations.json`: every location in your slot, which game event completes it, and what is in it.
