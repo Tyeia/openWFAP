@@ -1,3 +1,6 @@
+from pathlib import Path
+
+import Utils
 from settings import Group, OptionalUserFolderPath
 
 
@@ -12,3 +15,13 @@ class OpenWFSettings(Group):
         required = False
 
     sns_path: SNSPath = SNSPath("")
+
+
+def configured_sns_path(setting: OpenWFSettings.SNSPath | str | None) -> str | None:
+    """The SNS folder from host.yaml, or None when it is empty. (An empty folder setting reads back as the Archipelago
+    folder itself, which is not a SpaceNinjaServer folder.)"""
+    if not setting:
+        return None
+    if Path(str(setting)).resolve() == Path(Utils.user_path()).resolve():
+        return None
+    return str(setting)
