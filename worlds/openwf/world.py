@@ -10,7 +10,7 @@ from worlds.AutoWorld import World
 
 from . import game_data, items, locations, patch, regions, rules, server_config, web_world
 from . import options as openwf_options
-from .world_settings import OpenWFSettings
+from .world_settings import OpenWFSettings, configured_sns_path
 
 # Options that are copied into slot data. The server integration reads them, and Universal Tracker uses them to
 # regenerate the same world without the player's YAML.
@@ -96,11 +96,11 @@ class OpenWFWorld(World):
 
     def pick_starting_item(self, slot: str, option: Choice) -> str | None:
         """The item for a starting gear option: the tutorial's, a random one, none, or the one that was chosen."""
-        if option.value == option.option_none:
+        if option.value == openwf_options.STARTING_NONE:
             return None
-        if option.value == option.option_any:
+        if option.value == openwf_options.STARTING_ANY:
             return self.random.choice(game_data.starting_candidates(slot))
-        if option.value == option.option_default:
+        if option.value == openwf_options.STARTING_DEFAULT:
             return game_data.STARTING_DEFAULTS[slot]
         return openwf_options.STARTING_CHOICES[slot][option.value]
 
@@ -135,7 +135,7 @@ class OpenWFWorld(World):
 
     def generate_output(self, output_directory: str) -> None:
         """Writes the .apopenwf patch file that the SpaceNinjaServer uses to play this slot."""
-        sns_path = str(self.settings.sns_path) if self.settings.sns_path else None
+        sns_path = configured_sns_path(self.settings.sns_path)
         base, _source = server_config.load_base_config(sns_path)
         config = server_config.build_config(base, server_config.build_overrides(self), self.player_name)
 
@@ -180,7 +180,8 @@ class OpenWFWorld(World):
             "items.json": json.dumps(received, indent=1) + "\n",
             "locations.json": json.dumps(locations, indent=1) + "\n",
         }
-        out_path = Path(output_directory) / f"{self.multiworld.get_out_file_name_base(self.player)}{patch.OpenWFPatch.patch_file_ending}"
+        file_name = self.multiworld.get_out_file_name_base(self.player) + patch.OpenWFPatch.patch_file_ending
+        out_path = Path(output_directory) / file_name
         patch.OpenWFPatch(
             path=str(out_path), player=self.player, player_name=self.player_name, files=files
         ).write()

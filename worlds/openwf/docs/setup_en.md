@@ -11,6 +11,35 @@
 2. Place it in the `custom_worlds` folder of your Archipelago installation (or double-click it).
 3. Generate a YAML with the Options Creator and run your multiworld.
 
+## Setting up and starting the server
+
+Open your `.apopenwf` patch file with the Archipelago Launcher (double-click it if your install has the file type
+registered, or use **Open Patch** in the Launcher and pick the file, or start **OpenWF Server Setup** from the
+Launcher's client list and pick it there). It then:
+
+1. asks where your SpaceNinjaServer folder is, and remembers it in `host.yaml` (`openwf_options: sns_path`);
+2. puts the patch's settings into `config.json` in that folder: it creates the file if there is none, and otherwise
+   changes only the settings your YAML asked for (your ports, room address and everything else are kept, and the
+   first change is backed up as `config.json.bak`);
+3. copies the patch into the server folder as `archipelago.apopenwf`;
+4. asks for the room's address and password if `config.json` has none;
+5. installs the server's dependencies the first time, and starts the server (in its own window on Windows, otherwise
+   in the background, logging to `openwf-server.log` in the server folder).
+
+The server is not started if the room address is missing, or if the prerequisites below are not installed. In that
+case you are told what is missing, and opening the patch again continues from there.
+
+### What you need installed
+
+- **Node.js and npm.** Node.js 22.6 or newer is simplest (the server then runs its TypeScript directly). Older
+  versions also work, but the server has to be built first, which the setup does for you.
+- **An internet connection the first time.** npm downloads the server's dependencies, and the server downloads its
+  embedded MongoDB when it first starts.
+- **Nothing else for the server itself.** There is no separate MongoDB to install, unless your `config.json` sets
+  `database` to a connection string. Git is only needed for SpaceNinjaServer's own update scripts.
+- To actually play, the Warframe client set up for OpenWF (the bootstrapper) as usual. That is not needed to run the
+  server.
+
 ## The patch file
 
 Generation writes a patch file for each OpenWF slot, `AP_<seed>_P<slot>_<name>.apopenwf`, into the generated archive.

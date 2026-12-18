@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Any
 
 from Options import Choice, DeathLink, DefaultOnToggle, OptionDict, OptionGroup, PerGameCommonOptions, Range, Toggle
 
@@ -123,6 +124,9 @@ def _unique_slugs(names: list[str]) -> dict[str, str]:
 STARTING_CHOICES: dict[str, dict[int, str]] = {}
 _FIRST_NAMED_VALUE = 3
 
+# Values shared by the four starting gear options; the named items come after these.
+STARTING_DEFAULT, STARTING_ANY, STARTING_NONE = 0, 1, 2
+
 _STARTING_GEAR_HELP = """
     default: the tutorial's gear ({default}).
     any: one picked at random from all of them.
@@ -138,9 +142,9 @@ class StartingWarframe(Choice):
         + _STARTING_GEAR_HELP.format(default=STARTING_DEFAULTS["warframe"])
     )
     display_name = "Starting Warframe"
-    option_default = 0
-    option_any = 1
-    option_none = 2
+    option_default = STARTING_DEFAULT
+    option_any = STARTING_ANY
+    option_none = STARTING_NONE
     default = option_default
     _names = starting_candidates("warframe")
     for _value, (_name, _slug) in enumerate(_unique_slugs(_names).items(), start=_FIRST_NAMED_VALUE):
@@ -152,9 +156,9 @@ class StartingWarframe(Choice):
 class StartingPrimary(Choice):
     __doc__ = "The primary weapon you start with." + _STARTING_GEAR_HELP.format(default=STARTING_DEFAULTS["primary"])
     display_name = "Starting Primary Weapon"
-    option_default = 0
-    option_any = 1
-    option_none = 2
+    option_default = STARTING_DEFAULT
+    option_any = STARTING_ANY
+    option_none = STARTING_NONE
     default = option_default
     _names = starting_candidates("primary")
     for _value, (_name, _slug) in enumerate(_unique_slugs(_names).items(), start=_FIRST_NAMED_VALUE):
@@ -168,9 +172,9 @@ class StartingSecondary(Choice):
         default=STARTING_DEFAULTS["secondary"]
     )
     display_name = "Starting Secondary Weapon"
-    option_default = 0
-    option_any = 1
-    option_none = 2
+    option_default = STARTING_DEFAULT
+    option_any = STARTING_ANY
+    option_none = STARTING_NONE
     default = option_default
     _names = starting_candidates("secondary")
     for _value, (_name, _slug) in enumerate(_unique_slugs(_names).items(), start=_FIRST_NAMED_VALUE):
@@ -182,9 +186,9 @@ class StartingSecondary(Choice):
 class StartingMelee(Choice):
     __doc__ = "The melee weapon you start with." + _STARTING_GEAR_HELP.format(default=STARTING_DEFAULTS["melee"])
     display_name = "Starting Melee Weapon"
-    option_default = 0
-    option_any = 1
-    option_none = 2
+    option_default = STARTING_DEFAULT
+    option_any = STARTING_ANY
+    option_none = STARTING_NONE
     default = option_default
     _names = starting_candidates("melee")
     for _value, (_name, _slug) in enumerate(_unique_slugs(_names).items(), start=_FIRST_NAMED_VALUE):
@@ -353,7 +357,17 @@ option_groups = [
     OptionGroup("Starting Gear", [StartingWarframe, StartingPrimary, StartingSecondary, StartingMelee]),
     OptionGroup(
         "Item Pool",
-        [WarframeItems, WeaponItems, ComponentBlueprints, OrbiterSegments, WarframeShare, FillerPercentage, ResourceBundleFiller, EndoBundleFiller, SyndicateMedallionFiller],
+        [
+            WarframeItems,
+            WeaponItems,
+            ComponentBlueprints,
+            OrbiterSegments,
+            WarframeShare,
+            FillerPercentage,
+            ResourceBundleFiller,
+            EndoBundleFiller,
+            SyndicateMedallionFiller,
+        ],
     ),
     OptionGroup("Multiworld", [DeathLink]),
     OptionGroup(
@@ -372,4 +386,4 @@ option_groups = [
     ),
 ]
 
-option_presets: dict = {}
+option_presets: dict[str, dict[str, Any]] = {}
