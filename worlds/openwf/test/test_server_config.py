@@ -44,6 +44,15 @@ class TestDefaultServerConfig(bases.OpenWFTestBase):
         self.assertTrue(overrides["fullyStockedVendors"])
         self.assertTrue(overrides["worldState"]["baroAlwaysAvailable"])
         self.assertTrue(overrides["worldState"]["baroFullyStocked"])
+        self.assertEqual(
+            overrides["inventoryDefaults"],
+            {
+                "Suits": [{"ItemType": game_data.ITEM_GRANTS["Excalibur"]["type"]}],
+                "LongGuns": [{"ItemType": game_data.ITEM_GRANTS["Braton"]["type"]}],
+                "Pistols": [{"ItemType": game_data.ITEM_GRANTS["Lato"]["type"]}],
+                "Melee": [{"ItemType": game_data.ITEM_GRANTS["Skana"]["type"]}],
+            },
+        )
         self.assertNotIn("skipTutorial", overrides)
 
     def test_config_adds_the_archipelago_block(self) -> None:
@@ -69,6 +78,12 @@ class TestServerSettingsFromYaml(bases.OpenWFTestBase):
             overrides,
             {
                 "fullyStockedVendors": True,
+                "inventoryDefaults": {
+                    "Suits": [{"ItemType": game_data.ITEM_GRANTS["Excalibur"]["type"]}],
+                    "LongGuns": [{"ItemType": game_data.ITEM_GRANTS["Braton"]["type"]}],
+                    "Pistols": [{"ItemType": game_data.ITEM_GRANTS["Lato"]["type"]}],
+                    "Melee": [{"ItemType": game_data.ITEM_GRANTS["Skana"]["type"]}],
+                },
                 "skipTutorial": True,
                 "webui": {"enabled": False},
                 "tunables": {"prohibitTeleport": True, "motd": "Hi"},
@@ -84,6 +99,7 @@ class TestServerSettingsFromYaml(bases.OpenWFTestBase):
     def test_overrides_are_applied_over_the_base(self) -> None:
         base, _ = server_config.load_base_config(None)
         config = server_config.build_config(base, server_config.build_overrides(self.world), "P")
+        self.assertEqual(config["inventoryDefaults"]["Suits"], [{"ItemType": game_data.ITEM_GRANTS["Excalibur"]["type"]}])
         self.assertTrue(config["skipTutorial"])
         self.assertFalse(config["webui"]["enabled"])
         self.assertTrue(config["tunables"]["prohibitTeleport"])
@@ -96,3 +112,23 @@ class TestServerSettingsFromYaml(bases.OpenWFTestBase):
         self.assertEqual(slot_data["server_config_overrides"], server_config.build_overrides(self.world))
         self.assertEqual(slot_data["slot_name"], self.multiworld.player_name[1])
         self.assertEqual(slot_data["account_cheats"], list(server_config.ACCOUNT_CHEATS))
+
+
+class TestStartingInventoryDefaults(bases.OpenWFTestBase):
+    options = {
+        "starting_warframe": "volt",
+        "starting_primary": "none",
+        "starting_secondary": "kunai",
+        "starting_melee": "none",
+    }
+
+    def test_selected_starting_gear_is_put_in_the_matching_inventory_bins(self) -> None:
+        self.assertEqual(
+            server_config.starting_inventory_defaults(self.world.starting_items),
+            {
+                "Suits": [{"ItemType": game_data.ITEM_GRANTS["Volt"]["type"]}],
+                "LongGuns": [],
+                "Pistols": [{"ItemType": game_data.ITEM_GRANTS["Kunai"]["type"]}],
+                "Melee": [],
+            },
+        )

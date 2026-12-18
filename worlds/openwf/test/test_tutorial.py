@@ -113,6 +113,13 @@ class TestStartingGearChoices(unittest.TestCase):
         for slot, name in game_data.STARTING_DEFAULTS.items():
             self.assertIn(name, game_data.starting_candidates(slot))
 
+    def test_entrati_mechs_are_not_starting_warframe_choices(self) -> None:
+        candidates = game_data.starting_candidates("warframe")
+        for frame in game_data.FRAMES:
+            if "EntratiMech" in frame.key:
+                self.assertNotIn(frame.name, candidates)
+        self.assertIn(game_data.STARTING_DEFAULTS["warframe"], candidates)
+
     def test_a_weapon_is_only_offered_for_its_own_slot(self) -> None:
         self.assertIn("Galatine", game_data.starting_candidates("melee"))
         self.assertNotIn("Galatine", game_data.starting_candidates("primary"))

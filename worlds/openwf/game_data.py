@@ -295,7 +295,7 @@ LOCATION_TRIGGERS: dict[str, dict[str, Any]] = _build_triggers()
 def starting_candidates(slot: str) -> list[str]:
     """Names that can be chosen as the starting Warframe or the starting primary, secondary or melee weapon."""
     if slot == "warframe":
-        return [frame.name for frame in FRAMES]
+        return [frame.name for frame in FRAMES if "EntratiMech" not in frame.key]
     return [weapon.name for weapon in WEAPONS if weapon.category == STARTING_WEAPON_CATEGORIES[slot]]
 
 
