@@ -2226,7 +2226,7 @@
   "name": "Vesper Relay",
   "mission_type": "MT_PAINT_FLOOD",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain"],
   "id": 7000163
  },
  {
