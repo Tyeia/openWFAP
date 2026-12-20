@@ -19,6 +19,8 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from .world import OpenWFWorld
 
+from . import game_data
+
 logger = logging.getLogger("OpenWF")
 
 BASE_CONFIG_NAME = "config-vanilla.json"
@@ -93,6 +95,7 @@ def build_overrides(world: OpenWFWorld) -> dict[str, Any]:
     overrides: dict[str, Any] = {}
     for dotted_key, value in FIXED_SETTINGS.items():
         set_dotted(overrides, dotted_key, value)
+    overrides["inventoryDefaults"] = starting_inventory_defaults(world.starting_items)
     for option_name, dotted_key, value in TOGGLE_SETTINGS:
         if getattr(world.options, option_name):
             set_dotted(overrides, dotted_key, value)
@@ -109,6 +112,26 @@ def build_overrides(world: OpenWFWorld) -> dict[str, Any]:
 def archipelago_block(slot_name: str) -> dict[str, Any]:
     """Where the server connects. The address and password depend on the room, so they are left for the player."""
     return {"enabled": True, "server": "", "slotName": slot_name, "password": ""}
+
+
+def starting_inventory_defaults(starting_items: list[str]) -> dict[str, list[dict[str, str]]]:
+    """Translate the slot's starting gear into SNS inventory-default equipment bins."""
+    inventory_slots = {
+        "Warframe": "Suits",
+        "LongGuns": "LongGuns",
+        "Pistols": "Pistols",
+        "Melee": "Melee",
+    }
+    defaults = {slot: [] for slot in inventory_slots.values()}
+    for name in starting_items:
+        grant = game_data.ITEM_GRANTS[name]
+        category = grant.get("category")
+        inventory_slot = inventory_slots.get(category)
+        item_type = grant.get("type")
+        if grant.get("kind") != "item" or inventory_slot is None or not isinstance(item_type, str):
+            raise ValueError(f"'{name}' is not valid starting gear")
+        defaults[inventory_slot].append({"ItemType": item_type})
+    return defaults
 
 
 def build_config(base: Mapping[str, Any], overrides: Mapping[str, Any], slot_name: str) -> dict[str, Any]:

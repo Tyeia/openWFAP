@@ -76,6 +76,10 @@ class TestConfig(unittest.TestCase):
         data = json.loads(config.read_text())
         self.assertTrue(data["skipTutorial"])
         self.assertEqual(data["archipelago"]["slotName"], json.loads(self.files["slot.json"])["slot_name"])
+        self.assertEqual(
+            data["inventoryDefaults"]["Suits"],
+            [{"ItemType": "/Lotus/Powersuits/Excalibur/Excalibur"}],
+        )
 
     def test_merged_into_an_existing_config(self) -> None:
         config = self.folder / "config.json"
@@ -95,6 +99,7 @@ class TestConfig(unittest.TestCase):
         self.assertTrue(data["archipelago"]["enabled"])
         self.assertEqual(data["archipelago"]["server"], "localhost:38281")
         self.assertEqual(data["archipelago"]["password"], "pw")
+        self.assertEqual(data["inventoryDefaults"]["LongGuns"], [{"ItemType": "/Lotus/Weapons/Tenno/Rifle/Rifle"}])
         self.assertTrue((self.folder / "config.json.bak").exists())
         self.assertEqual(sns_setup.apply_patch_config(self.files, config), "unchanged")
 
