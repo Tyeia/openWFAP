@@ -19,6 +19,11 @@ class TestQuestLocations(bases.OpenWFTestBase):
         for unlock in game_data.QUEST_UNLOCKS:
             self.assertIn(unlock.name, names)
 
+    def test_vors_prize_items_stay_vanilla(self) -> None:
+        names = {loc.name for loc in self.multiworld.get_locations(1)}
+        self.assertFalse([name for name in names if name.startswith("Vor's Prize:")])
+        self.assertIn("Quest Unlock: The Teacher", names)
+
     def test_broken_war_comes_from_the_second_dream(self) -> None:
         reward = next(r for r in game_data.QUEST_REWARDS if r.name == "The Second Dream: Broken War")
         self.assertEqual(reward.quest, "The Second Dream")
