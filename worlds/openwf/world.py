@@ -142,7 +142,7 @@ class OpenWFWorld(World):
         player_names = self.multiworld.player_name
         received: dict[int, dict[str, Any]] = {}
         locations: dict[int, dict[str, Any]] = {}
-        display: list[tuple[int, str, str]] = []
+        display: list[tuple[int, str, str, int]] = []
         for location in self.multiworld.get_locations(self.player):
             if location.address is None:
                 continue
@@ -161,8 +161,7 @@ class OpenWFWorld(World):
                     "classification": int(item.classification),
                 },
             }
-            owner = "" if item.player == self.player else player_names[item.player]
-            display.append((location.address, item.name, owner))
+            display.append((location.address, item.name, player_names[item.player], int(item.classification)))
         for location in self.multiworld.get_filled_locations():
             item = location.item
             if item is not None and item.player == self.player and item.code is not None:
