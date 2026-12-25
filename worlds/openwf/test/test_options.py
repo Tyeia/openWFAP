@@ -24,6 +24,16 @@ class TestImpliedJunctions(bases.OpenWFTestBase):
         self.assertFalse(state.can_reach_region("Europa", 1))  # a sibling branch, not on the way to Neptune
 
 
+class TestJunctionOpensBothSides(bases.OpenWFTestBase):
+    def test_activation_opens_both_planets_of_its_junction(self) -> None:
+        state = self.multiworld.state
+        state.collect(self.get_item_by_name("Jupiter Junction Activation"), prevent_sweep=True)
+        for planet in ("Ceres", "Jupiter"):
+            self.assertTrue(state.can_reach_region(planet, 1), planet)
+        for planet in ("Mars", "Saturn", "Europa"):
+            self.assertFalse(state.can_reach_region(planet, 1), planet)
+
+
 class TestComponentBlueprints(bases.OpenWFTestBase):
     options = {"component_blueprints": True}
 
