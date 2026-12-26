@@ -27,6 +27,7 @@ from .patch import OpenWFPatch
 logger = logging.getLogger("OpenWF")
 
 PATCH_COPY_NAME = "archipelago.apopenwf"
+SEED_RECORD_NAME = "archipelago-seed.json"  # shared with SpaceNinjaServer (patchFile.ts)
 RAW_NODE_VERSION = (22, 6)  # from this version on, SpaceNinjaServer runs its TypeScript directly (npm run raw)
 
 PREREQUISITES = (
@@ -56,14 +57,25 @@ def looks_like_sns(folder: Path) -> bool:
 
 def apply_patch_config(files: dict[str, str], config_path: Path) -> str:
     """
-    Makes config.json match the patch: "created" (no config.json yet: the patch's config is used), "updated" (only the
-    settings the YAML asked for are applied to your config.json, and the room address and password you filled in are
-    kept) or "unchanged". The first change to an existing file is backed up as config.json.bak.
+    Makes config.json match the patch. For a new seed or slot (or when none is recorded) the whole file is replaced
+    ("created" or "replaced") and the server is told to wipe its database. For the same seed, only the settings the
+    YAML asked for are applied, keeping the room address and password ("updated" or "unchanged").
     """
     slot = json.loads(files["slot.json"])
-    if not config_path.exists():
+    record_path = config_path.with_name(SEED_RECORD_NAME)
+    record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.exists() else {}
+    new_seed = (record.get("seedName"), record.get("slotName")) != (slot["seed_name"], slot["slot_name"])
+    exists = config_path.exists()
+    if new_seed or not exists:
+        if exists:
+            shutil.copyfile(config_path, config_path.with_name(config_path.name + ".bak"))
         config_path.write_text(json.dumps(json.loads(files["config.json"]), indent=4) + "\n", encoding="utf-8")
-        return "created"
+        if new_seed:
+            new_record = {"seedName": slot["seed_name"], "slotName": slot["slot_name"], "wipeDatabase": True}
+            if "seedName" in record:
+                new_record["previousSeedName"] = record["seedName"]
+            record_path.write_text(json.dumps(new_record, indent=2) + "\n", encoding="utf-8")
+        return "replaced" if exists else "created"
     current = json.loads(config_path.read_text(encoding="utf-8"))
     wanted = server_config.deep_merge(current, slot["slot_data"].get("server_config_overrides", {}))
     archipelago = dict(wanted.get("archipelago") or {})
@@ -274,6 +286,9 @@ def main(*args: str) -> None:
     config_path = folder / "config.json"
     result = apply_patch_config(files, config_path)
     notes = [f"Slot {slot['slot_name']}: config.json {result} in {folder}."]
+    if result == "replaced":
+        notes.append("New seed: the server wipes its database (after saving a copy in db-backups) when it next starts. "
+                     "Close any server that is still running.")
 
     if not room_address(config_path):
         address = ask_text("OpenWF", "Address of the Archipelago room (for example archipelago.gg:38281):")

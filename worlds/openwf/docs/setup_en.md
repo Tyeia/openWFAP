@@ -18,9 +18,10 @@ registered, or use **Open Patch** in the Launcher and pick the file, or start **
 Launcher's client list and pick it there). It then:
 
 1. asks where your SpaceNinjaServer folder is, and remembers it in `host.yaml` (`openwf_options: sns_path`);
-2. puts the patch's settings into `config.json` in that folder: it creates the file if there is none, and otherwise
-   changes only the settings your YAML asked for (your ports, room address and everything else are kept, and the
-   first change is backed up as `config.json.bak`);
+2. puts the patch's settings into `config.json` in that folder. For a new seed or slot (including the first time) the
+   whole file is replaced, the old one is saved as `config.json.bak`, and the server wipes its database when it next
+   starts, after saving a copy in `db-backups`. For the same seed it changes only the settings your YAML asked for.
+   The seed it is set up for is recorded in `archipelago-seed.json`;
 3. copies the patch into the server folder as `archipelago.apopenwf`;
 4. asks for the room's address and password if `config.json` has none;
 5. installs the server's dependencies the first time, and starts the server (in its own window on Windows, otherwise
