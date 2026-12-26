@@ -123,6 +123,7 @@ class TestQuestPlanets(unittest.TestCase):
                 return state
 
             self.assertTrue(state_without().can_reach_location("Lua: Plato", 1))
-            without_venus = state_without(venus_item)
+            # Mercury's junction starts on Venus, so its activation opens Venus too.
+            without_venus = state_without(venus_item, game_data.PLANETS["Mercury"].junction_item)
             self.assertTrue(without_venus.can_reach_region("Lua", 1))
             self.assertFalse(without_venus.can_reach_location("Lua: Plato", 1))

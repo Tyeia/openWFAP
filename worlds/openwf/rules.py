@@ -13,16 +13,19 @@ if TYPE_CHECKING:
 
 
 def planet_unlock_rule(world: OpenWFWorld, planet: game_data.Planet) -> Rule:
-    """What the junction into `planet` requires, on top of being able to reach the host planet."""
+    """The Junction Activations that open `planet`. A junction opens the nodes on both of its sides, so a planet is
+    opened by its own activation and by the activation of any junction that leads on from it."""
     assert planet.junction_item is not None
-    if not world.options.junction_unlocks_previous:
-        return Has(planet.junction_item)
-    # With "unlocks previous" this planet is also unlocked by the activation of any planet further along the chain.
+    if world.options.junction_unlocks_previous:
+        # Also opened by the activation of any planet further along the chain.
+        others = game_data.descendants(planet.name)
+    else:
+        others = [other.name for other in game_data.PLANETS.values() if other.host == planet.name]
     items = [planet.junction_item]
-    for later in game_data.descendants(planet.name):
-        later_item = game_data.PLANETS[later].junction_item
-        assert later_item is not None
-        items.append(later_item)
+    for name in others:
+        item = game_data.PLANETS[name].junction_item
+        assert item is not None
+        items.append(item)
     return HasAny(*items)
 
 
@@ -34,8 +37,9 @@ def set_all_rules(world: OpenWFWorld) -> None:
 
 def set_all_entrance_rules(world: OpenWFWorld) -> None:
     for planet in game_data.PLANETS.values():
-        if planet.host is not None:
-            world.set_rule(world.get_entrance(entrance_name(planet.host, planet.name)), planet_unlock_rule(world, planet))
+        if planet.junction_item is not None:
+            entrance = world.get_entrance(entrance_name("Menu", planet.name))
+            world.set_rule(entrance, planet_unlock_rule(world, planet))
 
 
 def quest_items(quest_names: tuple[str, ...] | list[str]) -> list[str]:

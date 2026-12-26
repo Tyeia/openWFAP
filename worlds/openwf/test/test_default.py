@@ -20,10 +20,12 @@ class TestDefaultOptions(bases.OpenWFTestBase):
         self.assertFalse(self.multiworld.state.can_reach_region("Venus", 1))
 
     def test_junction_gates_chain(self) -> None:
-        # Take everything, then remove Venus's activation: Venus and Mercury (behind Venus) close, Mars stays open.
+        # Venus is touched by its own junction and by Mercury's, so both activations have to go for it to close.
         state = self.multiworld.get_all_state(False)
         self.assertTrue(state.can_reach_region("Sedna", 1))
         state.remove(self.get_item_by_name("Venus Junction Activation"))
+        self.assertTrue(state.can_reach_region("Venus", 1))
+        state.remove(self.get_item_by_name("Mercury Junction Activation"))
         self.assertFalse(state.can_reach_region("Venus", 1))
         self.assertFalse(state.can_reach_region("Mercury", 1))
         self.assertTrue(state.can_reach_region("Mars", 1))

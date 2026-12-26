@@ -18,8 +18,9 @@ def create_and_connect_regions(world: OpenWFWorld) -> None:
 
     menu.connect(planet_regions[game_data.START_PLANET], f"Menu to {game_data.START_PLANET}")
     for planet in game_data.PLANETS.values():
-        if planet.host is not None:
-            planet_regions[planet.host].connect(planet_regions[planet.name], entrance_name(planet.host, planet.name))
+        # Not connected through the host planet: an activation alone opens both planets its junction joins.
+        if planet.junction_item is not None:
+            menu.connect(planet_regions[planet.name], entrance_name("Menu", planet.name))
 
     # Areas are opened by completing a node on a junction planet (all four Void branches work this way). Areas that
     # have no such node are only gated by quests, which the node rules handle, so they hang off the start.

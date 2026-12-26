@@ -3,7 +3,8 @@
 ## What does randomization do to this game?
  
 Warframe is played on an OpenWF emulator server (SpaceNinjaServer). Clearing starchart nodes sends checks to the
-multiworld. Planets stay locked until you receive their Junction Activation. Warframes and weapons are handed out by
+multiworld. Planets stay locked until you receive a Junction Activation for a junction that touches them: each one opens
+both the planet its junction leads to and the planet it starts from. Warframes and weapons are handed out by
 the multiworld instead of being earned or crafted.
  
 ## What is the goal?

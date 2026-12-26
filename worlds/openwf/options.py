@@ -40,7 +40,7 @@ class JunctionActivationUnlocksPrevious(Toggle):
     """
     Whether receiving a planet's Junction Activation also unlocks every planet before it in the junction chain.
 
-    Off: each planet needs its own Junction Activation and the previous planet must already be reachable.
+    Off: a planet is unlocked by its own Junction Activation, or by the activation of a junction leading on from it.
     On: the activation (or any activation further along the chain) unlocks the planet, which matches a game
     that treats a junction as unlocking everything leading up to it.
     """
