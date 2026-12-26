@@ -15,7 +15,7 @@ INSTALLED_NAME = "Archipelago.txt"
 
 ITEM_PARENT = "/Lotus/Types/Items/MiscItems/KelaArenaToken"
 STORE_PARENT = "/Lotus/StoreItems/Types/Items/MiscItems/KelaArenaToken"
-ICON = "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/Tellurium.png"
+ICON = "/Lotus/Interface/Icons/Player/DrippyGlyph.png"
 # Per category, so each can get its own picture later.
 STORE_ICONS = {
     "Progression": "/Lotus/Interface/Icons/Player/DrippyGlyph.png",
