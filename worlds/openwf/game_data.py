@@ -161,6 +161,12 @@ QUESTS: dict[str, Quest] = {
     for q in _quests_raw
 }
 
+# Filler that is a single game item. The server decides the contents of the other kinds (the bundles).
+FILLER_ITEM_TYPES: dict[str, str] = {
+    "forma": "/Lotus/Types/Items/MiscItems/Forma",
+    "orokin_reactor": "/Lotus/Types/Items/MiscItems/OrokinReactor",
+    "orokin_catalyst": "/Lotus/Types/Items/MiscItems/OrokinCatalyst",
+}
 FILLER: dict[str, tuple[str, int]] = {f["key"]: (f["name"], f["id"]) for f in _items_raw["filler"]}
 
 _quest_name_by_key = {q["key"]: q["name"] for q in _quests_raw}
@@ -264,7 +270,10 @@ def _build_grants() -> dict[str, dict[str, Any]]:
             "types": bundle["medallion_types"],
         }
     for filler in _items_raw["filler"]:
-        grants[filler["name"]] = {"kind": "filler", "filler": filler["key"]}
+        item_type = FILLER_ITEM_TYPES.get(filler["key"])
+        grants[filler["name"]] = (
+            {"kind": "item", "type": item_type} if item_type else {"kind": "filler", "filler": filler["key"]}
+        )
     for reward_item in _items_raw["quest_reward_items"]:
         grants[reward_item["name"]] = {"kind": "item", "type": reward_item["key"]}
     return grants

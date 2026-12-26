@@ -41,14 +41,6 @@
    "trigger": "completion"
   },
   {
-   "id": 7000240,
-   "name": "Heart of Deimos: Deimos Necralisk Scene",
-   "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
-   "item_type": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosHub",
-   "item": "Deimos Necralisk Scene",
-   "trigger": "stage:9"
-  },
-  {
    "id": 7000241,
    "name": "Heart of Deimos: Xaku Blueprint",
    "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
@@ -257,14 +249,6 @@
    "trigger": "stage:2"
   },
   {
-   "id": 7000267,
-   "name": "The Waverider: Waverider #1",
-   "quest": "/Lotus/Types/Keys/YareliQuest/YareliQuestKeyChain",
-   "item_type": "/Lotus/Types/Items/ShipDecos/YareliQuestComic",
-   "item": "Waverider #1",
-   "trigger": "completion"
-  },
-  {
    "id": 7000268,
    "name": "Vor's Prize: Arsenal Segment",
    "quest": "/Lotus/Types/Keys/VorsPrize/VorsPrizeQuestKeyChain",
@@ -465,6 +449,14 @@
    "trigger": "completion"
   },
   {
+   "id": 7000335,
+   "name": "The Hex: Forma",
+   "quest": "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain",
+   "item_type": "/Lotus/Types/Items/MiscItems/Forma",
+   "item": "Forma",
+   "trigger": "completion"
+  },
+  {
    "id": 7000307,
    "name": "The New War: Sirocco",
    "quest": "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain",
@@ -646,14 +638,6 @@
    "quest": "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain",
    "item_type": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoSmallSword",
    "item": "Broken War",
-   "trigger": "completion"
-  },
-  {
-   "id": 7000274,
-   "name": "The Second Dream: Scar Sigil",
-   "quest": "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain",
-   "item_type": "/Lotus/Upgrades/Skins/Sigils/ScarSigil",
-   "item": "Scar Sigil",
    "trigger": "completion"
   }
  ],

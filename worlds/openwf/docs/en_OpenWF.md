@@ -31,7 +31,8 @@ Version 0.1.0 (Phase 1):
   primary, secondary and melee weapon on your new account. By default that is Excalibur, Braton, Lato and Skana. Each of
   the four can be set to any Warframe or weapon of that kind, to a random one (`any`), or to nothing.
 - **Items:** Junction Activations, quest access items for every quest that gates a node (and for the goal quest),
-  Warframes, weapons, optional blueprints, and resource, Endo and syndicate medallion bundles as filler.
+  Warframes, weapons, optional blueprints, and resource, Endo and syndicate medallion bundles, Forma, Orokin Reactors and Orokin Catalysts as filler.
+  Cosmetics are not randomized.
 - **Gating:** planets need their Junction Activation. Void branches, Deimos and Lua open by completing a node on
   the planet they start from. Quest-gated nodes also need that quest's access item.
  

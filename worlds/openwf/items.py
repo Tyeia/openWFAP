@@ -88,6 +88,8 @@ def enabled_filler_categories(world: OpenWFWorld) -> list[list[str]]:
         categories.append([game_data.FILLER["resource_small"][0]] * 3 + [game_data.FILLER["resource_large"][0]])
     if world.options.endo_bundle_filler:
         categories.append([game_data.FILLER["endo_small"][0]] * 3 + [game_data.FILLER["endo_large"][0]])
+    if world.options.forma_and_potato_filler:
+        categories.append([game_data.FILLER[key][0] for key in game_data.FILLER_ITEM_TYPES])
     if world.options.syndicate_medallion_filler and game_data.MEDALLION_BUNDLES:
         categories.append(sorted(game_data.MEDALLION_BUNDLES))
     return categories
@@ -195,7 +197,7 @@ def create_all_items(world: OpenWFWorld) -> None:
     # Everything left over (reserved filler plus any unused gear budget) is filler.
     if not enabled_filler_categories(world):
         raise OptionError(
-            "OpenWF: at least one of Resource Bundle Filler, Endo Bundle Filler and Syndicate Medallion Filler must be enabled."
+            "OpenWF: at least one of Resource Bundle, Endo Bundle, Forma and Potato, or Syndicate Medallion Filler must be enabled."
         )
     itempool += [world.create_filler() for _ in range(unfilled - len(itempool))]
     world.multiworld.itempool += itempool

@@ -234,6 +234,12 @@ class EndoBundleFiller(DefaultOnToggle):
     display_name = "Endo Bundle Filler"
 
 
+class FormaAndPotatoFiller(DefaultOnToggle):
+    """Include Forma, Orokin Reactors and Orokin Catalysts as filler."""
+
+    display_name = "Forma and Potato Filler"
+
+
 class SyndicateMedallionFiller(DefaultOnToggle):
     """Include syndicate medallion bundles (one per syndicate) as filler. Medallions give syndicate standing."""
 
@@ -338,6 +344,7 @@ class OpenWFOptions(PerGameCommonOptions):
     filler_percentage: FillerPercentage
     resource_bundle_filler: ResourceBundleFiller
     endo_bundle_filler: EndoBundleFiller
+    forma_and_potato_filler: FormaAndPotatoFiller
     syndicate_medallion_filler: SyndicateMedallionFiller
     death_link: DeathLink
     skip_tutorial: SkipTutorial
@@ -367,6 +374,7 @@ option_groups = [
             FillerPercentage,
             ResourceBundleFiller,
             EndoBundleFiller,
+            FormaAndPotatoFiller,
             SyndicateMedallionFiller,
         ],
     ),

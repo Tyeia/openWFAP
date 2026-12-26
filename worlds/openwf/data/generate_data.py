@@ -45,7 +45,18 @@ FILLER_ITEMS = [
     ("resource_large", "Large Resource Bundle"),
     ("endo_small", "Small Endo Bundle"),
     ("endo_large", "Large Endo Bundle"),
+    ("forma", "Forma"),
+    ("orokin_reactor", "Orokin Reactor"),
+    ("orokin_catalyst", "Orokin Catalyst"),
 ]
+# Filler that is a single game item, also used when a quest gives that item.
+FILLER_ITEM_TYPES = {
+    "/Lotus/Types/Items/MiscItems/Forma": "Forma",
+    "/Lotus/Types/Items/MiscItems/OrokinReactor": "Orokin Reactor",
+    "/Lotus/Types/Items/MiscItems/OrokinCatalyst": "Orokin Catalyst",
+}
+# Cosmetics stay vanilla: they are neither checks nor items.
+COSMETIC_PATHS = ("/Upgrades/Skins/", "/ShipDecos/", "/PhotoboothTile")
 
 
 def load(export_dir: Path, name: str):
@@ -509,6 +520,7 @@ def main() -> None:
         *load(export_dir, "ExportWeapons.json"),
         *(k for k in load(export_dir, "ExportUpgrades.json") if "FusionBundle" not in k),
         *recipes,
+        *FILLER_ITEM_TYPES,
     }
     for qkey in quest_by_key:
         stages = keys[qkey]["chainStages"]
@@ -542,12 +554,16 @@ def main() -> None:
         if (qkey, item_type) in seen_rewards:
             continue
         seen_rewards.add((qkey, item_type))
+        if any(path in item_type for path in COSMETIC_PATHS):
+            continue
         target = unlock_target(item_type)
         if target is not None:
             if target != qkey:
                 unlock_sources[target].setdefault(qkey, trigger)
             continue
-        if item_type in segment_by_key:
+        if item_type in FILLER_ITEM_TYPES:
+            item_name = FILLER_ITEM_TYPES[item_type]
+        elif item_type in segment_by_key:
             item_name = segment_by_key[item_type]
         elif item_type in main_blueprints:
             item_name = main_blueprints[item_type]

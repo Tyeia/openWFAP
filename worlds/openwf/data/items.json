@@ -9263,6 +9263,21 @@
    "key": "endo_large",
    "name": "Large Endo Bundle",
    "id": 7001945
+  },
+  {
+   "key": "forma",
+   "name": "Forma",
+   "id": 7002053
+  },
+  {
+   "key": "orokin_reactor",
+   "name": "Orokin Reactor",
+   "id": 7002054
+  },
+  {
+   "key": "orokin_catalyst",
+   "name": "Orokin Catalyst",
+   "id": 7002055
   }
  ],
  "medallion_bundles": [
@@ -9700,11 +9715,6 @@
    "id": 7002003
   },
   {
-   "key": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosHub",
-   "name": "Deimos Necralisk Scene",
-   "id": 7002004
-  },
-  {
    "key": "/Lotus/Types/Keys/BardQuest/BardQuestSequencerBlueprint",
    "name": "Mandachord Blueprint",
    "id": 7002005
@@ -9783,11 +9793,6 @@
    "key": "/Lotus/Upgrades/Mods/Warframe/AvatarHealthMaxMod",
    "name": "Vitality",
    "id": 7002021
-  },
-  {
-   "key": "/Lotus/Types/Items/ShipDecos/YareliQuestComic",
-   "name": "Waverider #1",
-   "id": 7002022
   },
   {
    "key": "/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint",
@@ -9928,11 +9933,6 @@
    "key": "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardBlueprint",
    "name": "Helminth Archon Shard Segment Blueprint",
    "id": 7002052
-  },
-  {
-   "key": "/Lotus/Upgrades/Skins/Sigils/ScarSigil",
-   "name": "Scar Sigil",
-   "id": 7002028
   }
  ]
 }
