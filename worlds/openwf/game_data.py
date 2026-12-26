@@ -209,6 +209,9 @@ TUTORIAL_SEGMENTS = (
     "Galleon Nav Coordinates",  # Mercury's navigation segment
     "Mod Segment",
 )
+# The other things The Teacher gives. Like the segments, they are items only when the tutorial is skipped.
+TEACHER_WEAPON = "Thornbak"
+TEACHER_MODS = ("Stormbringer", "Cryo Rounds", "Vitality")
 # Without the Arsenal you cannot equip anything you receive.
 ESSENTIAL_SEGMENTS = frozenset({"Arsenal Segment"})
 # Every SpaceNinjaServer ship has this one from the start, so it is never an item.

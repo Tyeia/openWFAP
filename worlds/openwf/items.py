@@ -117,6 +117,14 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
     # Randomized tutorial segments that logic depends on.
     logic = {game_data.FOUNDRY_SEGMENT, *game_data.PLANET_SEGMENTS.values()}
     names += [name for name in game_data.TUTORIAL_SEGMENTS if name in logic and name in world.random_tutorial_segments]
+    # With The Teacher skipped, what it gives comes from the multiworld instead.
+    if world.options.skip_tutorial:
+        if game_data.TEACHER_WEAPON not in world.starting_items:
+            names.append(game_data.TEACHER_WEAPON)
+            if world.options.component_blueprints:
+                thornbak = next(gear for gear in game_data.WEAPONS if gear.name == game_data.TEACHER_WEAPON)
+                names += [thornbak.blueprint[0], *(part_name for part_name, _ in thornbak.parts)]
+        names += game_data.TEACHER_MODS
     return names
 
 
@@ -185,6 +193,7 @@ def create_all_items(world: OpenWFWorld) -> None:
         frame_budget = gear_budget if frames_on else 0
         weapon_budget = gear_budget if weapons_on else 0
 
+    quest_given = set() if world.options.skip_tutorial else {game_data.TEACHER_WEAPON}
     chosen: list[str] = []
     if frame_budget:
         chosen += _take(
@@ -193,7 +202,7 @@ def create_all_items(world: OpenWFWorld) -> None:
             {item.name for item in itempool} | set(world.starting_items),
         )
     if weapon_budget:
-        chosen += _take(_packages(world, game_data.WEAPONS), weapon_budget, {item.name for item in itempool} | set(chosen) | set(world.starting_items),
+        chosen += _take(_packages(world, game_data.WEAPONS), weapon_budget, {item.name for item in itempool} | set(chosen) | set(world.starting_items) | quest_given,
         )
     itempool += [world.create_item(name) for name in chosen]
 

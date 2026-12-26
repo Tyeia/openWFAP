@@ -153,6 +153,11 @@ RANDOMIZED = {"Comms Segment", "Foundry Segment", "Galleon Nav Coordinates", "Mo
 class TestSkippedTutorial(bases.OpenWFTestBase):
     options = {"skip_tutorial": True}
 
+    def test_teacher_items_are_in_the_pool_once(self) -> None:
+        names = [item.name for item in self.multiworld.itempool]
+        for name in (game_data.TEACHER_WEAPON, *game_data.TEACHER_MODS):
+            self.assertEqual(names.count(name), 1, name)
+
     def test_segments(self) -> None:
         in_pool = {item.name for item in self.multiworld.itempool}
         self.assertLessEqual(RANDOMIZED, in_pool)
@@ -188,3 +193,4 @@ class TestPlayedTutorial(bases.OpenWFTestBase):
         self.assertEqual(self.world.fill_slot_data()["start_ship_features"], [])
         self.assertNotIn("Vor's Prize Quest Access", in_pool)
         self.assertIn("The Teacher Quest Access", in_pool)
+        self.assertFalse(in_pool & {game_data.TEACHER_WEAPON, *game_data.TEACHER_MODS})
