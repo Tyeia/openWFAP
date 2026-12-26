@@ -167,8 +167,8 @@ _quest_name_by_key = {q["key"]: q["name"] for q in _quests_raw}
 
 # Quests whose own items are left vanilla: they are not locations, so the server gives them as usual. Vor's Prize is too
 # scripted for its items to be randomized. Completing it can still be a check (a quest unlock).
-VANILLA_REWARD_QUESTS = frozenset({"Vor's Prize"})
-
+VANILLA_REWARD_QUESTS = frozenset({"Vor's Prize", "The Teacher"})
+    
 QUEST_REWARDS: list[QuestReward] = [
     QuestReward(r["name"], r["id"], _quest_name_by_key[r["quest"]], r["item"], r["item_type"], r["trigger"])
     for r in _rewards_raw["rewards"]
