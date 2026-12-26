@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, ClassVar
 
-from Options import Choice
+from Options import Choice, OptionError
 from worlds.AutoWorld import World
 
 from . import display_items, game_data, items, locations, patch, regions, rules, server_config, web_world
@@ -24,6 +24,7 @@ SLOT_OPTION_NAMES = (
     "orbiter_segments",
     "tutorial_checks",
     "archimedea_checks",
+    "skip_tutorial",
     "quest_rewards",
     "quest_unlocks",
     "death_link",
@@ -57,7 +58,10 @@ class OpenWFWorld(World):
     goal_quest: str
     goal_quest_chain: list[str]
     starting_items: list[str]  # granted through the config's inventoryDefaults, not sent as items
-    gating_quests: list[str]  # every quest whose access item is in the pool: the goal chain plus node gates
+    gating_quests: list[str]  # every quest logic depends on: the goal chain plus node gates
+    open_quests: frozenset[str]  # quests that need no access item
+    random_tutorial_segments: frozenset[str]  # tutorial segments that are items
+    fixed_segments: frozenset[str]  # segments that are never items
 
     def generate_early(self) -> None:
         # Universal Tracker passes the slot data of the real game back through this attribute when it regenerates.
@@ -68,6 +72,21 @@ class OpenWFWorld(World):
         quest_names = sorted(game_data.QUESTS)
         self.goal_quest = quest_names[self.options.goal_quest.value]
         self.goal_quest_chain = game_data.required_quests(self.goal_quest)
+
+        skip = bool(self.options.skip_tutorial)
+        if skip and self.goal_quest in game_data.TUTORIAL_QUESTS:
+            raise OptionError(
+                f"OpenWF: {self.player_name}'s goal quest {self.goal_quest} is already complete with Skip Tutorial on."
+            )
+        # Vor's Prize is under way on a new account. With the tutorial skipped, both tutorial quests are complete.
+        self.open_quests = game_data.TUTORIAL_QUESTS if skip else frozenset({"Vor's Prize"})
+        randomized = skip and bool(self.options.orbiter_segments)
+        self.random_tutorial_segments = frozenset(
+            name for name in game_data.TUTORIAL_SEGMENTS if randomized and name not in game_data.ESSENTIAL_SEGMENTS
+        )
+        self.fixed_segments = (
+            game_data.OWNED_SEGMENTS | frozenset(game_data.TUTORIAL_SEGMENTS)
+        ) - self.random_tutorial_segments
         self.starting_items = [
             name
             for name in (
@@ -204,6 +223,12 @@ class OpenWFWorld(World):
         slot_data: dict[str, Any] = self.options.as_dict(*SLOT_OPTION_NAMES)
         slot_data["goal_quest_key"] = game_data.QUESTS[self.goal_quest].key
         slot_data["required_quest_keys"] = [game_data.QUESTS[q].key for q in self.goal_quest_chain]
+        # With the tutorial skipped, the server gives the tutorial segments that are not items.
+        slot_data["start_ship_features"] = [
+            game_data.SEGMENTS[name][1]
+            for name in game_data.TUTORIAL_SEGMENTS
+            if self.options.skip_tutorial and name not in self.random_tutorial_segments
+        ]
         slot_data["account_cheats"] = list(server_config.ACCOUNT_CHEATS)
         slot_data["server_config_overrides"] = server_config.build_overrides(self)
         slot_data["slot_name"] = self.player_name

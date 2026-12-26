@@ -228,6 +228,24 @@ QUEST_REWARD_ITEMS: dict[str, int] = {i["name"]: i["id"] for i in _items_raw["qu
 
 SEGMENTS: dict[str, tuple[int, str]] = {s["name"]: (s["id"], s["key"]) for s in _items_raw["segments"]}
 
+# The Orbiter segments that Vor's Prize and The Teacher give. With the tutorial skipped they are not played, so these
+# are randomized, except for the ones the game cannot be played without, which the server gives at the start.
+TUTORIAL_QUESTS = frozenset({"Vor's Prize", "The Teacher"})
+TUTORIAL_SEGMENTS = (
+    "Arsenal Segment",
+    "Comms Segment",
+    "Foundry Segment",
+    "Galleon Nav Coordinates",  # Mercury's navigation segment
+    "Mod Segment",
+)
+# Without the Arsenal you cannot equip anything you receive.
+ESSENTIAL_SEGMENTS = frozenset({"Arsenal Segment"})
+# Every SpaceNinjaServer ship has this one from the start, so it is never an item.
+OWNED_SEGMENTS = frozenset({"Earth Nav Segment"})
+# Segments that logic depends on when they are randomized.
+FOUNDRY_SEGMENT = "Foundry Segment"
+PLANET_SEGMENTS = {"Mercury": "Galleon Nav Coordinates"}
+
 MEDALLION_BUNDLES: dict[str, int] = {b["name"]: b["id"] for b in _items_raw["medallion_bundles"]}
 
 JUNCTION_ITEM_IDS: dict[str, int] = {name: item_id for name, item_id in _junction_items.values()}

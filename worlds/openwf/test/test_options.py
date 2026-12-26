@@ -128,7 +128,7 @@ class TestOrbiterSegments(bases.OpenWFTestBase):
     def test_every_segment_is_in_the_pool(self) -> None:
         names = {item.name for item in self.multiworld.itempool}
         self.assertTrue(game_data.SEGMENTS)
-        self.assertEqual(set(game_data.SEGMENTS) - names, set())
+        self.assertEqual(set(game_data.SEGMENTS) - names, set(self.world.fixed_segments))
 
 
 class TestOrbiterSegmentsOff(bases.OpenWFTestBase):
@@ -138,6 +138,7 @@ class TestOrbiterSegmentsOff(bases.OpenWFTestBase):
         # Segments that quests give are the exception: they replace the vanilla reward.
         needed = {s for q in self.world.gating_quests for s in game_data.QUESTS[q].requires_segments}
         needed |= {r.item for r in game_data.QUEST_REWARDS if r.item in game_data.SEGMENTS}
+        needed -= self.world.fixed_segments
         in_pool = {item.name for item in self.multiworld.itempool} & set(game_data.SEGMENTS)
         self.assertEqual(in_pool, needed)
 

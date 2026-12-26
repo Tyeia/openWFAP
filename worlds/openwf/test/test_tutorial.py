@@ -144,3 +144,47 @@ class TestQuestDataValidation(unittest.TestCase):
         message = str(raised.exception)
         for fragment in ("Nonexistent Quest", "Atlantis", "Nope"):
             self.assertIn(fragment, message)
+
+
+TUTORIAL_ACCESS = {"Vor's Prize Quest Access", "The Teacher Quest Access"}
+RANDOMIZED = {"Comms Segment", "Foundry Segment", "Galleon Nav Coordinates", "Mod Segment"}
+
+
+class TestSkippedTutorial(bases.OpenWFTestBase):
+    options = {"skip_tutorial": True}
+
+    def test_segments(self) -> None:
+        in_pool = {item.name for item in self.multiworld.itempool}
+        self.assertLessEqual(RANDOMIZED, in_pool)
+        self.assertNotIn("Arsenal Segment", in_pool)
+        self.assertEqual(
+            self.world.fill_slot_data()["start_ship_features"], [game_data.SEGMENTS["Arsenal Segment"][1]]
+        )
+
+    def test_no_tutorial_quest_access(self) -> None:
+        self.assertFalse(TUTORIAL_ACCESS & {item.name for item in self.multiworld.itempool})
+
+    def test_mercury_needs_its_segment(self) -> None:
+        state = self.multiworld.get_all_state(False)
+        self.assertTrue(state.can_reach_region("Mercury", 1))
+        state.remove(self.get_item_by_name("Galleon Nav Coordinates"))
+        self.assertFalse(state.can_reach_region("Mercury", 1))
+
+
+class TestSkippedTutorialWithoutSegments(bases.OpenWFTestBase):
+    options = {"skip_tutorial": True, "orbiter_segments": False}
+
+    def test_all_are_given_at_the_start(self) -> None:
+        self.assertFalse(RANDOMIZED & {item.name for item in self.multiworld.itempool})
+        self.assertEqual(len(self.world.fill_slot_data()["start_ship_features"]), 5)
+
+
+class TestPlayedTutorial(bases.OpenWFTestBase):
+    options = {"skip_tutorial": False}
+
+    def test_the_quests_give_the_segments(self) -> None:
+        in_pool = {item.name for item in self.multiworld.itempool}
+        self.assertFalse(in_pool & set(game_data.TUTORIAL_SEGMENTS))
+        self.assertEqual(self.world.fill_slot_data()["start_ship_features"], [])
+        self.assertNotIn("Vor's Prize Quest Access", in_pool)
+        self.assertIn("The Teacher Quest Access", in_pool)
