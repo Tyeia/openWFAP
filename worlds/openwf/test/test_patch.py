@@ -6,7 +6,7 @@ from pathlib import Path
 from Fill import distribute_items_restrictive
 from test.general import setup_multiworld
 
-from .. import game_data, items, locations
+from .. import display_items, game_data, items, locations
 from ..patch import PATCH_FORMAT_VERSION, OpenWFPatch
 from ..world import OpenWFWorld
 
@@ -58,7 +58,7 @@ class TestPatchFile(unittest.TestCase):
         self.assertEqual(self.patch.player_name, self.multiworld.player_name[1])
 
     def test_contains_all_files(self) -> None:
-        self.assertEqual(set(self.patch.files), {"config.json", "slot.json", "items.json", "locations.json"})
+        self.assertEqual(set(self.patch.files), {"config.json", "slot.json", "items.json", "locations.json", "metadata_patch.b64"})
 
     def test_config(self) -> None:
         config = self.load("config.json")
@@ -85,6 +85,14 @@ class TestPatchFile(unittest.TestCase):
             self.assertEqual(entry["item"]["game"], "OpenWF")
         node = next(n for n in game_data.NODES if n.name == "Earth: Lith")
         self.assertEqual(data[str(node.id)]["trigger"], {"kind": "node", "node": node.key, "region": "Earth"})
+
+    def test_display_items(self) -> None:
+        text = display_items.decode(self.patch.files[display_items.PATCH_ENTRY])
+        for key, entry in self.load("locations.json").items():
+            self.assertTrue(entry["hidden"])
+            self.assertEqual(entry["display_type"], display_items.type_path("1234567890", int(key)))
+            self.assertIn(f"+{entry['display_type']}|", text)
+            self.assertNotEqual(entry["item"]["name"], display_items.decode(entry["item"]["name"]))
 
     def test_items_cover_everything_the_slot_receives(self) -> None:
         data = self.load("items.json")

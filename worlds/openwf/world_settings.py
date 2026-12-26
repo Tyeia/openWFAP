@@ -14,7 +14,16 @@ class OpenWFSettings(Group):
 
         required = False
 
+    class WarframePath(OptionalUserFolderPath):
+        """
+        Folder of the Warframe client you play OpenWF with (it has Warframe.x64.exe). Opening a patch installs the
+        item display definitions into its OpenWF/Metadata Patches folder.
+        """
+
+        required = False
+
     sns_path: SNSPath = SNSPath("")
+    warframe_path: WarframePath = WarframePath("")
 
 
 def configured_sns_path(setting: OpenWFSettings.SNSPath | str | None) -> str | None:

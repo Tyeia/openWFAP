@@ -161,6 +161,8 @@ class TestMain(unittest.TestCase):
             mock.patch.object(sns_setup, "choose_folder", return_value=str(self.sns)),
             mock.patch.object(sns_setup, "remember_sns_path", side_effect=remember),
             mock.patch.object(sns_setup, "ask_text", side_effect=ask_text),
+            # would open a real folder dialog, which on Linux looks for kdialog with the mocked shutil.which
+            mock.patch.object(sns_setup, "find_warframe_folder", return_value=None),
             mock.patch.object(sns_setup, "show", side_effect=show),
             mock.patch.object(sns_setup, "installed_node_version", return_value=node_version),
             mock.patch("shutil.which", return_value="/usr/bin/npm" if npm else None),

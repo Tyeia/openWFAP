@@ -8,7 +8,7 @@ from typing import Any, ClassVar
 from Options import Choice
 from worlds.AutoWorld import World
 
-from . import game_data, items, locations, patch, regions, rules, server_config, web_world
+from . import display_items, game_data, items, locations, patch, regions, rules, server_config, web_world
 from . import options as openwf_options
 from .world_settings import OpenWFSettings, configured_sns_path
 
@@ -142,6 +142,7 @@ class OpenWFWorld(World):
         player_names = self.multiworld.player_name
         received: dict[int, dict[str, Any]] = {}
         locations: dict[int, dict[str, Any]] = {}
+        display: list[tuple[int, str, str, int]] = []
         for location in self.multiworld.get_locations(self.player):
             if location.address is None:
                 continue
@@ -150,13 +151,17 @@ class OpenWFWorld(World):
             locations[location.address] = {
                 "name": location.name,
                 "trigger": game_data.LOCATION_TRIGGERS[location.name],
+                "display_type": display_items.type_path(self.multiworld.seed_name, location.address),
+                # Base64, so that opening the patch does not show what is where.
+                "hidden": True,
                 "item": {
-                    "name": item.name,
-                    "player": player_names[item.player],
+                    "name": display_items.encode(item.name),
+                    "player": display_items.encode(player_names[item.player]),
                     "game": item.game,
                     "classification": int(item.classification),
                 },
             }
+            display.append((location.address, item.name, player_names[item.player], int(item.classification)))
         for location in self.multiworld.get_filled_locations():
             item = location.item
             if item is not None and item.player == self.player and item.code is not None:
@@ -179,6 +184,7 @@ class OpenWFWorld(World):
             "slot.json": json.dumps(slot, indent=1) + "\n",
             "items.json": json.dumps(received, indent=1) + "\n",
             "locations.json": json.dumps(locations, indent=1) + "\n",
+            display_items.PATCH_ENTRY: display_items.encode(display_items.build(self.multiworld.seed_name, display)),
         }
         file_name = self.multiworld.get_out_file_name_base(self.player) + patch.OpenWFPatch.patch_file_ending
         out_path = Path(output_directory) / file_name

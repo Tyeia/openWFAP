@@ -21,7 +21,7 @@ from pathlib import Path
 
 import Utils
 
-from . import server_config
+from . import display_items, server_config
 from .patch import OpenWFPatch
 
 logger = logging.getLogger("OpenWF")
@@ -171,6 +171,41 @@ def remember_sns_path(folder: Path) -> None:
     settings.save()
 
 
+def looks_like_warframe(folder: Path) -> bool:
+    return (folder / "Warframe.x64.exe").is_file() or (folder / "OpenWF").is_dir()
+
+
+def find_warframe_folder() -> Path | None:
+    from settings import get_settings
+
+    from .world_settings import OpenWFSettings, configured_sns_path
+
+    settings = get_settings()
+    remembered = configured_sns_path(settings.openwf_options.warframe_path) or ""
+    if remembered and looks_like_warframe(Path(remembered)):
+        return Path(remembered)
+    chosen = Utils.open_directory("Select your Warframe folder (with Warframe.x64.exe)", remembered)
+    if not chosen or not looks_like_warframe(Path(chosen)):
+        return None
+    settings.openwf_options.warframe_path = OpenWFSettings.WarframePath(chosen)
+    settings.save()
+    return Path(chosen)
+
+
+def install_display_items(files: dict[str, str]) -> str:
+    """Writes this slot's item definitions where the Bootstrapper reads them. Returns a note for the player."""
+    encoded = files.get(display_items.PATCH_ENTRY)
+    if encoded is None:
+        return "This patch has no item display definitions."
+    folder = find_warframe_folder()
+    if folder is None:
+        return "Item display was not installed: no Warframe folder chosen. Open the patch again to pick it."
+    target = folder / "OpenWF" / "Metadata Patches" / display_items.INSTALLED_NAME
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(display_items.decode(encoded), encoding="utf-8")
+    return "Item display installed. Restart Warframe if it is running."
+
+
 def run_command(command: list[str], folder: Path) -> bool:
     executable = shutil.which(command[0])
     if executable is None:
@@ -252,6 +287,8 @@ def main(*args: str) -> None:
             )
             show("OpenWF", "\n".join(notes), False)
             return
+
+    notes.insert(1, install_display_items(files))
 
     node_version = installed_node_version()
     if node_version is None or shutil.which("npm") is None:
