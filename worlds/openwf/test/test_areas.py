@@ -1,3 +1,5 @@
+import json
+import pkgutil
 import unittest
 from unittest import mock
 
@@ -65,6 +67,28 @@ class TestAreas(bases.OpenWFTestBase):
         state = self.everything_except(*(game_data.QUESTS[q].access_item for q in node.quest_reqs))
         self.assertTrue(state.can_reach_region("Lua", 1))
         self.assertFalse(state.can_reach_location("Lua: Plato", 1))
+
+    def test_every_quest_gated_node_needs_each_of_its_quests(self) -> None:
+        # Covers prerequisites too: without any one quest in the chain, the node has to stay out of logic.
+        gated: dict[str, list[str]] = {}
+        for node in game_data.NODES:
+            for quest in node.quest_reqs:
+                for needed in game_data.required_quests(quest):
+                    gated.setdefault(needed, []).append(node.name)
+        for quest, node_names in gated.items():
+            state = self.everything_except(game_data.QUESTS[quest].access_item)
+            for name in node_names:
+                self.assertFalse(state.can_reach_location(name, 1), f"{name} is open without {quest}")
+
+    def test_hand_added_node_locks_are_in_the_node_data(self) -> None:
+        raw = pkgutil.get_data("worlds.openwf", "data/node_quests_manual.json")
+        assert raw is not None
+        nodes = {node.key: node for node in game_data.NODES}
+        for key, quest_keys in json.loads(raw).items():
+            if key.startswith("_"):
+                continue
+            names = {game_data.QUESTS[q].key for q in nodes[key].quest_reqs}
+            self.assertTrue(set(quest_keys) <= names, key)
 
     def test_quest_only_areas_hang_off_the_start(self) -> None:
         for name, area in game_data.AREAS.items():

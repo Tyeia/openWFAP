@@ -10,6 +10,7 @@ Output files (all written next to this script by default):
     planets.json  - planets reachable through junctions plus the starting planet and the junction graph
     nodes.json    - regular starchart nodes with their region and quest requirements (the location set)
     areas.json    - groups of nodes outside the junction planets (Void branches, Deimos, Lua, ...) and how to enter them
+    node_quests_manual.json is hand-maintained input: quest locks the export does not list
     items.json    - frames, weapons and their component blueprints
     quests.json   - quests; `prerequisites`, `requires_planets` and `requires_segments` are hand-curated and preserved
                     on re-runs. `unlocked_by` is computed.
@@ -166,6 +167,8 @@ def main() -> None:
             and region["systemIndex"] not in skipped_systems
         )
 
+    gates_path = out_dir / "node_quests_manual.json"
+    manual_gates = json.loads(gates_path.read_text(encoding="utf-8")) if gates_path.exists() else {}
     quest_memo: dict[str, frozenset[str]] = {}
 
     def quest_reqs(key: str, stack: tuple[str, ...] = ()) -> frozenset[str]:
@@ -176,6 +179,7 @@ def main() -> None:
             return frozenset()
         region = regions[key]
         own = frozenset(region.get("questReqs") or ([region["questReq"]] if "questReq" in region else []))
+        own |= frozenset(manual_gates.get(key, []))
         parents = [q for q in preds[key] if regions[q]["systemIndex"] == region["systemIndex"]]
         inherited = (
             frozenset.intersection(*(quest_reqs(q, stack + (key,)) for q in parents)) if parents else frozenset()

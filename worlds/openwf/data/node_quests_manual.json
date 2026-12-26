@@ -1,0 +1,6 @@
+{
+ "_comment": "Hand-maintained. Quest locks on nodes that the public export does not list. generate_data.py adds these to the export's own requirements and never writes this file.",
+ "SolNode239": [
+  "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain"
+ ]
+}
