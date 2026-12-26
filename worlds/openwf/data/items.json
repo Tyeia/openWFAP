@@ -9810,6 +9810,126 @@
    "id": 7002026
   },
   {
+   "key": "/Lotus/Upgrades/Mods/Randomized/RawRifleRandomMod",
+   "name": "Rifle Riven Mod",
+   "id": 7002029
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Randomized/RawMeleeRandomMod",
+   "name": "Melee Riven Mod",
+   "id": 7002030
+  },
+  {
+   "key": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartChassisBlueprint",
+   "name": "Voidrig Casing Blueprint",
+   "id": 7002031
+  },
+  {
+   "key": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartEngineBlueprint",
+   "name": "Voidrig Engine Blueprint",
+   "id": 7002032
+  },
+  {
+   "key": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartSystemsBlueprint",
+   "name": "Voidrig Capsule Blueprint",
+   "id": 7002033
+  },
+  {
+   "key": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartWeaponPodBlueprint",
+   "name": "Voidrig Weapon Pod Blueprint",
+   "id": 7002034
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Randomized/RawShotgunRandomMod",
+   "name": "Shotgun Riven Mod",
+   "id": 7002035
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Randomized/RawPistolRandomMod",
+   "name": "Pistol Riven Mod",
+   "id": 7002036
+  },
+  {
+   "key": "/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladKeyBlueprint",
+   "name": "Mutalist Alad V Assassinate Blueprint",
+   "id": 7002037
+  },
+  {
+   "key": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/DualKatanaCmbOneMeleeTree",
+   "name": "Mountain's Edge",
+   "id": 7002038
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
+   "name": "Magnetic Might",
+   "id": 7002039
+  },
+  {
+   "key": "/Lotus/Weapons/Operator/Pistols/DrifterPistol/DrifterPistolPlayerWeapon",
+   "name": "Sirocco",
+   "id": 7002040
+  },
+  {
+   "key": "/Lotus/Weapons/Tenno/Bows/Omicrus/OmicrusPlayerWep",
+   "name": "Nataruk",
+   "id": 7002041
+  },
+  {
+   "key": "/Lotus/Weapons/Operator/Melee/DrifterTazer/DrifterTazerPlayerWep",
+   "name": "Rumblejack",
+   "id": 7002042
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageMod",
+   "name": "Pressure Point",
+   "id": 7002043
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+   "name": "Fury",
+   "id": 7002044
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Rifle/WeaponDamageAmountMod",
+   "name": "Serration",
+   "id": 7002045
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod",
+   "name": "Hornet Strike",
+   "id": 7002046
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Pistol/WeaponFireDamageMod",
+   "name": "Heated Charge",
+   "id": 7002047
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Warframe/AvatarAbilityDurationMod",
+   "name": "Continuity",
+   "id": 7002048
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Warframe/AvatarPickupBonusMod",
+   "name": "Equilibrium",
+   "id": 7002049
+  },
+  {
+   "key": "/Lotus/Upgrades/Mods/Warframe/AvatarShieldMaxMod",
+   "name": "Redirection",
+   "id": 7002050
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/PersonalQuartersFeatureBlueprint",
+   "name": "Personal Quarters Segment Blueprint",
+   "id": 7002051
+  },
+  {
+   "key": "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardBlueprint",
+   "name": "Helminth Archon Shard Segment Blueprint",
+   "id": 7002052
+  },
+  {
    "key": "/Lotus/Upgrades/Skins/Sigils/ScarSigil",
    "name": "Scar Sigil",
    "id": 7002028

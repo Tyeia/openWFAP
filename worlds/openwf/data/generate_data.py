@@ -501,6 +501,22 @@ def main() -> None:
             for reward in chain.get("rewards") or []:
                 if reward.get("rewardType") in ("RT_STORE_ITEM", "RT_RESOURCE", "RT_RECIPE") and "itemType" in reward:
                     raw_rewards.append((qkey, normalize(reward["itemType"]), "completion"))
+    # The quest's last two inbox messages (the finale and the wrap-up) carry rewards. Earlier ones mostly carry tools the
+    # quest needs to continue, so they stay vanilla. Only blueprints, Warframes, weapons, mods and quest keys count;
+    # the server strips what is pooled from the message, so they are completion rewards.
+    reward_types = {
+        *load(export_dir, "ExportWarframes.json"),
+        *load(export_dir, "ExportWeapons.json"),
+        *(k for k in load(export_dir, "ExportUpgrades.json") if "FusionBundle" not in k),
+        *recipes,
+    }
+    for qkey in quest_by_key:
+        stages = keys[qkey]["chainStages"]
+        for stage in stages[-2:]:
+            message = stage.get("messageToSendWhenTriggered") or {}
+            for item in map(normalize, message.get("attachments") or []):
+                if item in reward_types or unlock_target(item) is not None:
+                    raw_rewards.append((qkey, item, "completion"))
     for entry in manual["rewards"]:
         raw_rewards.append((quest_by_name[entry["quest"]]["key"], entry["item_type"], entry["trigger"]))
 
