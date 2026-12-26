@@ -39,10 +39,14 @@ def set_all_entrance_rules(world: OpenWFWorld) -> None:
     for planet in game_data.PLANETS.values():
         if planet.junction_item is not None:
             entrance = world.get_entrance(entrance_name("Menu", planet.name))
-            world.set_rule(entrance, planet_unlock_rule(world, planet))
+            rule = planet_unlock_rule(world, planet)
+            segment = game_data.PLANET_SEGMENTS.get(planet.name)
+            if segment in world.random_tutorial_segments:
+                rule = And(rule, Has(segment))
+            world.set_rule(entrance, rule)
 
 
-def quest_items(quest_names: tuple[str, ...] | list[str]) -> list[str]:
+def quest_items(world: OpenWFWorld, quest_names: tuple[str, ...] | list[str]) -> list[str]:
     """Items needed to start the quests: access items of the quests and all their prerequisites, plus any Orbiter
     segments those quests need."""
     quests: list[str] = []
@@ -53,7 +57,15 @@ def quest_items(quest_names: tuple[str, ...] | list[str]) -> list[str]:
     needed: list[str] = []
     for name in quests:
         quest = game_data.QUESTS[name]
-        for item in (quest.access_item, *quest.requires_segments):
+        access = () if name in world.open_quests else (quest.access_item,)
+        # Quests past the tutorial can need something built, so a randomized Foundry comes first.
+        foundry = game_data.FOUNDRY_SEGMENT
+        built = (
+            (foundry,)
+            if foundry in world.random_tutorial_segments and name not in game_data.TUTORIAL_QUESTS
+            else ()
+        )
+        for item in (*access, *quest.requires_segments, *built):
             if item not in needed:
                 needed.append(item)
     return needed
@@ -72,11 +84,11 @@ def quest_planets(quest_names: tuple[str, ...] | list[str]) -> list[str]:
     return regions
 
 
-def quest_access_rule(quest_names: tuple[str, ...] | list[str]) -> Rule:
+def quest_access_rule(world: OpenWFWorld, quest_names: tuple[str, ...] | list[str]) -> Rule:
     """Everything needed to have *completed* the quests: their access items and segments, and every region they send
     you to. Nodes and quests that depend on a quest need it completed, not merely unlocked."""
     return And(
-        *[Has(item) for item in quest_items(quest_names)],
+        *[Has(item) for item in quest_items(world, quest_names)],
         *[CanReachRegion(region) for region in quest_planets(quest_names)],
     )
 
@@ -85,19 +97,19 @@ def set_all_location_rules(world: OpenWFWorld) -> None:
     # Node locations need their region plus, for quest-gated nodes, the access items of those quests.
     for node in game_data.NODES:
         if node.quest_reqs:
-            world.set_rule(world.get_location(node.name), quest_access_rule(node.quest_reqs))
+            world.set_rule(world.get_location(node.name), quest_access_rule(world, node.quest_reqs))
 
     # Quest rewards need the quest started and its requirements met (conservative for rewards given in early stages);
     # a quest unlock needs every quest that triggers it to be completed.
     if world.options.quest_rewards:
         for reward in game_data.QUEST_REWARDS:
-            world.set_rule(world.get_location(reward.name), quest_access_rule((reward.quest,)))
+            world.set_rule(world.get_location(reward.name), quest_access_rule(world, (reward.quest,)))
     if world.options.quest_unlocks:
         for unlock in game_data.QUEST_UNLOCKS:
-            world.set_rule(world.get_location(unlock.name), quest_access_rule(unlock.sources))
+            world.set_rule(world.get_location(unlock.name), quest_access_rule(world, unlock.sources))
 
     # The goal event needs the goal quest completed, which includes its prerequisites, segments and planets.
-    world.set_rule(world.get_location(goal_location_name(world.goal_quest)), quest_access_rule(world.goal_quest_chain))
+    world.set_rule(world.get_location(goal_location_name(world.goal_quest)), quest_access_rule(world, world.goal_quest_chain))
 
 
 def set_completion_condition(world: OpenWFWorld) -> None:

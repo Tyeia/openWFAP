@@ -59,6 +59,7 @@ for _filler_name, _filler_id in game_data.FILLER.values():
 
 # Segments that a quest needs are progression items; the rest are merely useful.
 _LOGIC_SEGMENTS = {name for quest in game_data.QUESTS.values() for name in quest.requires_segments}
+_LOGIC_SEGMENTS |= {game_data.FOUNDRY_SEGMENT, *game_data.PLANET_SEGMENTS.values()}
 for _segment_name, (_segment_id, _segment_key) in game_data.SEGMENTS.items():
     _register(
         _segment_name,
@@ -104,14 +105,18 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
     names = [p.junction_item for p in game_data.PLANETS.values() if p.junction_item is not None]
     for quest_name in world.gating_quests:
         quest = game_data.QUESTS[quest_name]
-        names.append(quest.access_item)
+        if quest_name not in world.open_quests:
+            names.append(quest.access_item)
         names += [segment for segment in quest.requires_segments if segment not in names]
     if world.options.quest_unlocks:
         # Completing a quest no longer unlocks the next one, so the access items of those quests must be in the pool.
         for unlock in game_data.QUEST_UNLOCKS:
             access = game_data.QUESTS[unlock.target].access_item
-            if access not in names:
+            if unlock.target not in world.open_quests and access not in names:
                 names.append(access)
+    # Randomized tutorial segments that logic depends on.
+    logic = {game_data.FOUNDRY_SEGMENT, *game_data.PLANET_SEGMENTS.values()}
+    names += [name for name in game_data.TUTORIAL_SEGMENTS if name in logic and name in world.random_tutorial_segments]
     return names
 
 
@@ -149,7 +154,7 @@ def create_all_items(world: OpenWFWorld) -> None:
 
     # Orbiter segments: all of them if they fit (random ones otherwise), before Warframes and weapons.
     if world.options.orbiter_segments:
-        segments = [name for name in game_data.SEGMENTS if name not in required]
+        segments = [name for name in game_data.SEGMENTS if name not in required and name not in world.fixed_segments]
         world.random.shuffle(segments)
         segments = segments[:remaining]
         itempool += [world.create_item(name) for name in segments]
@@ -158,7 +163,7 @@ def create_all_items(world: OpenWFWorld) -> None:
     # Items that quest rewards stand in for. A reward that is a finished Warframe or weapon brings its blueprints along
     # when component blueprints are on, like any other Warframe or weapon in the pool.
     if world.options.quest_rewards:
-        in_pool = {item.name for item in itempool} | set(world.starting_items)
+        in_pool = {item.name for item in itempool} | set(world.starting_items) | world.fixed_segments
         gear_by_name = {gear.name: gear for gear in [*game_data.FRAMES, *game_data.WEAPONS]}
         for reward in game_data.QUEST_REWARDS:
             wanted = [reward.item]
