@@ -6,7 +6,7 @@ from pathlib import Path
 from test.general import setup_multiworld
 
 from . import bases
-from .. import server_config
+from .. import game_data, server_config
 from ..world import OpenWFWorld
 
 
