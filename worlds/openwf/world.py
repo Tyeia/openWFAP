@@ -55,7 +55,7 @@ class OpenWFWorld(World):
 
     goal_quest: str
     goal_quest_chain: list[str]
-    starting_items: list[str]  # given as start inventory (the tutorial's own gear is not given out)
+    starting_items: list[str]  # granted through the config's inventoryDefaults, not sent as items
     gating_quests: list[str]  # every quest whose access item is in the pool: the goal chain plus node gates
 
     def generate_early(self) -> None:
@@ -123,8 +123,6 @@ class OpenWFWorld(World):
         rules.set_all_rules(self)
 
     def create_items(self) -> None:
-        for name in self.starting_items:
-            self.multiworld.push_precollected(self.create_item(name))
         items.create_all_items(self)
 
     def create_item(self, name: str) -> items.OpenWFItem:
