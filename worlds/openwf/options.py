@@ -278,7 +278,8 @@ class SkipTutorial(Toggle):
     Sets SpaceNinjaServer's skipTutorial: the opening tutorial, Vor's Prize and The Teacher are skipped.
     You start with the Arsenal. The other segments those quests give (Comms, Foundry, Mods and Mercury navigation) are
     items if Orbiter Segments is on, and are yours from the start if it is off.
-    With this off, you play the quests and they give their segments as usual.
+    The Thornbak and the Stormbringer, Cryo Rounds and Vitality mods from The Teacher are always items.
+    With this off, you play the quests and they give all of these as usual.
     """
 
     display_name = "Skip Tutorial"
