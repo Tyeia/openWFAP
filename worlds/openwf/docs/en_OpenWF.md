@@ -23,6 +23,7 @@ Version 0.1.0 (Phase 1):
   Picking them up sends the checks. If you skip the tutorial, the server sends them for you.
 - **Quest rewards:** items that quests give, on completion or at a stage (Broken War from The Second Dream, Warframe
   blueprints, Orbiter segments, and so on). The vanilla item is not granted; it is an item in the pool instead.
+  Vor's Prize is the exception: it is too scripted, so its items are given as usual and are not checks.
 - **Quest unlocks:** quests that completing another quest would unlock (for example The Teacher after Vor's Prize).
   The unlock is a check, and you need the unlocked quest's access item to play it.
 - **Starting gear:** the tutorial's own gear is not given out, so the multiworld gives you a starting Warframe and a
