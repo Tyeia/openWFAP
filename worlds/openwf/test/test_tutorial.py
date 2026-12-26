@@ -36,8 +36,7 @@ class TestTutorialChecksOff(bases.OpenWFTestBase):
 class TestDefaultStartingGear(bases.OpenWFTestBase):
     def test_default_is_the_tutorial_gear(self) -> None:
         self.assertEqual(self.world.starting_items, ["Excalibur", "Braton", "Lato", "Skana"])
-        precollected = {item.name for item in self.multiworld.precollected_items[1]}
-        self.assertEqual(precollected, set(self.world.starting_items))
+        self.assertEqual(self.multiworld.precollected_items[1], [])  # the server would deliver these a second time
 
     def test_starting_gear_is_not_also_in_the_pool(self) -> None:
         in_pool = {item.name for item in self.multiworld.itempool}
@@ -54,8 +53,7 @@ class TestChosenStartingGear(bases.OpenWFTestBase):
 
     def test_exactly_what_was_chosen(self) -> None:
         self.assertEqual(self.world.starting_items, ["Mirage Prime", "Soma", "Kunai", "Galatine"])
-        precollected = {item.name for item in self.multiworld.precollected_items[1]}
-        self.assertEqual(precollected, set(self.world.starting_items))
+        self.assertEqual(self.multiworld.precollected_items[1], [])  # the server would deliver these a second time
 
 
 class TestAnyStartingGear(bases.OpenWFTestBase):
