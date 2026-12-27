@@ -82,7 +82,7 @@ class QuestRewards(DefaultOnToggle):
     """
     Items that quests give (for example Broken War from The Second Dream, or a Warframe's blueprint) become locations.
     The vanilla reward is not given; the item is in the pool instead.
-    Vor's Prize and The Teacher are the exceptions: they are too scripted, so their items are given as usual and are not checks.
+    Vor's Prize and The Teacher are too scripted, so their items are given as usual, except the mods in The Teacher's closing message, which are checks.
     """
 
     display_name = "Quest Rewards"
