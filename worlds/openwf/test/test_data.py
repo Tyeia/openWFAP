@@ -39,9 +39,8 @@ class TestNodeCoverage(unittest.TestCase):
 
     def test_dark_refractory_needs_the_old_peace(self) -> None:
         nodes = {node.key: node for node in game_data.NODES}
-        for key in ("SolNode254", "SolNode255", "SolNode256", "SolNode257"):
+        for key in ("SolNode254", "SolNode255", "SolNode256"):
             self.assertIn("The Old Peace", nodes[key].quest_reqs)
-        self.assertEqual(nodes["SolNode257"].requires_items, ("Uriel",))
 
     def test_extra_activities(self) -> None:
         keys = {node.key for node in game_data.NODES}

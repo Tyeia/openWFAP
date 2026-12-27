@@ -14,7 +14,6 @@ Output files (all written next to this script by default):
     node_quests_manual.json is hand-maintained input: quest locks the export does not list
     archimedeas_manual.json is hand-maintained input: the Archimedea checks, which are not starchart nodes
     archimedeas.json - the Archimedea checks with their ids
-    node_items_manual.json is hand-maintained input: items (such as a Warframe) a node cannot be done without
     items.json    - frames, weapons and their component blueprints
     quests.json   - quests; `prerequisites`, `requires_planets` and `requires_segments` are hand-curated and preserved
                     on re-runs. `unlocked_by` is computed.
@@ -192,9 +191,6 @@ def main() -> None:
     old_reqs: dict[str, list[str]] = {}
     if nodes_path.exists():
         old_reqs = {n["key"]: n["quest_reqs"] for n in json.loads(nodes_path.read_text(encoding="utf-8"))}
-    items_path = out_dir / "node_items_manual.json"
-    node_items = json.loads(items_path.read_text(encoding="utf-8")) if items_path.exists() else {}
-    node_items.pop("_comment", None)
     quest_memo: dict[str, frozenset[str]] = {}
 
     def quest_reqs(key: str, stack: tuple[str, ...] = ()) -> frozenset[str]:
@@ -255,7 +251,6 @@ def main() -> None:
                 "mission_type": region["missionType"],
                 "mastery_req": region.get("masteryReq", 0),
                 "quest_reqs": old if old is not None and set(old) == reqs else sorted(reqs),
-                **({"requires_items": node_items[key]} if key in node_items else {}),
             }
         )
 
@@ -408,11 +403,6 @@ def main() -> None:
             }
         )
 
-    craftable_names = {entry["name"] for entry in [*frame_out, *weapon_out]}
-    unknown_items = {name for names_ in node_items.values() for name in names_} - craftable_names
-    unknown_nodes = set(node_items) - {node["key"] for node in nodes}
-    if unknown_items or unknown_nodes:
-        raise SystemExit(f"node_items_manual.json has unknown items {unknown_items} or nodes {unknown_nodes}")
     dump(nodes_path, nodes)
 
     # ---------------------------------------------------------------- Archimedeas

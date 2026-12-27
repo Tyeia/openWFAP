@@ -47,13 +47,9 @@ for _planet in game_data.PLANETS.values():
         )
 for _quest in game_data.QUESTS.values():
     _register(_quest.access_item, _quest.access_id, ItemClassification.progression, "Quest Access")
-# Items that a node cannot be done without are progression items.
-LOGIC_NODE_ITEMS = sorted({name for node in game_data.NODES for name in node.requires_items})
-
 for _gear_list, _group in ((game_data.FRAMES, "Warframes"), (game_data.WEAPONS, "Weapons")):
     for _gear in _gear_list:
-        _classification = ItemClassification.progression if _gear.name in LOGIC_NODE_ITEMS else ItemClassification.useful
-        _register(_gear.name, _gear.id, _classification, _group)
+        _register(_gear.name, _gear.id, ItemClassification.useful, _group)
         _register(_gear.blueprint[0], _gear.blueprint[1], ItemClassification.useful, "Blueprints")
         for _part_name, _part_id in _gear.parts:
             _register(_part_name, _part_id, ItemClassification.useful, "Blueprints")
@@ -111,11 +107,6 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
         names.append(quest.access_item)
         names += [segment for segment in quest.requires_segments if segment not in names]
     # Items that nodes need, unless the player starts with them.
-    for gear in [*game_data.FRAMES, *game_data.WEAPONS]:
-        if gear.name in LOGIC_NODE_ITEMS and gear.name not in world.starting_items:
-            names.append(gear.name)
-            if world.options.component_blueprints:
-                names += [gear.blueprint[0], *(part_name for part_name, _ in gear.parts)]
     if world.options.quest_unlocks:
         # Completing a quest no longer unlocks the next one, so the access items of those quests must be in the pool.
         for unlock in game_data.QUEST_UNLOCKS:

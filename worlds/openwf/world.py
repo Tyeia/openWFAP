@@ -78,9 +78,6 @@ class OpenWFWorld(World):
             )
             if name is not None
         ]
-        # Universal Tracker has no YAML, and a random starting item cannot be re-rolled: use what the real game had.
-        if passthrough and self.game in passthrough:
-            self.starting_items = list(passthrough[self.game].get("starting_items", self.starting_items))
 
         # Every quest that logic needs completed, with its prerequisites: the goal, quest-gated nodes, and the quests
         # whose rewards or unlocks are locations. Their access items must be in the pool.
@@ -204,7 +201,6 @@ class OpenWFWorld(World):
         slot_data["account_cheats"] = list(server_config.ACCOUNT_CHEATS)
         slot_data["server_config_overrides"] = server_config.build_overrides(self)
         slot_data["slot_name"] = self.player_name
-        slot_data["starting_items"] = self.starting_items
         slot_data["data_version"] = game_data.EXPORT_VERSION
         slot_data["world_version"] = "0.1.0"
         return slot_data

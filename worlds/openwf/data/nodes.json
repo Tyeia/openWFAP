@@ -224,21 +224,6 @@
   "id": 7000315
  },
  {
-  "key": "SolNode257",
-  "planet": "Dark Refractory, Deimos",
-  "system": "Dark Refractory, Deimos",
-  "name": "The Guilty",
-  "mission_type": "MT_TAU_WAR",
-  "mastery_req": 0,
-  "quest_reqs": [
-   "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
-  ],
-  "requires_items": [
-   "Uriel"
-  ],
-  "id": 7000316
- },
- {
   "key": "SolNode721",
   "planet": "Deimos",
   "system": "Deimos",

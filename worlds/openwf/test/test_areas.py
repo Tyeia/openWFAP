@@ -129,25 +129,6 @@ class TestQuestPlanets(unittest.TestCase):
             self.assertFalse(without_venus.can_reach_location("Lua: Plato", 1))
 
 
-class TestNodeItemRequirement(bases.OpenWFTestBase):
-    options = {"warframe_items": False}
-
-    def test_the_guilty_needs_uriel(self) -> None:
-        location = "Dark Refractory, Deimos: The Guilty"
-        self.collect_all_but(["Uriel"])
-        self.assertFalse(self.can_reach_location(location))
-        self.collect_by_name("Uriel")
-        self.assertTrue(self.can_reach_location(location))
-
-
-class TestStartingWithNodeItem(bases.OpenWFTestBase):
-    options = {"starting_warframe": "uriel"}
-
-    def test_uriel_is_not_required_again(self) -> None:
-        self.collect_all_but(["Uriel"])
-        self.assertTrue(self.can_reach_location("Dark Refractory, Deimos: The Guilty"))
-
-
 class TestNoArchimedeas(bases.OpenWFTestBase):
     options = {"archimedea_checks": False}
 
