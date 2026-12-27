@@ -886,7 +886,7 @@
   "mission_type": "MT_ASSASSINATION",
   "mastery_req": 0,
   "quest_reqs": [
-   "/Lotus/Types/Keys/SentientQuest/SentientQuestKeyChain"
+   "/Lotus/Types/Keys/ChimeraQuest/ChimeraKeyChain"
   ],
   "id": 7000059
  },
