@@ -349,7 +349,7 @@
   "name": "Cervantes",
   "mission_type": "MT_SABOTAGE",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"],
   "id": 7000014
  },
  {
@@ -389,7 +389,7 @@
   "name": "Everest",
   "mission_type": "MT_EXCAVATE",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"],
   "id": 7000018
  },
  {
@@ -439,7 +439,7 @@
   "name": "Oro",
   "mission_type": "MT_ASSASSINATION",
   "mastery_req": 5,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"],
   "id": 7000023
  },
  {

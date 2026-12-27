@@ -180,7 +180,7 @@
  {
   "key": "/Lotus/Types/Keys/GlassQuest/GlassQuestKeyChain",
   "name": "Saya's Vigil",
-  "prerequisites": ["Vor's Prize"],
+  "prerequisites": ["Vor's Prize", "The Teacher"],
   "requires_planets": [],
   "access_item": "Saya's Vigil Quest Access",
   "access_id": 7001919,
