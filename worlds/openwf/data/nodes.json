@@ -369,7 +369,7 @@
   "name": "Erpo",
   "mission_type": "MT_MOBILE_DEFENSE",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000016
  },
  {
@@ -479,7 +479,7 @@
   "name": "Jordas Golem Assassinate",
   "mission_type": "MT_ASSASSINATION",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000027
  },
  {
@@ -843,7 +843,7 @@
   "name": "Galilea",
   "mission_type": "MT_SABOTAGE",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000055
  },
  {
@@ -1234,7 +1234,7 @@
   "name": "Syrtis",
   "mission_type": "MT_EXTERMINATION",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000072
  },
  {
@@ -1486,7 +1486,7 @@
   "name": "Salacia",
   "mission_type": "MT_MOBILE_DEFENSE",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000097
  },
  {
@@ -1536,7 +1536,7 @@
   "name": "Kepler",
   "mission_type": "MT_RACE",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000166
  },
  {
@@ -1796,7 +1796,7 @@
   "name": "Pandora",
   "mission_type": "MT_PURSUIT",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000119
  },
  {
@@ -1996,7 +1996,7 @@
   "name": "Caelus",
   "mission_type": "MT_TERRITORY",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000140
  },
  {
@@ -2176,7 +2176,7 @@
   "name": "Montes",
   "mission_type": "MT_EXTERMINATION",
   "mastery_req": 0,
-  "quest_reqs": [],
+  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000158
  },
  {
