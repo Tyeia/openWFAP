@@ -8,7 +8,7 @@ Usage (from anywhere):
 
 Output files (all written next to this script by default):
     planets.json  - planets reachable through junctions plus the starting planet and the junction graph
-    nodes.json    - regular starchart nodes with their region and quest requirements (the location set)
+    nodes.json    - regular and Dark Sector starchart nodes with their region and quest requirements (the location set)
     areas.json    - groups of nodes outside the junction planets (Void branches, Deimos, Lua, ...) and how to enter them
     node_quests_manual.json is hand-maintained input: quest locks the export does not list
     items.json    - frames, weapons and their component blueprints
@@ -31,6 +31,8 @@ LOCATION_ID_BASE = 7_000_000
 START_PLANET = "Earth"
 # Node types in ExportRegions.json: 0 = regular mission node. Others are junctions, relays, dojo nodes, etc.
 EXCLUDED_MISSION_TYPES = {"MT_RAILJACK", "MT_LANDSCAPE", "MT_OFFERING", "MT_PVP", "MT_PVPVE", "MT_JUNCTION"}
+# Hidden nodes that players can still play: Brutus (Uranus) appears once Jade Shadows is complete.
+PLAYABLE_HIDDEN_NODES = {"SolNode723"}
 WEAPON_CATEGORIES = {"Pistols", "Melee", "LongGuns"}
 PART_RENAMES = {"Helmet": "Neuroptics"}
 # Filler is defined here (not derived from the export). The server decides the actual contents of each bundle.
@@ -159,11 +161,13 @@ def main() -> None:
 
     def is_location(key: str) -> bool:
         region = regions[key]
+        # Dark Sector nodes have their own key prefix and node type (4).
+        dark_sector = key.startswith("ClanNode") and region["nodeType"] == 4
+        regular = key.startswith(("SolNode", "SettlementNode")) and region["nodeType"] == 0
         return (
-            key.startswith(("SolNode", "SettlementNode"))
-            and region["nodeType"] == 0
+            (regular or dark_sector)
             and region["missionType"] not in EXCLUDED_MISSION_TYPES
-            and not region.get("hidden")
+            and (not region.get("hidden") or key in PLAYABLE_HIDDEN_NODES)
             and region["systemIndex"] not in skipped_systems
         )
 

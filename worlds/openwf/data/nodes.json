@@ -50,6 +50,16 @@
   "id": 7000005
  },
  {
+  "key": "ClanNode23",
+  "planet": "Ceres",
+  "system": "Ceres",
+  "name": "Gabii",
+  "mission_type": "MT_SURVIVAL",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000287
+ },
+ {
   "key": "SolNode141",
   "planet": "Ceres",
   "system": "Ceres",
@@ -108,6 +118,16 @@
   "mastery_req": 0,
   "quest_reqs": [],
   "id": 7000011
+ },
+ {
+  "key": "ClanNode22",
+  "planet": "Ceres",
+  "system": "Ceres",
+  "name": "Seimeni",
+  "mission_type": "MT_DEFENSE",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000288
  },
  {
   "key": "SolNode135",
@@ -353,6 +373,18 @@
   "id": 7000014
  },
  {
+  "key": "ClanNode2",
+  "planet": "Earth",
+  "system": "Earth",
+  "name": "Coba",
+  "mission_type": "MT_DEFENSE",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"
+  ],
+  "id": 7000289
+ },
+ {
   "key": "SolNode27",
   "planet": "Earth",
   "system": "Earth",
@@ -451,6 +483,29 @@
   "mastery_req": 0,
   "quest_reqs": [],
   "id": 7000024
+ },
+ {
+  "key": "ClanNode3",
+  "planet": "Earth",
+  "system": "Earth",
+  "name": "Tikal",
+  "mission_type": "MT_EXCAVATE",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/GlassQuest/GlassQuestKeyChain",
+   "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"
+  ],
+  "id": 7000290
+ },
+ {
+  "key": "ClanNode18",
+  "planet": "Eris",
+  "system": "Eris",
+  "name": "Akkad",
+  "mission_type": "MT_DEFENSE",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000291
  },
  {
   "key": "SolNode153",
@@ -563,6 +618,16 @@
   "id": 7000035
  },
  {
+  "key": "ClanNode19",
+  "planet": "Eris",
+  "system": "Eris",
+  "name": "Zabala",
+  "mission_type": "MT_SURVIVAL",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000292
+ },
+ {
   "key": "SolNode203",
   "planet": "Europa",
   "system": "Europa",
@@ -593,6 +658,16 @@
   "id": 7000038
  },
  {
+  "key": "ClanNode7",
+  "planet": "Europa",
+  "system": "Europa",
+  "name": "Cholistan",
+  "mission_type": "MT_EXCAVATE",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000293
+ },
+ {
   "key": "SolNode220",
   "planet": "Europa",
   "system": "Europa",
@@ -601,6 +676,16 @@
   "mastery_req": 0,
   "quest_reqs": [],
   "id": 7000039
+ },
+ {
+  "key": "ClanNode6",
+  "planet": "Europa",
+  "system": "Europa",
+  "name": "Larzac",
+  "mission_type": "MT_DEFENSE",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000294
  },
  {
   "key": "SolNode209",
@@ -807,6 +892,16 @@
   "id": 7000051
  },
  {
+  "key": "ClanNode5",
+  "planet": "Jupiter",
+  "system": "Jupiter",
+  "name": "Cameria",
+  "mission_type": "MT_SURVIVAL",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000295
+ },
+ {
   "key": "SolNode74",
   "planet": "Jupiter",
   "system": "Jupiter",
@@ -877,6 +972,16 @@
   "mastery_req": 0,
   "quest_reqs": [],
   "id": 7000058
+ },
+ {
+  "key": "ClanNode4",
+  "planet": "Jupiter",
+  "system": "Jupiter",
+  "name": "Sinai",
+  "mission_type": "MT_DEFENSE",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000296
  },
  {
   "key": "SolNode740",
@@ -1206,6 +1311,16 @@
   "id": 7000068
  },
  {
+  "key": "ClanNode8",
+  "planet": "Mars",
+  "system": "Mars",
+  "name": "Kadesh",
+  "mission_type": "MT_DEFENSE",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000297
+ },
+ {
   "key": "SolNode36",
   "planet": "Mars",
   "system": "Mars",
@@ -1286,6 +1401,16 @@
   "mastery_req": 0,
   "quest_reqs": [],
   "id": 7000076
+ },
+ {
+  "key": "ClanNode9",
+  "planet": "Mars",
+  "system": "Mars",
+  "name": "Wahiba",
+  "mission_type": "MT_SURVIVAL",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000298
  },
  {
   "key": "SolNode99",
@@ -1428,6 +1553,16 @@
   "id": 7000090
  },
  {
+  "key": "ClanNode21",
+  "planet": "Neptune",
+  "system": "Neptune",
+  "name": "Kelashin",
+  "mission_type": "MT_SURVIVAL",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000299
+ },
+ {
   "key": "SolNode118",
   "planet": "Neptune",
   "system": "Neptune",
@@ -1518,6 +1653,18 @@
   "id": 7000099
  },
  {
+  "key": "ClanNode20",
+  "planet": "Neptune",
+  "system": "Neptune",
+  "name": "Yursa",
+  "mission_type": "MT_EVACUATION",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
+  "id": 7000300
+ },
+ {
   "key": "SettlementNode11",
   "planet": "Phobos",
   "system": "Phobos",
@@ -1546,6 +1693,18 @@
   "mastery_req": 0,
   "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000166
+ },
+ {
+  "key": "ClanNode10",
+  "planet": "Phobos",
+  "system": "Phobos",
+  "name": "Memphis",
+  "mission_type": "MT_EVACUATION",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
+  "id": 7000301
  },
  {
   "key": "SettlementNode12",
@@ -1608,6 +1767,18 @@
   "id": 7000172
  },
  {
+  "key": "ClanNode11",
+  "planet": "Phobos",
+  "system": "Phobos",
+  "name": "Zeugma",
+  "mission_type": "MT_SURVIVAL",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
+  "id": 7000302
+ },
+ {
   "key": "SolNode4",
   "planet": "Pluto",
   "system": "Pluto",
@@ -1646,6 +1817,16 @@
   "mastery_req": 0,
   "quest_reqs": [],
   "id": 7000103
+ },
+ {
+  "key": "ClanNode25",
+  "planet": "Pluto",
+  "system": "Pluto",
+  "name": "Hieracon",
+  "mission_type": "MT_EXCAVATE",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000303
  },
  {
   "key": "SolNode76",
@@ -1718,6 +1899,16 @@
   "id": 7000110
  },
  {
+  "key": "ClanNode24",
+  "planet": "Pluto",
+  "system": "Pluto",
+  "name": "Sechura",
+  "mission_type": "MT_DEFENSE",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000304
+ },
+ {
   "key": "SolNode31",
   "planet": "Saturn",
   "system": "Saturn",
@@ -1736,6 +1927,18 @@
   "mastery_req": 0,
   "quest_reqs": [],
   "id": 7000112
+ },
+ {
+  "key": "ClanNode12",
+  "planet": "Saturn",
+  "system": "Saturn",
+  "name": "Caracol",
+  "mission_type": "MT_EVACUATION",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
+  "id": 7000305
  },
  {
   "key": "SolNode70",
@@ -1808,6 +2011,16 @@
   "id": 7000119
  },
  {
+  "key": "ClanNode13",
+  "planet": "Saturn",
+  "system": "Saturn",
+  "name": "Piscinas",
+  "mission_type": "MT_SURVIVAL",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000306
+ },
+ {
   "key": "SolNode18",
   "planet": "Saturn",
   "system": "Saturn",
@@ -1856,6 +2069,16 @@
   "mastery_req": 0,
   "quest_reqs": [],
   "id": 7000124
+ },
+ {
+  "key": "ClanNode14",
+  "planet": "Sedna",
+  "system": "Sedna",
+  "name": "Amarna",
+  "mission_type": "MT_SURVIVAL",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000307
  },
  {
   "key": "SolNode185",
@@ -1958,6 +2181,16 @@
   "id": 7000134
  },
  {
+  "key": "ClanNode15",
+  "planet": "Sedna",
+  "system": "Sedna",
+  "name": "Sangeru",
+  "mission_type": "MT_DEFENSE",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000308
+ },
+ {
   "key": "SolNode187",
   "planet": "Sedna",
   "system": "Sedna",
@@ -1996,6 +2229,31 @@
   "mastery_req": 0,
   "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000138
+ },
+ {
+  "key": "ClanNode17",
+  "planet": "Uranus",
+  "system": "Uranus",
+  "name": "Assur",
+  "mission_type": "MT_SURVIVAL",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
+  "id": 7000309
+ },
+ {
+  "key": "SolNode723",
+  "planet": "Uranus",
+  "system": "Uranus",
+  "name": "Brutus",
+  "mission_type": "MT_ASCENSION",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain",
+   "/Lotus/Types/Keys/JadeShadows/JadeShadowQuestKeyChain"
+  ],
+  "id": 7000139
  },
  {
   "key": "SolNode907",
@@ -2108,6 +2366,18 @@
   "id": 7000150
  },
  {
+  "key": "ClanNode16",
+  "planet": "Uranus",
+  "system": "Uranus",
+  "name": "Ur",
+  "mission_type": "MT_ARTIFACT",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
+  "id": 7000310
+ },
+ {
   "key": "SolNode2",
   "planet": "Venus",
   "system": "Venus",
@@ -2178,6 +2448,16 @@
   "id": 7000157
  },
  {
+  "key": "ClanNode1",
+  "planet": "Venus",
+  "system": "Venus",
+  "name": "Malva",
+  "mission_type": "MT_SURVIVAL",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000311
+ },
+ {
   "key": "SolNode902",
   "planet": "Venus",
   "system": "Venus",
@@ -2186,6 +2466,16 @@
   "mastery_req": 0,
   "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
   "id": 7000158
+ },
+ {
+  "key": "ClanNode0",
+  "planet": "Venus",
+  "system": "Venus",
+  "name": "Romula",
+  "mission_type": "MT_DEFENSE",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000312
  },
  {
   "key": "SolNode22",
