@@ -18,6 +18,7 @@ LOCATION_NAME_TO_ID.update({pickup.name: pickup.id for pickup in game_data.TUTOR
 LOCATION_GROUPS: dict[str, set[str]] = {
     region: {node.name for node in nodes} for region, nodes in game_data.NODES_BY_REGION.items()
 }
+LOCATION_GROUPS["Railjack"] = {node.name for node in game_data.NODES if node.mission_type == "MT_RAILJACK"}
 LOCATION_GROUPS["Archimedeas"] = {entry.name for entry in game_data.ARCHIMEDEAS}
 LOCATION_GROUPS["Tutorial"] = {pickup.name for pickup in game_data.TUTORIAL}
 LOCATION_GROUPS["Quest Rewards"] = {reward.name for reward in game_data.QUEST_REWARDS}
@@ -41,9 +42,8 @@ def create_all_locations(world: OpenWFWorld) -> None:
 
 
 def create_node_locations(world: OpenWFWorld) -> None:
-    for region_name, nodes in game_data.NODES_BY_REGION.items():
-        region = world.get_region(region_name)
-        region.add_locations({node.name: node.id for node in nodes}, OpenWFLocation)
+    for node in game_data.enabled_nodes(world.options.railjack_checks):
+        world.get_region(node.region).add_locations({node.name: node.id}, OpenWFLocation)
 
 
 def create_archimedea_locations(world: OpenWFWorld) -> None:

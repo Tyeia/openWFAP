@@ -92,7 +92,7 @@ class TestAreas(bases.OpenWFTestBase):
 
     def test_quest_only_areas_hang_off_the_start(self) -> None:
         for name, area in game_data.AREAS.items():
-            if not area.entries:
+            if not area.entries and not area.sources and area.planet is None and not area.needs_railjack:
                 self.assertTrue(self.multiworld.state.can_reach_region(name, 1), name)
                 for node in game_data.NODES_BY_REGION[name]:
                     self.assertTrue(node.quest_reqs, f"{node.name} would be open from the start")

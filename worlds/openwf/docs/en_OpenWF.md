@@ -20,6 +20,9 @@ Version 0.1.0 (Phase 1):
     Neptune, Pluto, Eris, Sedna),
   - the four Void branches (Teshub from Phobos, Tiwaz from Europa, Ukko from Neptune, Aten from Sedna),
   - Deimos (from Mars), Lua (from Earth), Kuva Fortress, Zariman, Duviri, Hollvania and Dark Refractory.
+- **Railjack:** the Proxima missions (can be turned off). Earth to Veil Proxima need Rising Tide and, with quest
+  rewards on, the Railjack item. Each follows the Proxima before it and needs its planet open (Veil has none). Uranus
+  Proxima needs Jade Shadows: Constellations instead.
 - **Tutorial checks:** the weapons the tutorial (Awakening) hands out, a primary, a secondary and a melee weapon.
   Picking them up sends the checks. If you skip the tutorial, the server sends them for you.
 - **Quest rewards:** items that quests give, on completion or at a stage (Broken War from The Second Dream, Warframe

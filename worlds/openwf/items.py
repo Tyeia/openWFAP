@@ -67,7 +67,10 @@ for _segment_name, (_segment_id, _segment_key) in game_data.SEGMENTS.items():
         "Orbiter Segments",
     )
 for _reward_name, _reward_id in game_data.QUEST_REWARD_ITEMS.items():
-    _register(_reward_name, _reward_id, ItemClassification.useful, "Quest Rewards")
+    _classification = (
+        ItemClassification.progression if _reward_name == game_data.RAILJACK_ITEM else ItemClassification.useful
+    )
+    _register(_reward_name, _reward_id, _classification, "Quest Rewards")
 for _bundle_name, _bundle_id in game_data.MEDALLION_BUNDLES.items():
     _register(_bundle_name, _bundle_id, ItemClassification.filler, "Syndicate Medallion Bundles")
     ITEM_GROUPS["Filler"].add(_bundle_name)
@@ -106,6 +109,8 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
         quest = game_data.QUESTS[quest_name]
         names.append(quest.access_item)
         names += [segment for segment in quest.requires_segments if segment not in names]
+    if world.options.railjack_checks and world.options.quest_rewards:
+        names.append(game_data.RAILJACK_ITEM)
     # Items that nodes need, unless the player starts with them.
     if world.options.quest_unlocks:
         # Completing a quest no longer unlocks the next one, so the access items of those quests must be in the pool.
