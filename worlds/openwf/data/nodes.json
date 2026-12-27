@@ -392,6 +392,18 @@
   "id": 7000190
  },
  {
+  "key": "SolNode720",
+  "planet": "Deimos",
+  "system": "Deimos",
+  "name": "Testudo",
+  "mission_type": "MT_VAULTS",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
+  ],
+  "id": 7000317
+ },
+ {
   "key": "SolNode238",
   "planet": "Duviri",
   "system": "Duviri",
@@ -1710,6 +1722,36 @@
   "id": 7000098
  },
  {
+  "key": "SolNode763",
+  "planet": "Neptune",
+  "system": "Neptune",
+  "name": "The Index: Endurance (High Risk)",
+  "mission_type": "MT_ARENA",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000318
+ },
+ {
+  "key": "SolNode761",
+  "planet": "Neptune",
+  "system": "Neptune",
+  "name": "The Index: Endurance (Low Risk)",
+  "mission_type": "MT_ARENA",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000319
+ },
+ {
+  "key": "SolNode762",
+  "planet": "Neptune",
+  "system": "Neptune",
+  "name": "The Index: Endurance (Medium Risk)",
+  "mission_type": "MT_ARENA",
+  "mastery_req": 0,
+  "quest_reqs": [],
+  "id": 7000320
+ },
+ {
   "key": "SolNode78",
   "planet": "Neptune",
   "system": "Neptune",
@@ -1976,6 +2018,30 @@
   "mastery_req": 0,
   "quest_reqs": [],
   "id": 7000304
+ },
+ {
+  "key": "SolNode802",
+  "planet": "Sanctuary",
+  "system": "Sanctuary",
+  "name": "Elite Sanctuary Onslaught",
+  "mission_type": "MT_ENDLESS_EXTERMINATION",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain"
+  ],
+  "id": 7000321
+ },
+ {
+  "key": "SolNode801",
+  "planet": "Sanctuary",
+  "system": "Sanctuary",
+  "name": "Sanctuary Onslaught",
+  "mission_type": "MT_ENDLESS_EXTERMINATION",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain"
+  ],
+  "id": 7000322
  },
  {
   "key": "SolNode31",

@@ -36,6 +36,15 @@ class Node(NamedTuple):
     requires_items: tuple[str, ...]  # names of items the node cannot be done without
 
 
+class Archimedea(NamedTuple):
+    name: str
+    id: int
+    type: str  # "lab" (Deep) or "hex" (Temporal)
+    elite: bool
+    region: str
+    quest_reqs: tuple[str, ...]
+
+
 class Area(NamedTuple):
     """A group of nodes outside the junction planets that unlock together (a Void branch, Lua, Zariman, ...)."""
 
@@ -120,6 +129,18 @@ NODES: list[Node] = [
         tuple(n.get("requires_items", [])),
     )
     for n in _nodes_raw
+]
+
+ARCHIMEDEAS: list[Archimedea] = [
+    Archimedea(
+        a["name"],
+        a["id"],
+        a["type"],
+        a["elite"],
+        a["region"],
+        tuple(_quest_name_by_key[k] for k in a["quest_reqs"]),
+    )
+    for a in _load("archimedeas.json")
 ]
 
 REGION_NAMES: list[str] = [*PLANETS, *AREAS]
@@ -283,6 +304,8 @@ def _build_triggers() -> dict[str, dict[str, Any]]:
             "type": reward.item_type,
             "trigger": reward.trigger,
         }
+    for archimedea in ARCHIMEDEAS:
+        triggers[archimedea.name] = {"kind": "archimedea", "type": archimedea.type, "elite": archimedea.elite}
     for pickup in TUTORIAL:
         triggers[pickup.name] = {"kind": "tutorial_gear", "slot": pickup.slot}
     for unlock in QUEST_UNLOCKS:

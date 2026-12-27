@@ -81,6 +81,14 @@ class OrbiterSegments(DefaultOnToggle):
     display_name = "Orbiter Segments"
 
 
+class ArchimedeaChecks(DefaultOnToggle):
+    """
+    Finishing all three missions of Deep Archimedea, Temporal Archimedea and their Elite versions are each a location.
+    """
+
+    display_name = "Archimedea Checks"
+
+
 class QuestRewards(DefaultOnToggle):
     """
     Items that quests give (for example Broken War from The Second Dream, or a Warframe's blueprint) become locations.
@@ -331,6 +339,7 @@ class OpenWFOptions(PerGameCommonOptions):
     component_blueprints: ComponentBlueprints
     orbiter_segments: OrbiterSegments
     tutorial_checks: TutorialChecks
+    archimedea_checks: ArchimedeaChecks
     starting_warframe: StartingWarframe
     starting_primary: StartingPrimary
     starting_secondary: StartingSecondary
@@ -357,7 +366,7 @@ class OpenWFOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup("Goal", [Goal, GoalQuest]),
     OptionGroup("Logic", [JunctionActivationUnlocksPrevious]),
-    OptionGroup("Locations", [TutorialChecks, QuestRewards, QuestUnlocks]),
+    OptionGroup("Locations", [TutorialChecks, ArchimedeaChecks, QuestRewards, QuestUnlocks]),
     OptionGroup("Starting Gear", [StartingWarframe, StartingPrimary, StartingSecondary, StartingMelee]),
     OptionGroup(
         "Item Pool",

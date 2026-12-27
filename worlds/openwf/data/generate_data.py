@@ -12,6 +12,8 @@ Output files (all written next to this script by default):
     areas.json    - groups of nodes outside the junction planets (Void branches, Deimos, Lua, ...) and how to enter them
                     `quest_reqs` of nodes already in the file are preserved on re-runs.
     node_quests_manual.json is hand-maintained input: quest locks the export does not list
+    archimedeas_manual.json is hand-maintained input: the Archimedea checks, which are not starchart nodes
+    archimedeas.json - the Archimedea checks with their ids
     node_items_manual.json is hand-maintained input: items (such as a Warframe) a node cannot be done without
     items.json    - frames, weapons and their component blueprints
     quests.json   - quests; `prerequisites`, `requires_planets` and `requires_segments` are hand-curated and preserved
@@ -33,8 +35,16 @@ LOCATION_ID_BASE = 7_000_000
 START_PLANET = "Earth"
 # Node types in ExportRegions.json: 0 = regular mission node. Others are junctions, relays, dojo nodes, etc.
 EXCLUDED_MISSION_TYPES = {"MT_RAILJACK", "MT_LANDSCAPE", "MT_OFFERING", "MT_PVP", "MT_PVPVE", "MT_JUNCTION"}
-# Hidden nodes that players can still play: Brutus (Uranus) appears once Jade Shadows is complete.
-PLAYABLE_HIDDEN_NODES = {"SolNode723"}
+# Hidden nodes that players can still play.
+PLAYABLE_HIDDEN_NODES = {
+    "SolNode720",  # Testudo (Netracells)
+    "SolNode723",  # Brutus, after Jade Shadows
+    "SolNode761",  # The Index: Endurance, low, medium and high risk
+    "SolNode762",
+    "SolNode763",
+    "SolNode801",  # Sanctuary Onslaught and Elite Sanctuary Onslaught
+    "SolNode802",
+}
 WEAPON_CATEGORIES = {"Pistols", "Melee", "LongGuns"}
 PART_RENAMES = {"Helmet": "Neuroptics"}
 # Filler is defined here (not derived from the export). The server decides the actual contents of each bundle.
@@ -170,7 +180,7 @@ def main() -> None:
         dark_sector = key.startswith("ClanNode") and region["nodeType"] == 4
         regular = key.startswith(("SolNode", "SettlementNode")) and region["nodeType"] == 0
         return (
-            (regular or dark_sector)
+            (regular or dark_sector or key in PLAYABLE_HIDDEN_NODES)
             and region["missionType"] not in EXCLUDED_MISSION_TYPES
             and (not region.get("hidden") or key in PLAYABLE_HIDDEN_NODES)
             and region["systemIndex"] not in skipped_systems
@@ -240,7 +250,8 @@ def main() -> None:
                 "key": key,
                 "planet": region_name,
                 "system": system,
-                "name": tr(region["name"]),
+                # The Index risk levels are all capitals in the game data.
+                "name": tr(region["name"]).title() if tr(region["name"]).isupper() else tr(region["name"]),
                 "mission_type": region["missionType"],
                 "mastery_req": region.get("masteryReq", 0),
                 "quest_reqs": old if old is not None and set(old) == reqs else sorted(reqs),
@@ -403,6 +414,16 @@ def main() -> None:
     if unknown_items or unknown_nodes:
         raise SystemExit(f"node_items_manual.json has unknown items {unknown_items} or nodes {unknown_nodes}")
     dump(nodes_path, nodes)
+
+    # ---------------------------------------------------------------- Archimedeas
+    archimedea_path = out_dir / "archimedeas_manual.json"
+    archimedeas = json.loads(archimedea_path.read_text(encoding="utf-8")) if archimedea_path.exists() else []
+    region_names = {p["name"] for p in planet_list} | set(area_names)
+    for entry in archimedeas:
+        if entry["region"] not in region_names:
+            raise SystemExit(f"{entry['name']}: unknown region {entry['region']}")
+        entry["id"] = registry.location(f"archimedea:{entry['type']}:{'elite' if entry['elite'] else 'normal'}")
+    dump(out_dir / "archimedeas.json", archimedeas)
 
     # ---------------------------------------------------------------- planets' junction items
     junction_items = []

@@ -89,6 +89,10 @@ def set_all_location_rules(world: OpenWFWorld) -> None:
             rule = And(quest_access_rule(node.quest_reqs), *[Has(item) for item in items])
             world.set_rule(world.get_location(node.name), rule)
 
+    if world.options.archimedea_checks:
+        for entry in game_data.ARCHIMEDEAS:
+            world.set_rule(world.get_location(entry.name), quest_access_rule(entry.quest_reqs))
+
     # Quest rewards need the quest started and its requirements met (conservative for rewards given in early stages);
     # a quest unlock needs every quest that triggers it to be completed.
     if world.options.quest_rewards:

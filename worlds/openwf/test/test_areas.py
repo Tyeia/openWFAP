@@ -146,3 +146,11 @@ class TestStartingWithNodeItem(bases.OpenWFTestBase):
     def test_uriel_is_not_required_again(self) -> None:
         self.collect_all_but(["Uriel"])
         self.assertTrue(self.can_reach_location("Dark Refractory, Deimos: The Guilty"))
+
+
+class TestNoArchimedeas(bases.OpenWFTestBase):
+    options = {"archimedea_checks": False}
+
+    def test_no_archimedea_locations(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertFalse(names & {entry.name for entry in game_data.ARCHIMEDEAS})

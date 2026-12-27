@@ -1,0 +1,42 @@
+[
+ {
+  "name": "Deep Archimedea",
+  "type": "lab",
+  "elite": false,
+  "region": "Deimos",
+  "quest_reqs": [
+   "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
+  ],
+  "id": 7000323
+ },
+ {
+  "name": "Elite Deep Archimedea",
+  "type": "lab",
+  "elite": true,
+  "region": "Deimos",
+  "quest_reqs": [
+   "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
+  ],
+  "id": 7000324
+ },
+ {
+  "name": "Temporal Archimedea",
+  "type": "hex",
+  "elite": false,
+  "region": "Höllvania",
+  "quest_reqs": [
+   "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+  ],
+  "id": 7000325
+ },
+ {
+  "name": "Elite Temporal Archimedea",
+  "type": "hex",
+  "elite": true,
+  "region": "Höllvania",
+  "quest_reqs": [
+   "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+  ],
+  "id": 7000326
+ }
+]

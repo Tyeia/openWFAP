@@ -42,3 +42,8 @@ class TestNodeCoverage(unittest.TestCase):
         for key in ("SolNode254", "SolNode255", "SolNode256", "SolNode257"):
             self.assertIn("The Old Peace", nodes[key].quest_reqs)
         self.assertEqual(nodes["SolNode257"].requires_items, ("Uriel",))
+
+    def test_extra_activities(self) -> None:
+        keys = {node.key for node in game_data.NODES}
+        self.assertLessEqual({f"SolNode{i}" for i in (720, 761, 762, 763, 801, 802)}, keys)
+        self.assertEqual(len(game_data.ARCHIMEDEAS), 4)
