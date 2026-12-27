@@ -82,10 +82,12 @@ def quest_access_rule(quest_names: tuple[str, ...] | list[str]) -> Rule:
 
 
 def set_all_location_rules(world: OpenWFWorld) -> None:
-    # Node locations need their region plus, for quest-gated nodes, the access items of those quests.
+    # Node locations need their region plus the access items of their quests and any item they cannot be done without.
     for node in game_data.NODES:
-        if node.quest_reqs:
-            world.set_rule(world.get_location(node.name), quest_access_rule(node.quest_reqs))
+        items = [item for item in node.requires_items if item not in world.starting_items]
+        if node.quest_reqs or items:
+            rule = And(quest_access_rule(node.quest_reqs), *[Has(item) for item in items])
+            world.set_rule(world.get_location(node.name), rule)
 
     # Quest rewards need the quest started and its requirements met (conservative for rewards given in early stages);
     # a quest unlock needs every quest that triggers it to be completed.

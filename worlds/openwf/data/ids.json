@@ -1,6 +1,6 @@
 {
  "next_item_id": 7002029,
- "next_location_id": 7000313,
+ "next_location_id": 7000317,
  "items": {
   "frame:/Lotus/Powersuits/Ninja/Ninja": 7000001,
   "bp:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint": 7000002,
@@ -2343,6 +2343,10 @@
   "node:ClanNode17": 7000309,
   "node:ClanNode16": 7000310,
   "node:ClanNode1": 7000311,
-  "node:ClanNode0": 7000312
+  "node:ClanNode0": 7000312,
+  "node:SolNode255": 7000313,
+  "node:SolNode254": 7000314,
+  "node:SolNode256": 7000315,
+  "node:SolNode257": 7000316
  }
 }

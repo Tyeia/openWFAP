@@ -152,6 +152,30 @@
   "id": 7000173
  },
  {
+  "key": "SolNode255",
+  "planet": "Dark Refractory, Deimos",
+  "system": "Dark Refractory, Deimos",
+  "name": "Descend from Lyon's Sanctuary",
+  "mission_type": "MT_DESCENT",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
+  ],
+  "id": 7000313
+ },
+ {
+  "key": "SolNode254",
+  "planet": "Dark Refractory, Deimos",
+  "system": "Dark Refractory, Deimos",
+  "name": "Descend from Marie's Sanctuary",
+  "mission_type": "MT_DESCENT",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
+  ],
+  "id": 7000314
+ },
+ {
   "key": "SolNode251",
   "planet": "Dark Refractory, Deimos",
   "system": "Dark Refractory, Deimos",
@@ -186,6 +210,33 @@
    "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
   ],
   "id": 7000176
+ },
+ {
+  "key": "SolNode256",
+  "planet": "Dark Refractory, Deimos",
+  "system": "Dark Refractory, Deimos",
+  "name": "Roathe's Oblivion",
+  "mission_type": "MT_DESCENT",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
+  ],
+  "id": 7000315
+ },
+ {
+  "key": "SolNode257",
+  "planet": "Dark Refractory, Deimos",
+  "system": "Dark Refractory, Deimos",
+  "name": "The Guilty",
+  "mission_type": "MT_TAU_WAR",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
+  ],
+  "requires_items": [
+   "Uriel"
+  ],
+  "id": 7000316
  },
  {
   "key": "SolNode721",
@@ -369,7 +420,9 @@
   "name": "Cervantes",
   "mission_type": "MT_SABOTAGE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"
+  ],
   "id": 7000014
  },
  {
@@ -401,7 +454,9 @@
   "name": "Erpo",
   "mission_type": "MT_MOBILE_DEFENSE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000016
  },
  {
@@ -421,7 +476,9 @@
   "name": "Everest",
   "mission_type": "MT_EXCAVATE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"
+  ],
   "id": 7000018
  },
  {
@@ -471,7 +528,9 @@
   "name": "Oro",
   "mission_type": "MT_ASSASSINATION",
   "mastery_req": 5,
-  "quest_reqs": ["/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"
+  ],
   "id": 7000023
  },
  {
@@ -534,7 +593,9 @@
   "name": "Jordas Golem Assassinate",
   "mission_type": "MT_ASSASSINATION",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000027
  },
  {
@@ -938,7 +999,9 @@
   "name": "Galilea",
   "mission_type": "MT_SABOTAGE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000055
  },
  {
@@ -1357,7 +1420,9 @@
   "name": "Syrtis",
   "mission_type": "MT_EXTERMINATION",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000072
  },
  {
@@ -1629,7 +1694,9 @@
   "name": "Salacia",
   "mission_type": "MT_MOBILE_DEFENSE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000097
  },
  {
@@ -1691,7 +1758,9 @@
   "name": "Kepler",
   "mission_type": "MT_RACE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000166
  },
  {
@@ -2007,7 +2076,9 @@
   "name": "Pandora",
   "mission_type": "MT_PURSUIT",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000119
  },
  {
@@ -2227,7 +2298,9 @@
   "name": "Ariel",
   "mission_type": "MT_CAPTURE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000138
  },
  {
@@ -2262,7 +2335,9 @@
   "name": "Caelus",
   "mission_type": "MT_TERRITORY",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000140
  },
  {
@@ -2272,7 +2347,9 @@
   "name": "Caliban",
   "mission_type": "MT_RESCUE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000141
  },
  {
@@ -2282,7 +2359,9 @@
   "name": "Cressida",
   "mission_type": "MT_MOBILE_DEFENSE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000142
  },
  {
@@ -2292,7 +2371,9 @@
   "name": "Desdemona",
   "mission_type": "MT_SABOTAGE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000143
  },
  {
@@ -2302,7 +2383,9 @@
   "name": "Ophelia",
   "mission_type": "MT_SURVIVAL",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000144
  },
  {
@@ -2312,7 +2395,9 @@
   "name": "Puck",
   "mission_type": "MT_EXTERMINATION",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000145
  },
  {
@@ -2322,7 +2407,9 @@
   "name": "Rosalind",
   "mission_type": "MT_INTEL",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000146
  },
  {
@@ -2332,7 +2419,9 @@
   "name": "Stephano",
   "mission_type": "MT_DEFENSE",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000147
  },
  {
@@ -2342,7 +2431,9 @@
   "name": "Sycorax",
   "mission_type": "MT_EXTERMINATION",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000148
  },
  {
@@ -2352,7 +2443,9 @@
   "name": "Titania",
   "mission_type": "MT_ASSASSINATION",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000149
  },
  {
@@ -2362,7 +2455,9 @@
   "name": "Umbriel",
   "mission_type": "MT_TERRITORY",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000150
  },
  {
@@ -2464,7 +2559,9 @@
   "name": "Montes",
   "mission_type": "MT_EXTERMINATION",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+  ],
   "id": 7000158
  },
  {
@@ -2524,7 +2621,9 @@
   "name": "Vesper Relay",
   "mission_type": "MT_PAINT_FLOOD",
   "mastery_req": 0,
-  "quest_reqs": ["/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain"],
+  "quest_reqs": [
+   "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain"
+  ],
   "id": 7000163
  },
  {

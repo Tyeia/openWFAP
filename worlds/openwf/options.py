@@ -49,7 +49,10 @@ class JunctionActivationUnlocksPrevious(Toggle):
 
 
 class WarframeItems(DefaultOnToggle):
-    """Add Warframes to the item pool. Receiving one gives you the finished Warframe."""
+    """
+    Add Warframes to the item pool. Receiving one gives you the finished Warframe.
+    Uriel is always in the pool, because The Guilty cannot be done without it.
+    """
 
     display_name = "Warframe Items"
 

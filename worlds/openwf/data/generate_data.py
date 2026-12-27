@@ -10,7 +10,9 @@ Output files (all written next to this script by default):
     planets.json  - planets reachable through junctions plus the starting planet and the junction graph
     nodes.json    - regular and Dark Sector starchart nodes with their region and quest requirements (the location set)
     areas.json    - groups of nodes outside the junction planets (Void branches, Deimos, Lua, ...) and how to enter them
+                    `quest_reqs` of nodes already in the file are preserved on re-runs.
     node_quests_manual.json is hand-maintained input: quest locks the export does not list
+    node_items_manual.json is hand-maintained input: items (such as a Warframe) a node cannot be done without
     items.json    - frames, weapons and their component blueprints
     quests.json   - quests; `prerequisites`, `requires_planets` and `requires_segments` are hand-curated and preserved
                     on re-runs. `unlocked_by` is computed.
@@ -101,10 +103,13 @@ class Registry:
             "items": dict(sorted(self.items.items(), key=lambda kv: kv[1])),
             "locations": dict(sorted(self.locations.items(), key=lambda kv: kv[1])),
         }
-        self.path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        dump(self.path, out)
 
 
 def dump(path: Path, data) -> None:
+    """Writes `data`, leaving the file (and its hand formatting) alone when the content has not changed."""
+    if path.exists() and json.loads(path.read_text(encoding="utf-8")) == data:
+        return
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
@@ -173,14 +178,25 @@ def main() -> None:
 
     gates_path = out_dir / "node_quests_manual.json"
     manual_gates = json.loads(gates_path.read_text(encoding="utf-8")) if gates_path.exists() else {}
+    nodes_path = out_dir / "nodes.json"
+    old_reqs: dict[str, list[str]] = {}
+    if nodes_path.exists():
+        old_reqs = {n["key"]: n["quest_reqs"] for n in json.loads(nodes_path.read_text(encoding="utf-8"))}
+    items_path = out_dir / "node_items_manual.json"
+    node_items = json.loads(items_path.read_text(encoding="utf-8")) if items_path.exists() else {}
+    node_items.pop("_comment", None)
     quest_memo: dict[str, frozenset[str]] = {}
 
     def quest_reqs(key: str, stack: tuple[str, ...] = ()) -> frozenset[str]:
-        """Quests needed for a node: its own requirements plus those every predecessor in the same system needs."""
+        """Quests needed for a node. A node already in nodes.json keeps what it has there (plus any manual lock). A new
+        node gets its own requirements plus those every predecessor in the same system needs."""
         if key in quest_memo:
             return quest_memo[key]
         if key in stack:
             return frozenset()
+        if key in old_reqs:
+            quest_memo[key] = frozenset(old_reqs[key]) | frozenset(manual_gates.get(key, []))
+            return quest_memo[key]
         region = regions[key]
         own = frozenset(region.get("questReqs") or ([region["questReq"]] if "questReq" in region else []))
         own |= frozenset(manual_gates.get(key, []))
@@ -218,6 +234,7 @@ def main() -> None:
 
     def add_node(key: str, system: str, region_name: str) -> None:
         region = regions[key]
+        reqs, old = quest_reqs(key), old_reqs.get(key)
         nodes.append(
             {
                 "key": key,
@@ -226,7 +243,8 @@ def main() -> None:
                 "name": tr(region["name"]),
                 "mission_type": region["missionType"],
                 "mastery_req": region.get("masteryReq", 0),
-                "quest_reqs": sorted(quest_reqs(key)),
+                "quest_reqs": old if old is not None and set(old) == reqs else sorted(reqs),
+                **({"requires_items": node_items[key]} if key in node_items else {}),
             }
         )
 
@@ -286,7 +304,6 @@ def main() -> None:
     area_names = [a["name"] for a in areas]
     if len(area_names) != len(set(area_names)) or set(area_names) & set(index_to_planet.values()) & {a["name"] for a in areas if False}:
         raise SystemExit("duplicate area names")
-    dump(out_dir / "nodes.json", nodes)
     dump(out_dir / "areas.json", sorted(areas, key=lambda a: a["name"]))
     if unassigned:
         print("Skipped nodes with no way in (no entry node, no quest requirement):", ", ".join(unassigned))
@@ -380,6 +397,13 @@ def main() -> None:
             }
         )
 
+    craftable_names = {entry["name"] for entry in [*frame_out, *weapon_out]}
+    unknown_items = {name for names_ in node_items.values() for name in names_} - craftable_names
+    unknown_nodes = set(node_items) - {node["key"] for node in nodes}
+    if unknown_items or unknown_nodes:
+        raise SystemExit(f"node_items_manual.json has unknown items {unknown_items} or nodes {unknown_nodes}")
+    dump(nodes_path, nodes)
+
     # ---------------------------------------------------------------- planets' junction items
     junction_items = []
     for planet in planet_list:
@@ -426,14 +450,17 @@ def main() -> None:
                 "name": qname,
                 "prerequisites": old.get("prerequisites", []),
                 "requires_planets": old.get("requires_planets", []),
-                "requires_segments": old.get("requires_segments", DEFAULT_QUEST_SEGMENTS.get(qname, [])),
+                **(
+                    {"requires_segments": old.get("requires_segments", DEFAULT_QUEST_SEGMENTS.get(qname))}
+                    if "requires_segments" in old or qname in DEFAULT_QUEST_SEGMENTS
+                    else {}
+                ),
                 "access_item": unique(f"{qname} Quest Access", key),
                 "access_id": registry.item(f"quest_access:{key}"),
             }
         )
-    dump(quest_path, quests)
     for quest in quests:
-        unknown = [n for n in quest["requires_segments"] if n not in segment_names]
+        unknown = [n for n in quest.get("requires_segments", []) if n not in segment_names]
         if unknown:
             raise SystemExit(f"{quest['name']} requires unknown Orbiter segments: {unknown}")
     quest_keys = {q["key"] for q in quests}

@@ -36,3 +36,9 @@ class TestNodeCoverage(unittest.TestCase):
         keys = {node.key for node in game_data.NODES}
         self.assertLessEqual({f"ClanNode{i}" for i in range(26)}, keys)
         self.assertIn("SolNode723", keys)
+
+    def test_dark_refractory_needs_the_old_peace(self) -> None:
+        nodes = {node.key: node for node in game_data.NODES}
+        for key in ("SolNode254", "SolNode255", "SolNode256", "SolNode257"):
+            self.assertIn("The Old Peace", nodes[key].quest_reqs)
+        self.assertEqual(nodes["SolNode257"].requires_items, ("Uriel",))

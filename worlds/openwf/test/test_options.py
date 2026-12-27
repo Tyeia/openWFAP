@@ -59,7 +59,9 @@ class TestWeaponsOnly(bases.OpenWFTestBase):
     options = {"warframe_items": False}
 
     def test_no_frames_in_pool(self) -> None:
-        frames = {f.name for f in game_data.FRAMES} - {r.item for r in game_data.QUEST_REWARDS}
+        # Frames that quest rewards or node requirements stand in for are still added.
+        node_items = {name for node in game_data.NODES for name in node.requires_items}
+        frames = {f.name for f in game_data.FRAMES} - {r.item for r in game_data.QUEST_REWARDS} - node_items
         self.assertFalse(any(item.name in frames for item in self.multiworld.itempool))
 
 

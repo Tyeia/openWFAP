@@ -33,6 +33,7 @@ class Node(NamedTuple):
     mission_type: str
     mastery_req: int
     quest_reqs: tuple[str, ...]  # names of quests that must be unlocked to play this node
+    requires_items: tuple[str, ...]  # names of items the node cannot be done without
 
 
 class Area(NamedTuple):
@@ -116,6 +117,7 @@ NODES: list[Node] = [
         n["mission_type"],
         n["mastery_req"],
         tuple(_quest_name_by_key[k] for k in n["quest_reqs"]),
+        tuple(n.get("requires_items", [])),
     )
     for n in _nodes_raw
 ]
