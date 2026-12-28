@@ -64,3 +64,14 @@ class TestQuestLocationsOff(bases.OpenWFTestBase):
             self.assertNotIn(reward.name, names)
         for unlock in game_data.QUEST_UNLOCKS:
             self.assertNotIn(unlock.name, names)
+
+
+class TestQuestAccessPool(bases.OpenWFTestBase):
+    def test_every_quest_has_its_access_item_in_the_pool(self) -> None:
+        pool = {item.name for item in self.multiworld.itempool}
+        missing = [
+            quest.access_item
+            for name, quest in game_data.QUESTS.items()
+            if name not in self.world.open_quests and quest.access_item not in pool
+        ]
+        self.assertEqual(missing, [])

@@ -110,13 +110,12 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
         if quest_name not in world.open_quests:
             names.append(quest.access_item)
         names += [segment for segment in quest.requires_segments if segment not in names]
-    # Items that nodes need, unless the player starts with them.
-    if world.options.quest_unlocks:
-        # Completing a quest no longer unlocks the next one, so the access items of those quests must be in the pool.
-        for unlock in game_data.QUEST_UNLOCKS:
-            access = game_data.QUESTS[unlock.target].access_item
-            if unlock.target not in world.open_quests and access not in names:
-                names.append(access)
+    # Every other quest too: the server only stops NPCs and shops in the world from unlocking a quest whose access item
+    # is in the pool.
+    for quest_name in sorted(game_data.QUESTS):
+        access = game_data.QUESTS[quest_name].access_item
+        if quest_name not in world.open_quests and access not in names:
+            names.append(access)
     # Randomized tutorial segments that logic depends on.
     logic = {game_data.FOUNDRY_SEGMENT, *game_data.PLANET_SEGMENTS.values()}
     names += [name for name in game_data.TUTORIAL_SEGMENTS if name in logic and name in world.random_tutorial_segments]
