@@ -2,5 +2,101 @@
  "_comment": "Hand-maintained. Quest locks on nodes that the public export does not list. generate_data.py adds these to the export's own requirements and never writes this file.",
  "SolNode239": [
   "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain"
+ ],
+ "SolNode903": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode701": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode905": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode904": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode908": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SettlementNode10": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode906": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode907": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode902": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode740": [
+  "/Lotus/Types/Keys/ChimeraQuest/ChimeraKeyChain"
+ ],
+ "SolNode746": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode748": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode741": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode742": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode747": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode743": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode745": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode744": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode33": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode60": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode83": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode98": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode69": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode114": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode9": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode122": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode34": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode105": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode64": [
+  "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
+ ],
+ "SolNode75": [
+  "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"
+ ],
+ "SolNode39": [
+  "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"
+ ],
+ "SolNode24": [
+  "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"
  ]
 }
