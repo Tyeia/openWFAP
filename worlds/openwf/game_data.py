@@ -161,17 +161,25 @@ QUESTS: dict[str, Quest] = {
     for q in _quests_raw
 }
 
+# Filler that is a single game item. The server decides the contents of the other kinds (the bundles).
+FILLER_ITEM_TYPES: dict[str, str] = {
+    "forma": "/Lotus/Types/Items/MiscItems/Forma",
+    "orokin_reactor": "/Lotus/Types/Items/MiscItems/OrokinReactor",
+    "orokin_catalyst": "/Lotus/Types/Items/MiscItems/OrokinCatalyst",
+}
 FILLER: dict[str, tuple[str, int]] = {f["key"]: (f["name"], f["id"]) for f in _items_raw["filler"]}
 
 _quest_name_by_key = {q["key"]: q["name"] for q in _quests_raw}
 
 # Quests whose own items are left vanilla: they are not locations, so the server gives them as usual. Vor's Prize is too
-# scripted for its items to be randomized. Completing it can still be a check (a quest unlock).
+# scripted for its items to be randomized. Completing it can still be a check (a quest unlock). The Teacher is scripted
+# too, except for the mods in its closing message, which are its completion rewards.
 VANILLA_REWARD_QUESTS = frozenset({"Vor's Prize", "The Teacher"})
 QUEST_REWARDS: list[QuestReward] = [
     QuestReward(r["name"], r["id"], _quest_name_by_key[r["quest"]], r["item"], r["item_type"], r["trigger"])
     for r in _rewards_raw["rewards"]
     if _quest_name_by_key[r["quest"]] not in VANILLA_REWARD_QUESTS
+    or (_quest_name_by_key[r["quest"]] == "The Teacher" and r["trigger"] == "completion")
 ]
 QUEST_UNLOCKS: list[QuestUnlock] = [
     QuestUnlock(u["name"], u["id"], _quest_name_by_key[u["target"]], tuple(_quest_name_by_key[k] for k in u["sources"]))
@@ -264,7 +272,10 @@ def _build_grants() -> dict[str, dict[str, Any]]:
             "types": bundle["medallion_types"],
         }
     for filler in _items_raw["filler"]:
-        grants[filler["name"]] = {"kind": "filler", "filler": filler["key"]}
+        item_type = FILLER_ITEM_TYPES.get(filler["key"])
+        grants[filler["name"]] = (
+            {"kind": "item", "type": item_type} if item_type else {"kind": "filler", "filler": filler["key"]}
+        )
     for reward_item in _items_raw["quest_reward_items"]:
         grants[reward_item["name"]] = {"kind": "item", "type": reward_item["key"]}
     return grants
