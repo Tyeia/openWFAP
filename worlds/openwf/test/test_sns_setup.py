@@ -81,8 +81,17 @@ class TestConfig(unittest.TestCase):
             [{"ItemType": "/Lotus/Powersuits/Excalibur/Excalibur"}],
         )
 
+    def test_a_new_seed_replaces_the_config(self) -> None:
+        config = self.folder / "config.json"
+        config.write_text(json.dumps({"httpPort": 8080}))
+        self.assertEqual(sns_setup.apply_patch_config(self.files, config), "replaced")
+        self.assertEqual(json.loads(config.read_text())["httpPort"], 80)  # vanilla value, not ours
+        record = json.loads((self.folder / sns_setup.SEED_RECORD_NAME).read_text())
+        self.assertEqual((record["seedName"], record["wipeDatabase"]), ("99999", True))
+
     def test_merged_into_an_existing_config(self) -> None:
         config = self.folder / "config.json"
+        sns_setup.apply_patch_config(self.files, config)  # records the seed
         config.write_text(
             json.dumps(
                 {
