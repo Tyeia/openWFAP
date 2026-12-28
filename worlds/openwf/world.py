@@ -98,6 +98,12 @@ class OpenWFWorld(World):
                 if name not in self.gating_quests:
                     self.gating_quests.append(name)
 
+        # The fill treats these as a preference, and ignores them if the item is not in the pool.
+        if self.options.early_mod_segment == openwf_options.EarlyModSegment.option_anywhere:
+            self.multiworld.early_items[self.player]["Mod Segment"] = 1
+        elif self.options.early_mod_segment == openwf_options.EarlyModSegment.option_local:
+            self.multiworld.local_early_items[self.player]["Mod Segment"] = 1
+
     def pick_starting_item(self, slot: str, option: Choice) -> str | None:
         """The item for a starting gear option: the tutorial's, a random one, none, or the one that was chosen."""
         if option.value == openwf_options.STARTING_NONE:
