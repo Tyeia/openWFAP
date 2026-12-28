@@ -76,6 +76,8 @@ class TestAreas(bases.OpenWFTestBase):
                 for needed in game_data.required_quests(quest):
                     gated.setdefault(needed, []).append(node.name)
         for quest, node_names in gated.items():
+            if quest in self.world.open_quests:
+                continue  # no access item to withhold
             state = self.everything_except(game_data.QUESTS[quest].access_item)
             for name in node_names:
                 self.assertFalse(state.can_reach_location(name, 1), f"{name} is open without {quest}")

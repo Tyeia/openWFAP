@@ -157,12 +157,12 @@ def main() -> None:
         recipe_by_result[rec["resultType"]].append(rkey)
 
     # ---------------------------------------------------------------- planets & junction graph
-    planets = {START_PLANET: {"name": START_PLANET, "host": None, "junction_key": None}}
+    planets = {START_PLANET: {"name": START_PLANET, "host": None, "junction_key": None, "required_items": []}}
     for key, region in regions.items():
         match = re.fullmatch(r"([A-Za-z]+)To([A-Za-z]+)Junction", key)
         if match and region.get("missionType") == "MT_JUNCTION":
             host, target = match.groups()
-            planets[target] = {"name": target, "host": host, "junction_key": key}
+            planets[target] = {"name": target, "host": host, "junction_key": key, "required_items": ["Galleon Nav Coordinates"]}
     name_to_index = {n: i for i, n in system_names.items()}
     for planet in planets.values():
         planet["system_index"] = name_to_index[planet["name"]]

@@ -22,6 +22,7 @@ class Planet(NamedTuple):
     name: str
     host: str | None  # the planet whose junction leads here; None for the starting planet
     junction_item: str | None  # name of the junction activation item, None for the starting planet
+    required_items: tuple[str, ...]  # names of items that must be in the pool to reach this planet
 
 
 class Node(NamedTuple):
@@ -105,14 +106,24 @@ EXPORT_VERSION: str = _items_raw["export_version"]
 _junction_items = {j["planet"]: (j["name"], j["id"]) for j in _items_raw["junctions"]}
 
 PLANETS: dict[str, Planet] = {
-    p["name"]: Planet(p["name"], p["host"], _junction_items[p["name"]][0] if p["name"] in _junction_items else None)
+    p["name"]: Planet(
+        p["name"], 
+        p["host"], 
+        _junction_items[p["name"]][0] if p["name"] in _junction_items else None,
+        tuple(p.get("required_items", []))
+        )
     for p in _planets_raw
 }
 
 _quest_name_by_key = {q["key"]: q["name"] for q in _quests_raw}
 
 AREAS: dict[str, Area] = {
-    a["name"]: Area(a["name"], a["system"], tuple((e["planet"], e["node"]) for e in a["entries"])) for a in _areas_raw
+    a["name"]: Area(
+        a["name"], 
+        a["system"], 
+        tuple((e["planet"], e["node"]) for e in a["entries"])
+        ) 
+        for a in _areas_raw
 }
 
 NODES: list[Node] = [
@@ -227,6 +238,27 @@ STARTING_WEAPON_CATEGORIES = {"primary": "LongGuns", "secondary": "Pistols", "me
 QUEST_REWARD_ITEMS: dict[str, int] = {i["name"]: i["id"] for i in _items_raw["quest_reward_items"]}
 
 SEGMENTS: dict[str, tuple[int, str]] = {s["name"]: (s["id"], s["key"]) for s in _items_raw["segments"]}
+
+# The Orbiter segments that Vor's Prize and The Teacher give. With the tutorial skipped they are not played, so these
+# are randomized, except for the ones the game cannot be played without, which the server gives at the start.
+TUTORIAL_QUESTS = frozenset({"Vor's Prize", "The Teacher"})
+TUTORIAL_SEGMENTS = (
+    "Arsenal Segment",
+    "Comms Segment",
+    "Foundry Segment",
+    "Galleon Nav Coordinates",  # Mercury's navigation segment
+    "Mod Segment",
+)
+# The other things The Teacher gives. Like the segments, they are items only when the tutorial is skipped.
+TEACHER_WEAPON = "Thornbak"
+TEACHER_MODS = ("Stormbringer", "Cryo Rounds", "Vitality")
+# Without the Arsenal you cannot equip anything you receive.
+ESSENTIAL_SEGMENTS = frozenset({"Arsenal Segment"})
+# Every SpaceNinjaServer ship has this one from the start, so it is never an item.
+OWNED_SEGMENTS = frozenset({"Earth Nav Segment"})
+# Segments that logic depends on when they are randomized.
+FOUNDRY_SEGMENT = "Foundry Segment"
+PLANET_SEGMENTS = {"Mercury": "Galleon Nav Coordinates"}
 
 MEDALLION_BUNDLES: dict[str, int] = {b["name"]: b["id"] for b in _items_raw["medallion_bundles"]}
 

@@ -73,6 +73,7 @@ class OrbiterSegments(DefaultOnToggle):
     """
     Add every Orbiter segment (Personal Quarters, Arsenal, the navigation segments, and so on) to the item pool.
     Segments that a quest needs are always in the pool, whatever this option is set to.
+    The segments that Vor's Prize and The Teacher give are only items with Skip Tutorial on.
     """
 
     display_name = "Orbiter Segments"
@@ -273,7 +274,13 @@ class SyndicateMedallionFiller(DefaultOnToggle):
 
 
 class SkipTutorial(Toggle):
-    """Sets SpaceNinjaServer's skipTutorial: the opening tutorial is skipped."""
+    """
+    Sets SpaceNinjaServer's skipTutorial: the opening tutorial, Vor's Prize and The Teacher are skipped.
+    You start with the Arsenal. The other segments those quests give (Comms, Foundry, Mods and Mercury navigation) are
+    items if Orbiter Segments is on, and are yours from the start if it is off.
+    The Thornbak and the Stormbringer, Cryo Rounds and Vitality mods from The Teacher are always items.
+    With this off, you play the quests and they give all of these as usual.
+    """
 
     display_name = "Skip Tutorial"
 

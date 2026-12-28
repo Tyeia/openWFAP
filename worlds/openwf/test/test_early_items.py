@@ -13,14 +13,16 @@ class TestEarlyModSegmentOff(OpenWFTestBase):
 
 
 class TestEarlyModSegmentAnywhere(OpenWFTestBase):
-    options = {"early_mod_segment": "anywhere"}
+    # The Mod Segment is only an item when the tutorial is skipped.
+    options = {"early_mod_segment": "anywhere", "skip_tutorial": True}
 
     def test_requested(self) -> None:
         self.assertEqual(self.multiworld.early_items[self.player][SEGMENT], 1)
 
 
 class TestEarlyModSegmentLocal(OpenWFTestBase):
-    options = {"early_mod_segment": "local"}
+    # The Mod Segment is only an item when the tutorial is skipped.
+    options = {"early_mod_segment": "local", "skip_tutorial": True}
 
     def test_placed_early(self) -> None:
         self.assertEqual(self.multiworld.local_early_items[self.player][SEGMENT], 1)
