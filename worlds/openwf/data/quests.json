@@ -15,7 +15,7 @@
   "requires_planets": [],
   "access_item": "Angels of the Zariman Quest Access",
   "access_id": 7001901,
-  "unlocked_by": []
+  "unlocked_by": ["The New War"]
  },
  {
   "key": "/Lotus/Types/Keys/ApostasyQuest/ApostasyKeyChain",
@@ -25,9 +25,7 @@
   "requires_segments": ["Personal Quarters Segment"],
   "access_item": "Apostasy Prologue Quest Access",
   "access_id": 7001902,
-  "unlocked_by": [
-   "Chains of Harrow"
-  ]
+  "unlocked_by": ["Chains of Harrow"]
  },
  {
   "key": "/Lotus/Types/Keys/WraithQuest/WraithQuestKeyChain",
@@ -36,7 +34,7 @@
   "requires_planets": [],
   "access_item": "Call of the Tempestarii Quest Access",
   "access_id": 7001903,
-  "unlocked_by": []
+  "unlocked_by": ["Rising Tide"]
  },
  {
   "key": "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain",
@@ -99,7 +97,7 @@
   "requires_planets": [],
   "access_item": "Jade Shadows Quest Access",
   "access_id": 7001910,
-  "unlocked_by": []
+  "unlocked_by": ["The New War"]
  },
  {
   "key": "/Lotus/Types/Keys/JadeShadowsPart2Constellations/JadeShadowsPart2QuestKeyChain",
@@ -108,14 +106,12 @@
   "requires_planets": [],
   "access_item": "Jade Shadows: Constellations Quest Access",
   "access_id": 7001911,
-  "unlocked_by": [
-   "Jade Shadows"
-  ]
+  "unlocked_by": ["Jade Shadows"]
  },
  {
   "key": "/Lotus/Types/Keys/RevenantQuest/RevenantQuestKeyChain",
   "name": "Mask of the Revenant",
-  "prerequisites": [],
+  "prerequisites": ["The Teacher"],
   "requires_planets": ["Earth"],
   "access_item": "Mask of the Revenant Quest Access",
   "access_id": 7001912,
@@ -164,9 +160,7 @@
   "requires_planets": ["Mars", "Earth", "Venus", "Sedna", "Europa"],
   "access_item": "Rising Tide Quest Access",
   "access_id": 7001917,
-  "unlocked_by": [
-   "The Second Dream"
-  ]
+  "unlocked_by": ["The Second Dream"]
  },
  {
   "key": "/Lotus/Types/Keys/MummyQuest/MummyQuestKeyChain",
@@ -238,15 +232,12 @@
   "requires_planets": [],
   "access_item": "The Hex Quest Access",
   "access_id": 7001925,
-  "unlocked_by": [
-   "The Lotus Eaters",
-   "The Duviri Paradox"
-  ]
+  "unlocked_by": ["The Lotus Eaters", "The Duviri Paradox"]
  },
  {
   "key": "/Lotus/Types/Keys/GolemQuest/GolemQuestKeyChainItem",
   "name": "The Jordas Precept",
-  "prerequisites": [],
+  "prerequisites": ["The Archwing"],
   "requires_planets": ["Eris"],
   "access_item": "The Jordas Precept Quest Access",
   "access_id": 7001926,
@@ -268,9 +259,7 @@
   "requires_planets": [],
   "access_item": "The Lotus Eaters Quest Access",
   "access_id": 7001928,
-  "unlocked_by": [
-   "Whispers in the Walls"
-  ]
+  "unlocked_by": ["Whispers in the Walls"]
  },
  {
   "key": "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain",
@@ -288,9 +277,7 @@
   "requires_planets": [],
   "access_item": "The New War Quest Access",
   "access_id": 7001930,
-  "unlocked_by": [
-   "Erra"
-  ]
+  "unlocked_by": ["Erra"]
  },
  {
   "key": "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain",
@@ -299,7 +286,7 @@
   "requires_planets": [],
   "access_item": "The Old Peace Quest Access",
   "access_id": 7001931,
-  "unlocked_by": []
+  "unlocked_by": ["The Lotus Eaters"]
  },
  {
   "key": "/Lotus/Types/Keys/SacrificeQuest/SacrificeQuestKeyChain",
@@ -308,9 +295,7 @@
   "requires_planets": ["Earth", "Lua", "Ceres", "Neptune"],
   "access_item": "The Sacrifice Quest Access",
   "access_id": 7001932,
-  "unlocked_by": [
-   "Apostasy Prologue"
-  ]
+  "unlocked_by": ["Apostasy Prologue"]
  },
  {
   "key": "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain",
@@ -337,9 +322,7 @@
   "requires_planets": ["Earth"],
   "access_item": "The Teacher Quest Access",
   "access_id": 7001935,
-  "unlocked_by": [
-   "Vor's Prize"
-  ]
+  "unlocked_by": ["Vor's Prize"]
  },
  {
   "key": "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain",
@@ -357,7 +340,7 @@
   "requires_planets": [],
   "access_item": "The Waverider Quest Access",
   "access_id": 7001937,
-  "unlocked_by": []
+  "unlocked_by": ["Vox Solaris"]
  },
  {
   "key": "/Lotus/Types/Keys/KahlQuest/KahlQuestKeyChain",
@@ -366,7 +349,7 @@
   "requires_planets": [],
   "access_item": "Veilbreaker Quest Access",
   "access_id": 7001938,
-  "unlocked_by": []
+  "unlocked_by": ["The New War"]
  },
  {
   "key": "/Lotus/Types/Keys/VorsPrize/VorsPrizeQuestKeyChain",
@@ -393,9 +376,6 @@
   "requires_planets": ["Deimos"],
   "access_item": "Whispers in the Walls Quest Access",
   "access_id": 7001941,
-  "unlocked_by": [
-   "Heart of Deimos",
-   "The New War"
-  ]
+  "unlocked_by": ["Heart of Deimos", "The New War"]
  }
 ]
