@@ -122,7 +122,7 @@
  {
   "key": "/Lotus/Types/Keys/RevenantQuest/RevenantQuestKeyChain",
   "name": "Mask of the Revenant",
-  "prerequisites": ["The Teacher"],
+  "prerequisites": ["The Teacher", "The War Within"],
   "requires_planets": ["Earth"],
   "requires_segments": ["Comms Segment"],
   "access_item": "Mask of the Revenant Quest Access",
