@@ -24,14 +24,15 @@ Version 0.1.0 (Phase 1):
   Picking them up sends the checks. If you skip the tutorial, the server sends them for you.
 - **Quest rewards:** items that quests give, on completion or at a stage (Broken War from The Second Dream, Warframe
   blueprints, Orbiter segments, and so on). The vanilla item is not granted; it is an item in the pool instead.
-  Vor's Prize and The Teacher are the exceptions: they are too scripted, so their items are given as usual and are not checks.
+  Vor's Prize and The Teacher are too scripted, so their items are given as usual, except the mods in The Teacher's closing message, which are checks.
 - **Quest unlocks:** quests that completing another quest would unlock (for example The Teacher after Vor's Prize).
   The unlock is a check, and you need the unlocked quest's access item to play it.
 - **Starting gear:** the tutorial's own gear is not given out, so the multiworld gives you a starting Warframe and a
   primary, secondary and melee weapon on your new account. By default that is Excalibur, Braton, Lato and Skana. Each of
   the four can be set to any Warframe or weapon of that kind, to a random one (`any`), or to nothing.
 - **Items:** Junction Activations, quest access items for every quest that gates a node (and for the goal quest),
-  Warframes, weapons, optional blueprints, and resource, Endo and syndicate medallion bundles as filler.
+  Warframes, weapons, optional blueprints, and resource, Endo and syndicate medallion bundles, Forma, Orokin Reactors and Orokin Catalysts as filler.
+  Cosmetics are not randomized.
 - **Gating:** planets need their Junction Activation. Void branches, Deimos and Lua open by completing a node on
   the planet they start from. Quest-gated nodes also need that quest's access item.
  

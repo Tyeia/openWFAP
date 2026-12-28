@@ -2,7 +2,7 @@
  {
   "key": "/Lotus/Types/Keys/GetClemQuest/GetClemQuestKeyChain",
   "name": "A Man of Few Words",
-  "prerequisites": [],
+  "prerequisites": ["The Archwing"],
   "requires_planets": ["Mercury", "Earth", "Saturn", "Pluto"],
   "access_item": "A Man of Few Words Quest Access",
   "access_id": 7001900,

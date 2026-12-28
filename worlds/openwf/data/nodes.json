@@ -57,7 +57,7 @@
   "mission_type": "MT_SURVIVAL",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000287
+  "id": 7000336
  },
  {
   "key": "SolNode141",
@@ -127,7 +127,7 @@
   "mission_type": "MT_DEFENSE",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000288
+  "id": 7000337
  },
  {
   "key": "SolNode135",
@@ -161,7 +161,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
   ],
-  "id": 7000313
+  "id": 7000338
  },
  {
   "key": "SolNode254",
@@ -173,7 +173,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
   ],
-  "id": 7000314
+  "id": 7000339
  },
  {
   "key": "SolNode251",
@@ -221,7 +221,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
   ],
-  "id": 7000315
+  "id": 7000340
  },
  {
   "key": "SolNode721",
@@ -386,7 +386,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
   ],
-  "id": 7000317
+  "id": 7000341
  },
  {
   "key": "SolNode238",
@@ -432,7 +432,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"
   ],
-  "id": 7000289
+  "id": 7000342
  },
  {
   "key": "SolNode27",
@@ -551,7 +551,7 @@
    "/Lotus/Types/Keys/GlassQuest/GlassQuestKeyChain",
    "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain"
   ],
-  "id": 7000290
+  "id": 7000343
  },
  {
   "key": "ClanNode18",
@@ -561,7 +561,7 @@
   "mission_type": "MT_DEFENSE",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000291
+  "id": 7000344
  },
  {
   "key": "SolNode153",
@@ -683,7 +683,7 @@
   "mission_type": "MT_SURVIVAL",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000292
+  "id": 7000345
  },
  {
   "key": "SolNode203",
@@ -723,7 +723,7 @@
   "mission_type": "MT_EXCAVATE",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000293
+  "id": 7000346
  },
  {
   "key": "SolNode220",
@@ -743,7 +743,7 @@
   "mission_type": "MT_DEFENSE",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000294
+  "id": 7000347
  },
  {
   "key": "SolNode209",
@@ -957,7 +957,7 @@
   "mission_type": "MT_SURVIVAL",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000295
+  "id": 7000348
  },
  {
   "key": "SolNode74",
@@ -1041,7 +1041,7 @@
   "mission_type": "MT_DEFENSE",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000296
+  "id": 7000349
  },
  {
   "key": "SolNode740",
@@ -1378,7 +1378,7 @@
   "mission_type": "MT_DEFENSE",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000297
+  "id": 7000350
  },
  {
   "key": "SolNode36",
@@ -1472,7 +1472,7 @@
   "mission_type": "MT_SURVIVAL",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000298
+  "id": 7000351
  },
  {
   "key": "SolNode99",
@@ -1622,7 +1622,7 @@
   "mission_type": "MT_SURVIVAL",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000299
+  "id": 7000352
  },
  {
   "key": "SolNode118",
@@ -1714,7 +1714,7 @@
   "mission_type": "MT_ARENA",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000318
+  "id": 7000353
  },
  {
   "key": "SolNode761",
@@ -1724,7 +1724,7 @@
   "mission_type": "MT_ARENA",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000319
+  "id": 7000354
  },
  {
   "key": "SolNode762",
@@ -1734,7 +1734,7 @@
   "mission_type": "MT_ARENA",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000320
+  "id": 7000355
  },
  {
   "key": "SolNode78",
@@ -1756,7 +1756,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
   ],
-  "id": 7000300
+  "id": 7000356
  },
  {
   "key": "SettlementNode11",
@@ -1800,7 +1800,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
   ],
-  "id": 7000301
+  "id": 7000357
  },
  {
   "key": "SettlementNode12",
@@ -1872,7 +1872,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
   ],
-  "id": 7000302
+  "id": 7000358
  },
  {
   "key": "SolNode4",
@@ -1922,7 +1922,7 @@
   "mission_type": "MT_EXCAVATE",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000303
+  "id": 7000359
  },
  {
   "key": "SolNode76",
@@ -2002,7 +2002,7 @@
   "mission_type": "MT_DEFENSE",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000304
+  "id": 7000360
  },
  {
   "key": "SolNode802",
@@ -2014,7 +2014,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain"
   ],
-  "id": 7000321
+  "id": 7000361
  },
  {
   "key": "SolNode801",
@@ -2026,7 +2026,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain"
   ],
-  "id": 7000322
+  "id": 7000362
  },
  {
   "key": "SolNode31",
@@ -2058,7 +2058,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
   ],
-  "id": 7000305
+  "id": 7000363
  },
  {
   "key": "SolNode70",
@@ -2140,7 +2140,7 @@
   "mission_type": "MT_SURVIVAL",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000306
+  "id": 7000364
  },
  {
   "key": "SolNode18",
@@ -2200,7 +2200,7 @@
   "mission_type": "MT_SURVIVAL",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000307
+  "id": 7000365
  },
  {
   "key": "SolNode185",
@@ -2310,7 +2310,7 @@
   "mission_type": "MT_DEFENSE",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000308
+  "id": 7000366
  },
  {
   "key": "SolNode187",
@@ -2364,7 +2364,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
   ],
-  "id": 7000309
+  "id": 7000367
  },
  {
   "key": "SolNode723",
@@ -2521,7 +2521,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain"
   ],
-  "id": 7000310
+  "id": 7000368
  },
  {
   "key": "SolNode2",
@@ -2601,7 +2601,7 @@
   "mission_type": "MT_SURVIVAL",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000311
+  "id": 7000369
  },
  {
   "key": "SolNode902",
@@ -2623,7 +2623,7 @@
   "mission_type": "MT_DEFENSE",
   "mastery_req": 0,
   "quest_reqs": [],
-  "id": 7000312
+  "id": 7000370
  },
  {
   "key": "SolNode22",

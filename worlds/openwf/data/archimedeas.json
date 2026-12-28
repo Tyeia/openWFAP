@@ -7,7 +7,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
   ],
-  "id": 7000323
+  "id": 7000371
  },
  {
   "name": "Elite Deep Archimedea",
@@ -17,7 +17,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
   ],
-  "id": 7000324
+  "id": 7000372
  },
  {
   "name": "Temporal Archimedea",
@@ -27,7 +27,7 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
   ],
-  "id": 7000325
+  "id": 7000373
  },
  {
   "name": "Elite Temporal Archimedea",
@@ -37,6 +37,6 @@
   "quest_reqs": [
    "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
   ],
-  "id": 7000326
+  "id": 7000374
  }
 ]

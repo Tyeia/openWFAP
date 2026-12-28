@@ -108,7 +108,7 @@ class QuestRewards(DefaultOnToggle):
     """
     Items that quests give (for example Broken War from The Second Dream, or a Warframe's blueprint) become locations.
     The vanilla reward is not given; the item is in the pool instead.
-    Vor's Prize and The Teacher are the exceptions: they are too scripted, so their items are given as usual and are not checks.
+    Vor's Prize and The Teacher are too scripted, so their items are given as usual, except the mods in The Teacher's closing message, which are checks.
     """
 
     display_name = "Quest Rewards"
@@ -260,6 +260,12 @@ class EndoBundleFiller(DefaultOnToggle):
     display_name = "Endo Bundle Filler"
 
 
+class FormaAndPotatoFiller(DefaultOnToggle):
+    """Include Forma, Orokin Reactors and Orokin Catalysts as filler."""
+
+    display_name = "Forma and Potato Filler"
+
+
 class SyndicateMedallionFiller(DefaultOnToggle):
     """Include syndicate medallion bundles (one per syndicate) as filler. Medallions give syndicate standing."""
 
@@ -366,6 +372,7 @@ class OpenWFOptions(PerGameCommonOptions):
     filler_percentage: FillerPercentage
     resource_bundle_filler: ResourceBundleFiller
     endo_bundle_filler: EndoBundleFiller
+    forma_and_potato_filler: FormaAndPotatoFiller
     syndicate_medallion_filler: SyndicateMedallionFiller
     death_link: DeathLink
     skip_tutorial: SkipTutorial
@@ -396,6 +403,7 @@ option_groups = [
             FillerPercentage,
             ResourceBundleFiller,
             EndoBundleFiller,
+            FormaAndPotatoFiller,
             SyndicateMedallionFiller,
         ],
     ),

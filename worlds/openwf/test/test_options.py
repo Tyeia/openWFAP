@@ -71,7 +71,7 @@ class TestFillerOnly(bases.OpenWFTestBase):
         "quest_rewards": False,
         "quest_unlocks": False,
         "endo_bundle_filler": False,
-        "syndicate_medallion_filler": False,
+        "forma_and_potato_filler": False, "syndicate_medallion_filler": False,
     }
 
     def test_only_resource_filler(self) -> None:
@@ -91,6 +91,7 @@ class TestMedallionFillerOnly(bases.OpenWFTestBase):
         "quest_unlocks": False,
         "resource_bundle_filler": False,
         "endo_bundle_filler": False,
+        "forma_and_potato_filler": False,
         "filler_percentage": 100,
     }
 
@@ -177,7 +178,7 @@ class TestEveryQuestAsGoal(unittest.TestCase):
 
 
 class TestNoFillerAllowed(bases.OpenWFTestBase):
-    options = {"resource_bundle_filler": False, "endo_bundle_filler": False, "syndicate_medallion_filler": False}
+    options = {"resource_bundle_filler": False, "endo_bundle_filler": False, "forma_and_potato_filler": False, "syndicate_medallion_filler": False}
     auto_construct = False
 
     def test_requires_a_filler_type(self) -> None:
