@@ -6,9 +6,10 @@ from .. import game_data
 
 class TestDefaultOptions(bases.OpenWFTestBase):
     def test_pool_matches_locations(self) -> None:
-        # Nodes, quest rewards, quest unlocks and tutorial pickups (the locked goal event is not counted).
+        # Nodes, Archimedeas, quest rewards, quest unlocks and tutorial pickups (the locked goal event is not counted).
         expected = (
             len(game_data.NODES)
+            + len(game_data.ARCHIMEDEAS)
             + len(game_data.QUEST_REWARDS)
             + len(game_data.QUEST_UNLOCKS)
             + len(game_data.TUTORIAL)

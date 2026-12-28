@@ -29,3 +29,20 @@ class TestStaticData(unittest.TestCase):
         for quest in game_data.QUESTS.values():
             for region in quest.requires_planets:
                 self.assertIn(region, game_data.REGION_NAMES, f"{quest.name}: unknown region '{region}'")
+
+
+class TestNodeCoverage(unittest.TestCase):
+    def test_dark_sectors_and_brutus_are_locations(self) -> None:
+        keys = {node.key for node in game_data.NODES}
+        self.assertLessEqual({f"ClanNode{i}" for i in range(26)}, keys)
+        self.assertIn("SolNode723", keys)
+
+    def test_dark_refractory_needs_the_old_peace(self) -> None:
+        nodes = {node.key: node for node in game_data.NODES}
+        for key in ("SolNode254", "SolNode255", "SolNode256"):
+            self.assertIn("The Old Peace", nodes[key].quest_reqs)
+
+    def test_extra_activities(self) -> None:
+        keys = {node.key for node in game_data.NODES}
+        self.assertLessEqual({f"SolNode{i}" for i in (720, 761, 762, 763, 801, 802)}, keys)
+        self.assertEqual(len(game_data.ARCHIMEDEAS), 4)

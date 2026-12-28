@@ -108,6 +108,7 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
         quest = game_data.QUESTS[quest_name]
         names.append(quest.access_item)
         names += [segment for segment in quest.requires_segments if segment not in names]
+    # Items that nodes need, unless the player starts with them.
     if world.options.quest_unlocks:
         # Completing a quest no longer unlocks the next one, so the access items of those quests must be in the pool.
         for unlock in game_data.QUEST_UNLOCKS:

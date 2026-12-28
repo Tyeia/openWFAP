@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from .world import OpenWFWorld
 
 LOCATION_NAME_TO_ID: dict[str, int] = {node.name: node.id for node in game_data.NODES}
+LOCATION_NAME_TO_ID.update({entry.name: entry.id for entry in game_data.ARCHIMEDEAS})
 LOCATION_NAME_TO_ID.update({reward.name: reward.id for reward in game_data.QUEST_REWARDS})
 LOCATION_NAME_TO_ID.update({unlock.name: unlock.id for unlock in game_data.QUEST_UNLOCKS})
 LOCATION_NAME_TO_ID.update({pickup.name: pickup.id for pickup in game_data.TUTORIAL})
@@ -17,6 +18,7 @@ LOCATION_NAME_TO_ID.update({pickup.name: pickup.id for pickup in game_data.TUTOR
 LOCATION_GROUPS: dict[str, set[str]] = {
     region: {node.name for node in nodes} for region, nodes in game_data.NODES_BY_REGION.items()
 }
+LOCATION_GROUPS["Archimedeas"] = {entry.name for entry in game_data.ARCHIMEDEAS}
 LOCATION_GROUPS["Tutorial"] = {pickup.name for pickup in game_data.TUTORIAL}
 LOCATION_GROUPS["Quest Rewards"] = {reward.name for reward in game_data.QUEST_REWARDS}
 LOCATION_GROUPS["Quest Unlocks"] = {unlock.name for unlock in game_data.QUEST_UNLOCKS}
@@ -33,6 +35,7 @@ class OpenWFLocation(Location):
 
 def create_all_locations(world: OpenWFWorld) -> None:
     create_node_locations(world)
+    create_archimedea_locations(world)
     create_quest_locations(world)
     create_events(world)
 
@@ -41,6 +44,12 @@ def create_node_locations(world: OpenWFWorld) -> None:
     for region_name, nodes in game_data.NODES_BY_REGION.items():
         region = world.get_region(region_name)
         region.add_locations({node.name: node.id for node in nodes}, OpenWFLocation)
+
+
+def create_archimedea_locations(world: OpenWFWorld) -> None:
+    if world.options.archimedea_checks:
+        for entry in game_data.ARCHIMEDEAS:
+            world.get_region(entry.region).add_locations({entry.name: entry.id}, OpenWFLocation)
 
 
 def create_quest_locations(world: OpenWFWorld) -> None:

@@ -78,6 +78,14 @@ class OrbiterSegments(DefaultOnToggle):
     display_name = "Orbiter Segments"
 
 
+class ArchimedeaChecks(DefaultOnToggle):
+    """
+    Finishing all three missions of Deep Archimedea, Temporal Archimedea and their Elite versions are each a location.
+    """
+
+    display_name = "Archimedea Checks"
+
+
 class EarlyModSegment(Choice):
     """
     Try to place the Mod Segment, which lets you install mods, in an early sphere.
@@ -353,6 +361,7 @@ class OpenWFOptions(PerGameCommonOptions):
     orbiter_segments: OrbiterSegments
     early_mod_segment: EarlyModSegment
     tutorial_checks: TutorialChecks
+    archimedea_checks: ArchimedeaChecks
     starting_warframe: StartingWarframe
     starting_primary: StartingPrimary
     starting_secondary: StartingSecondary
@@ -380,7 +389,7 @@ class OpenWFOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup("Goal", [Goal, GoalQuest]),
     OptionGroup("Logic", [JunctionActivationUnlocksPrevious]),
-    OptionGroup("Locations", [TutorialChecks, QuestRewards, QuestUnlocks]),
+    OptionGroup("Locations", [TutorialChecks, ArchimedeaChecks, QuestRewards, QuestUnlocks]),
     OptionGroup("Starting Gear", [StartingWarframe, StartingPrimary, StartingSecondary, StartingMelee]),
     OptionGroup(
         "Item Pool",

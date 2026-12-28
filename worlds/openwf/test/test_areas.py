@@ -127,3 +127,11 @@ class TestQuestPlanets(unittest.TestCase):
             without_venus = state_without(venus_item, game_data.PLANETS["Mercury"].junction_item)
             self.assertTrue(without_venus.can_reach_region("Lua", 1))
             self.assertFalse(without_venus.can_reach_location("Lua: Plato", 1))
+
+
+class TestNoArchimedeas(bases.OpenWFTestBase):
+    options = {"archimedea_checks": False}
+
+    def test_no_archimedea_locations(self) -> None:
+        names = {location.name for location in self.multiworld.get_locations(self.player)}
+        self.assertFalse(names & {entry.name for entry in game_data.ARCHIMEDEAS})

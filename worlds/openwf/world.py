@@ -23,6 +23,7 @@ SLOT_OPTION_NAMES = (
     "component_blueprints",
     "orbiter_segments",
     "tutorial_checks",
+    "archimedea_checks",
     "quest_rewards",
     "quest_unlocks",
     "death_link",
@@ -83,6 +84,9 @@ class OpenWFWorld(World):
         needed = [*self.goal_quest_chain]
         for node in game_data.NODES:
             needed += node.quest_reqs
+        if self.options.archimedea_checks:
+            for entry in game_data.ARCHIMEDEAS:
+                needed += entry.quest_reqs
         if self.options.quest_rewards:
             needed += [reward.quest for reward in game_data.QUEST_REWARDS]
         if self.options.quest_unlocks:
