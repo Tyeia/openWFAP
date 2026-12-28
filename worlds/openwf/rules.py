@@ -13,8 +13,8 @@ if TYPE_CHECKING:
 
 
 def planet_unlock_rule(world: OpenWFWorld, planet: game_data.Planet) -> Rule:
-    """The Junction Activations that open `planet`. A junction opens the nodes on both of its sides, so a planet is
-    opened by its own activation and by the activation of any junction that leads on from it."""
+    """The items that open `planet`. A junction opens the nodes on both of its sides, so a planet is opened by its own
+    activation and by the activation of any junction that leads on from it."""
     assert planet.junction_item is not None
     if world.options.junction_unlocks_previous:
         # Also opened by the activation of any planet further along the chain.
@@ -26,7 +26,14 @@ def planet_unlock_rule(world: OpenWFWorld, planet: game_data.Planet) -> Rule:
         item = game_data.PLANETS[name].junction_item
         assert item is not None
         items.append(item)
-    return HasAny(*items)
+    rule: Rule = HasAny(*items)
+
+    # Fixed tutorial segments are granted by the server and do not need to be checked. Randomized required items
+    # must all be accessible before the planet entrance can open.
+    required_items = [item for item in planet.required_items if item in world.random_tutorial_segments]
+    if required_items:
+        rule = And(rule, *[Has(item) for item in required_items])
+    return rule
 
 
 def set_all_rules(world: OpenWFWorld) -> None:
@@ -40,9 +47,6 @@ def set_all_entrance_rules(world: OpenWFWorld) -> None:
         if planet.junction_item is not None:
             entrance = world.get_entrance(entrance_name("Menu", planet.name))
             rule = planet_unlock_rule(world, planet)
-            segment = game_data.PLANET_SEGMENTS.get(planet.name)
-            if segment in world.random_tutorial_segments:
-                rule = And(rule, Has(segment))
             world.set_rule(entrance, rule)
 
 
