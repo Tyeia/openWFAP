@@ -22,6 +22,7 @@ class Planet(NamedTuple):
     name: str
     host: str | None  # the planet whose junction leads here; None for the starting planet
     junction_item: str | None  # name of the junction activation item, None for the starting planet
+    required_items: tuple[str, ...]  # names of items that must be in the pool to reach this planet
 
 
 class Node(NamedTuple):
@@ -96,14 +97,24 @@ EXPORT_VERSION: str = _items_raw["export_version"]
 _junction_items = {j["planet"]: (j["name"], j["id"]) for j in _items_raw["junctions"]}
 
 PLANETS: dict[str, Planet] = {
-    p["name"]: Planet(p["name"], p["host"], _junction_items[p["name"]][0] if p["name"] in _junction_items else None)
+    p["name"]: Planet(
+        p["name"], 
+        p["host"], 
+        _junction_items[p["name"]][0] if p["name"] in _junction_items else None,
+        tuple(p.get("required_items", []))
+        )
     for p in _planets_raw
 }
 
 _quest_name_by_key = {q["key"]: q["name"] for q in _quests_raw}
 
 AREAS: dict[str, Area] = {
-    a["name"]: Area(a["name"], a["system"], tuple((e["planet"], e["node"]) for e in a["entries"])) for a in _areas_raw
+    a["name"]: Area(
+        a["name"], 
+        a["system"], 
+        tuple((e["planet"], e["node"]) for e in a["entries"])
+        ) 
+        for a in _areas_raw
 }
 
 NODES: list[Node] = [

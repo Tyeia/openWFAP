@@ -3,13 +3,15 @@
   "name": "Mercury",
   "host": "Venus",
   "junction_key": "VenusToMercuryJunction",
-  "system_index": 0
+  "system_index": 0,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Venus",
   "host": "Earth",
   "junction_key": "EarthToVenusJunction",
-  "system_index": 1
+  "system_index": 1,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Earth",
@@ -21,66 +23,77 @@
   "name": "Mars",
   "host": "Earth",
   "junction_key": "EarthToMarsJunction",
-  "system_index": 3
+  "system_index": 3,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Jupiter",
   "host": "Ceres",
   "junction_key": "CeresToJupiterJunction",
-  "system_index": 4
+  "system_index": 4,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Saturn",
   "host": "Jupiter",
   "junction_key": "JupiterToSaturnJunction",
-  "system_index": 5
+  "system_index": 5,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Uranus",
   "host": "Saturn",
   "junction_key": "SaturnToUranusJunction",
-  "system_index": 6
+  "system_index": 6,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Neptune",
   "host": "Uranus",
   "junction_key": "UranusToNeptuneJunction",
-  "system_index": 7
+  "system_index": 7,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Pluto",
   "host": "Neptune",
   "junction_key": "NeptuneToPlutoJunction",
-  "system_index": 8
+  "system_index": 8,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Ceres",
   "host": "Mars",
   "junction_key": "MarsToCeresJunction",
-  "system_index": 9
+  "system_index": 9,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Eris",
   "host": "Pluto",
   "junction_key": "PlutoToErisJunction",
-  "system_index": 10
+  "system_index": 10,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Sedna",
   "host": "Eris",
   "junction_key": "ErisToSednaJunction",
-  "system_index": 11
+  "system_index": 11,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Europa",
   "host": "Jupiter",
   "junction_key": "JupiterToEuropaJunction",
-  "system_index": 12
+  "system_index": 12,
+  "required_items": ["Galleon Nav Coordinates"]
  },
  {
   "name": "Phobos",
   "host": "Mars",
   "junction_key": "MarsToPhobosJunction",
-  "system_index": 15
+  "system_index": 15,
+  "required_items": ["Galleon Nav Coordinates"]
  }
 ]
