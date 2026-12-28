@@ -1,6 +1,6 @@
 {
  "next_item_id": 7002056,
- "next_location_id": 7000375,
+ "next_location_id": 7000401,
  "items": {
   "frame:/Lotus/Powersuits/Ninja/Ninja": 7000001,
   "bp:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint": 7000002,
@@ -2432,6 +2432,32 @@
   "archimedea:lab:normal": 7000371,
   "archimedea:lab:elite": 7000372,
   "archimedea:hex:normal": 7000373,
-  "archimedea:hex:elite": 7000374
+  "archimedea:hex:elite": 7000374,
+  "quest_unlock:/Lotus/Types/Keys/GetClemQuest/GetClemQuestKeyChain": 7000375,
+  "quest_unlock:/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain": 7000376,
+  "quest_unlock:/Lotus/Types/Keys/ChimeraQuest/ChimeraKeyChain": 7000377,
+  "quest_unlock:/Lotus/Types/Keys/NewWarIntroQuest/NewWarIntroKeyChain": 7000378,
+  "quest_unlock:/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain": 7000379,
+  "quest_unlock:/Lotus/Types/Keys/MirageQuest/MirageQuestKeyChain": 7000380,
+  "quest_unlock:/Lotus/Types/Keys/KubrowQuest/KubrowQuestKeyChain": 7000381,
+  "quest_unlock:/Lotus/Types/Keys/RevenantQuest/RevenantQuestKeyChain": 7000382,
+  "quest_unlock:/Lotus/Types/Keys/SentientQuest/SentientQuestKeyChain": 7000383,
+  "quest_unlock:/Lotus/Types/Keys/BardQuest/BardQuestKeyChain": 7000384,
+  "quest_unlock:/Lotus/Types/Keys/InfestedIntroQuest/InfestedIntroQuestKeyChain": 7000385,
+  "quest_unlock:/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladVQuestKeyChain": 7000386,
+  "quest_unlock:/Lotus/Types/Keys/MummyQuest/MummyQuestKeyChain": 7000387,
+  "quest_unlock:/Lotus/Types/Keys/GlassQuest/GlassQuestKeyChain": 7000388,
+  "quest_unlock:/Lotus/Types/Keys/SpyQuestKeyChain/SpyQuestKeyChain": 7000389,
+  "quest_unlock:/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain": 7000390,
+  "quest_unlock:/Lotus/Types/Keys/ProteaQuest/ProteaQuestKeyChain": 7000391,
+  "quest_unlock:/Lotus/Types/Keys/DuviriQuest/DuviriQuestKeyChain": 7000392,
+  "quest_unlock:/Lotus/Types/Keys/IndexQuest/IndexQuestKeyChain": 7000393,
+  "quest_unlock:/Lotus/Types/Keys/GolemQuest/GolemQuestKeyChainItem": 7000394,
+  "quest_unlock:/Lotus/Types/Keys/LimboQuest/LimboQuestKeyChain": 7000395,
+  "quest_unlock:/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain": 7000396,
+  "quest_unlock:/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain": 7000397,
+  "quest_unlock:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain": 7000398,
+  "quest_unlock:/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain": 7000399,
+  "quest_unlock:/Lotus/Types/Keys/SolarisQuest/SolarisQuestKeyChain": 7000400
  }
 }

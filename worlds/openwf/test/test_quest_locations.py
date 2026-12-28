@@ -75,3 +75,7 @@ class TestQuestAccessPool(bases.OpenWFTestBase):
             if name not in self.world.open_quests and quest.access_item not in pool
         ]
         self.assertEqual(missing, [])
+
+    def test_every_quest_unlock_is_a_location(self) -> None:
+        targets = {unlock.target for unlock in game_data.QUEST_UNLOCKS}
+        self.assertEqual(set(game_data.QUESTS) - targets, {"Vor's Prize"})

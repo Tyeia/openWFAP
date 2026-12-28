@@ -117,8 +117,9 @@ class QuestRewards(DefaultOnToggle):
 
 class QuestUnlocks(DefaultOnToggle):
     """
-    Quests that completing another quest would unlock become locations (for example The Teacher, unlocked by
-    Vor's Prize). The quest is not unlocked by completing the other quest; you need its access item.
+    Unlocking a quest is a location, whether you would get it from an NPC, a shop or a pickup in the world, or by
+    completing another quest (for example The Teacher, after Vor's Prize). You do not get the quest itself that way;
+    you need its access item. Completing a quest found in the world also sends its unlock, if you have not already.
     """
 
     display_name = "Quest Unlocks"

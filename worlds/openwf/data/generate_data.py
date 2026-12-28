@@ -638,6 +638,12 @@ def main() -> None:
                 "trigger": trigger,
             }
         )
+    # Every other quest is unlocked somewhere in the world (an NPC, a shop, a pickup), which is a check too. These have
+    # no sources. Vor's Prize is already under way on a new account.
+    for qkey in quest_by_key:
+        if quest_by_key[qkey]["name"] != "Vor's Prize":
+            unlock_sources[qkey]  # creates the empty entry
+
     quest_unlocks = []
     for target, sources in sorted(unlock_sources.items(), key=lambda kv: quest_by_key[kv[0]]["name"]):
         quest_unlocks.append(
