@@ -79,6 +79,24 @@ class OrbiterSegments(DefaultOnToggle):
     display_name = "Orbiter Segments"
 
 
+class EarlyModSegment(Choice):
+    """
+    Try to place the Mod Segment, which lets you install mods, in an early sphere.
+
+    Off: it can be anywhere.
+    Anywhere: early, in any world of the multiworld.
+    Local: early, in your own world.
+
+    Does nothing if the Mod Segment is not in the item pool.
+    """
+
+    display_name = "Early Mod Segment"
+    option_off = 0
+    option_anywhere = 1
+    option_local = 2
+    default = option_off
+
+
 class QuestRewards(DefaultOnToggle):
     """
     Items that quests give (for example Broken War from The Second Dream, or a Warframe's blueprint) become locations.
@@ -334,6 +352,7 @@ class OpenWFOptions(PerGameCommonOptions):
     weapon_items: WeaponItems
     component_blueprints: ComponentBlueprints
     orbiter_segments: OrbiterSegments
+    early_mod_segment: EarlyModSegment
     tutorial_checks: TutorialChecks
     starting_warframe: StartingWarframe
     starting_primary: StartingPrimary
@@ -370,6 +389,7 @@ option_groups = [
             WeaponItems,
             ComponentBlueprints,
             OrbiterSegments,
+            EarlyModSegment,
             WarframeShare,
             FillerPercentage,
             ResourceBundleFiller,
