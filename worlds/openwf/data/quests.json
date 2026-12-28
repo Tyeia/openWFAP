@@ -111,7 +111,7 @@
  {
   "key": "/Lotus/Types/Keys/RevenantQuest/RevenantQuestKeyChain",
   "name": "Mask of the Revenant",
-  "prerequisites": [],
+  "prerequisites": ["The Teacher"],
   "requires_planets": ["Earth"],
   "access_item": "Mask of the Revenant Quest Access",
   "access_id": 7001912,
@@ -174,7 +174,7 @@
  {
   "key": "/Lotus/Types/Keys/GlassQuest/GlassQuestKeyChain",
   "name": "Saya's Vigil",
-  "prerequisites": ["Vor's Prize"],
+  "prerequisites": ["Vor's Prize", "The Teacher"],
   "requires_planets": [],
   "access_item": "Saya's Vigil Quest Access",
   "access_id": 7001919,
@@ -237,7 +237,7 @@
  {
   "key": "/Lotus/Types/Keys/GolemQuest/GolemQuestKeyChainItem",
   "name": "The Jordas Precept",
-  "prerequisites": [],
+  "prerequisites": ["The Archwing"],
   "requires_planets": ["Eris"],
   "access_item": "The Jordas Precept Quest Access",
   "access_id": 7001926,
