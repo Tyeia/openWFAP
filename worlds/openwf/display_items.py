@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import base64
 import re
+from collections import Counter
 from typing import Iterable
 
 PATCH_ENTRY = "metadata_patch.b64"
@@ -48,8 +49,21 @@ def clean(text: str) -> str:
     return " ".join(re.sub(r"[\x00-\x1f{}\[\]|$]", " ", text).split())
 
 
-def build(seed_name: str, entries: Iterable[tuple[int, str, str, int]]) -> str:
-    """`entries` is (location id, item name, owner's slot name, classification flags)."""
+def reward_swap(seed_name: str, location_id: int, challenge: str, reward: str, shared: bool) -> str:
+    """A substitution that shows the location's item as a challenge's reward. A reward several challenges share is only
+    replaced after the challenge's own name."""
+    tail = re.sub(r"^/Lotus/(StoreItems/)?", "", reward)
+    scope = rf"Challenge=[^\r\n,}}]*{challenge.rsplit('/', 1)[1]}\b(?:(?!Challenge=).)*?" if shared else ""
+    store_path = f"/Lotus/StoreItems/Types/Items/MiscItems/{type_name(seed_name, location_id)}"
+    return rf"s|(?s)({scope}=)/Lotus/(?:StoreItems/)?{tail}(?![A-Za-z0-9_])|$1{store_path}"
+
+
+def build(
+    seed_name: str, entries: Iterable[tuple[int, str, str, int]], rewards: Iterable[tuple[int, str, str]] = ()
+) -> str:
+    """`rewards` is (location id, challenge path, vanilla StoreItem) for the junction challenges.
+
+    `entries` is (location id, item name, owner's slot name, classification flags)."""
     blocks: list[str] = []
     manifest = [">/Lotus/Types/Game/Store/ProductsManifest"]
     for location_id, item, slot, classification in sorted(entries):
@@ -62,7 +76,13 @@ def build(seed_name: str, entries: Iterable[tuple[int, str, str, int]]) -> str:
         blocks.append(f"+{item_path}|{ITEM_PARENT}\n{text}\n    Icon={ICON}")
         blocks.append(f"+{store_path}|{STORE_PARENT}\n{text}\n    TypeName={item_path}\n    Icon={STORE_ICONS[kind]}")
         manifest.append(f"    a|StoreItems|{store_path}")
-    body = "\n\n".join([*blocks, "\n".join(manifest)])
+    sections = [*blocks, "\n".join(manifest)]
+    rewards = sorted(rewards)
+    if rewards:
+        uses = Counter(reward for _, _, reward in rewards)
+        swaps = [reward_swap(seed_name, *entry, shared=uses[entry[2]] > 1) for entry in rewards]
+        sections.append("\n".join([">/Lotus/Types/Challenges/PrimaryChallengeManifest", *swaps]))
+    body = "\n\n".join(sections)
     return f"$if can_add_new_types()\n{body}\n$endif\n"
 
 

@@ -125,6 +125,15 @@ class QuestUnlocks(DefaultOnToggle):
     display_name = "Quest Unlocks"
 
 
+class JunctionChallenges(DefaultOnToggle):
+    """
+    Claiming the reward of a junction task is a location, and the junction shows the multiworld item. These locations
+    never hold progression items. The blueprints and weapons for completing a junction are not given either.
+    """
+
+    display_name = "Junction Challenges"
+
+
 class TutorialChecks(DefaultOnToggle):
     """
     The weapons the tutorial (Awakening) hands out, a primary, a secondary and a melee weapon, become locations.
@@ -376,6 +385,7 @@ class OpenWFOptions(PerGameCommonOptions):
     starting_melee: StartingMelee
     quest_rewards: QuestRewards
     quest_unlocks: QuestUnlocks
+    junction_challenges: JunctionChallenges
     warframe_share: WarframeShare
     filler_percentage: FillerPercentage
     resource_bundle_filler: ResourceBundleFiller

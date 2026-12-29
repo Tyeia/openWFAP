@@ -73,6 +73,18 @@ class QuestReward(NamedTuple):
     trigger: str  # "completion" or "stage:N"
 
 
+class JunctionChallenge(NamedTuple):
+    """A junction task. Claiming its reward is a check; the vanilla reward is suppressed."""
+
+    name: str
+    id: int
+    planet: str  # the planet the junction leads to
+    challenge: str  # challenge type path
+    reward: str  # the vanilla StoreItem, which the metadata patch swaps for the multiworld item
+    quest: str | None  # quest the task asks you to complete
+    node: str | None  # node the task has to be done on
+
+
 class QuestUnlock(NamedTuple):
     """Completing the source quests would unlock `target` in the vanilla game. That unlock is a check."""
 
@@ -100,6 +112,7 @@ _items_raw = _load("items.json")
 _quests_raw = _load("quests.json")
 _areas_raw = _load("areas.json")
 _rewards_raw = _load("quest_rewards.json")
+_junction_challenges_raw = _load("junction_challenges.json")
 
 EXPORT_VERSION: str = _items_raw["export_version"]
 
@@ -213,6 +226,11 @@ QUEST_REWARDS: list[QuestReward] = [
     if _quest_name_by_key[r["quest"]] not in VANILLA_REWARD_QUESTS
     or (_quest_name_by_key[r["quest"]] == "The Teacher" and r["trigger"] == "completion")
 ]
+JUNCTION_CHALLENGES: list[JunctionChallenge] = [
+    JunctionChallenge(c["name"], c["id"], c["planet"], c["challenge"], c["reward"], c.get("quest"), c.get("node"))
+    for c in _junction_challenges_raw
+]
+
 QUEST_UNLOCKS: list[QuestUnlock] = [
     QuestUnlock(u["name"], u["id"], _quest_name_by_key[u["target"]], tuple(_quest_name_by_key[k] for k in u["sources"]))
     for u in _rewards_raw["unlocks"]
@@ -349,6 +367,8 @@ def _build_triggers() -> dict[str, dict[str, Any]]:
         triggers[archimedea.name] = {"kind": "archimedea", "type": archimedea.type, "elite": archimedea.elite}
     for pickup in TUTORIAL:
         triggers[pickup.name] = {"kind": "tutorial_gear", "slot": pickup.slot}
+    for challenge in JUNCTION_CHALLENGES:
+        triggers[challenge.name] = {"kind": "junction_challenge", "challenge": challenge.challenge.rsplit("/", 1)[1]}
     for unlock in QUEST_UNLOCKS:
         triggers[unlock.name] = {
             "kind": "quest_unlock",

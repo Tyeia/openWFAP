@@ -13,6 +13,7 @@ LOCATION_NAME_TO_ID: dict[str, int] = {node.name: node.id for node in game_data.
 LOCATION_NAME_TO_ID.update({entry.name: entry.id for entry in game_data.ARCHIMEDEAS})
 LOCATION_NAME_TO_ID.update({reward.name: reward.id for reward in game_data.QUEST_REWARDS})
 LOCATION_NAME_TO_ID.update({unlock.name: unlock.id for unlock in game_data.QUEST_UNLOCKS})
+LOCATION_NAME_TO_ID.update({challenge.name: challenge.id for challenge in game_data.JUNCTION_CHALLENGES})
 LOCATION_NAME_TO_ID.update({pickup.name: pickup.id for pickup in game_data.TUTORIAL})
 
 LOCATION_GROUPS: dict[str, set[str]] = {
@@ -22,6 +23,7 @@ LOCATION_GROUPS["Archimedeas"] = {entry.name for entry in game_data.ARCHIMEDEAS}
 LOCATION_GROUPS["Tutorial"] = {pickup.name for pickup in game_data.TUTORIAL}
 LOCATION_GROUPS["Quest Rewards"] = {reward.name for reward in game_data.QUEST_REWARDS}
 LOCATION_GROUPS["Quest Unlocks"] = {unlock.name for unlock in game_data.QUEST_UNLOCKS}
+LOCATION_GROUPS["Junction Challenges"] = {challenge.name for challenge in game_data.JUNCTION_CHALLENGES}
 # Whole systems too, so that e.g. all four Void branches can be addressed as "Void".
 for _node in game_data.NODES:
     LOCATION_GROUPS.setdefault(_node.system, set()).add(_node.name)
@@ -37,6 +39,7 @@ def create_all_locations(world: OpenWFWorld) -> None:
     create_node_locations(world)
     create_archimedea_locations(world)
     create_quest_locations(world)
+    create_junction_locations(world)
     create_events(world)
 
 
@@ -50,6 +53,15 @@ def create_archimedea_locations(world: OpenWFWorld) -> None:
     if world.options.archimedea_checks:
         for entry in game_data.ARCHIMEDEAS:
             world.get_region(entry.region).add_locations({entry.name: entry.id}, OpenWFLocation)
+
+
+def create_junction_locations(world: OpenWFWorld) -> None:
+    if world.options.junction_challenges:
+        for challenge in game_data.JUNCTION_CHALLENGES:
+            # The tasks are done before the junction, on the planet that hosts it.
+            host = game_data.PLANETS[challenge.planet].host
+            assert host is not None
+            world.get_region(host).add_locations({challenge.name: challenge.id}, OpenWFLocation)
 
 
 def create_quest_locations(world: OpenWFWorld) -> None:
