@@ -1,6 +1,6 @@
 [
  {
-  "id": 7000401,
+  "id": 7000441,
   "name": "Jupiter Junction: Complete Quest: Heart of Deimos",
   "planet": "Jupiter",
   "challenge": "/Lotus/Types/Challenges/StarChart/DeimosToJupiter/DJCompleteQuest",
@@ -8,35 +8,35 @@
   "quest": "Heart of Deimos"
  },
  {
-  "id": 7000402,
+  "id": 7000442,
   "name": "Jupiter Junction: Complete the Advanced Movement Tutorial in the Codex",
   "planet": "Jupiter",
   "challenge": "/Lotus/Types/Challenges/StarChart/DeimosToJupiter/DJPlayedParkourTutorial",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/CircuitSilverNormalFusionBundle"
  },
  {
-  "id": 7000403,
+  "id": 7000443,
   "name": "Jupiter Junction: Get 1 Kill while Wall Latching",
   "planet": "Jupiter",
   "challenge": "/Lotus/Types/Challenges/StarChart/DeimosToJupiter/DJRandomizedWallClingKillstreak",
   "reward": "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/StaffCmbOneMeleeTree"
  },
  {
-  "id": 7000404,
+  "id": 7000444,
   "name": "Jupiter Junction: Upgrade a Redirection Mod to Rank 5",
   "planet": "Jupiter",
   "challenge": "/Lotus/Types/Challenges/StarChart/DeimosToJupiter/DJUpgradeRedirectionToRankFive",
   "reward": "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/HammerCmbTwoMeleeTree"
  },
  {
-  "id": 7000405,
+  "id": 7000445,
   "name": "Mars Junction: Complete a mission with the Boltor Primary Weapon equipped",
   "planet": "Mars",
   "challenge": "/Lotus/Types/Challenges/StarChart/EarthToMars/EMBoltorOnly",
   "reward": "/Lotus/StoreItems/Types/Game/Projections/T1VoidProjectionNyxValkyrRailjackABronze"
  },
  {
-  "id": 7000406,
+  "id": 7000446,
   "name": "Mars Junction: Complete Quest: Once Awake",
   "planet": "Mars",
   "challenge": "/Lotus/Types/Challenges/StarChart/EarthToMars/EMCompleteQuest",
@@ -44,21 +44,21 @@
   "quest": "Once Awake"
  },
  {
-  "id": 7000407,
+  "id": 7000447,
   "name": "Mars Junction: Purchase an MK1 Weapon from the Market",
   "planet": "Mars",
   "challenge": "/Lotus/Types/Challenges/StarChart/EarthToMars/EMPurchaseWeapon",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/Warframe/AvatarAbilityEfficiencyMod"
  },
  {
-  "id": 7000408,
+  "id": 7000448,
   "name": "Mars Junction: Visit the Side Quest section of the Codex in the Orbiter",
   "planet": "Mars",
   "challenge": "/Lotus/Types/Challenges/StarChart/EarthToMars/EMVisitSideQuest",
   "reward": "/Lotus/StoreItems/Types/Restoratives/Consumable/Scanner"
  },
  {
-  "id": 7000409,
+  "id": 7000449,
   "name": "Venus Junction: Complete Quest: The Teacher",
   "planet": "Venus",
   "challenge": "/Lotus/Types/Challenges/StarChart/EarthToVenus/EVCompleteQuest",
@@ -66,28 +66,28 @@
   "quest": "The Teacher"
  },
  {
-  "id": 7000410,
+  "id": 7000450,
   "name": "Venus Junction: Equip the Dreamer's Bond Mod",
   "planet": "Venus",
   "challenge": "/Lotus/Types/Challenges/StarChart/EarthToVenus/EVEquipDreamersBondMod",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/Pistol/WeaponFreezeDamageMod"
  },
  {
-  "id": 7000411,
+  "id": 7000451,
   "name": "Venus Junction: Start building a Taxon Sentinel in the Foundry",
   "planet": "Venus",
   "challenge": "/Lotus/Types/Challenges/StarChart/EarthToVenus/EVStartCraftingTaxon",
   "reward": "/Lotus/StoreItems/Types/Items/MiscItems/OrokinReactor"
  },
  {
-  "id": 7000412,
+  "id": 7000452,
   "name": "Venus Junction: Upgrade Dreamer's Bond Mod",
   "planet": "Venus",
   "challenge": "/Lotus/Types/Challenges/StarChart/EarthToVenus/EVUpgradeDreamersBondMod",
   "reward": "/Lotus/StoreItems/Types/Recipes/SentinelRecipes/TnSentinelCrossBlueprint"
  },
  {
-  "id": 7000413,
+  "id": 7000453,
   "name": "Sedna Junction: Complete Quest: The Rising Tide",
   "planet": "Sedna",
   "challenge": "/Lotus/Types/Challenges/StarChart/ErisToSedna/ESCompleteQuest",
@@ -95,7 +95,7 @@
   "quest": "Rising Tide"
  },
  {
-  "id": 7000414,
+  "id": 7000454,
   "name": "Sedna Junction: Complete the Railjack mission Sover Strait (Earth Proxima)",
   "planet": "Sedna",
   "challenge": "/Lotus/Types/Challenges/StarChart/ErisToSedna/ESCompleteRailjackMission",
@@ -103,14 +103,14 @@
   "quest": "Rising Tide"
  },
  {
-  "id": 7000415,
+  "id": 7000455,
   "name": "Sedna Junction: Defeat 5 Vomvalysts on the Plains of Eidolon (Earth)",
   "planet": "Sedna",
   "challenge": "/Lotus/Types/Challenges/StarChart/ErisToSedna/ESGetKills",
   "reward": "/Lotus/StoreItems/Types/Gameplay/Eidolon/Resources/QuillsDogTag"
  },
  {
-  "id": 7000416,
+  "id": 7000456,
   "name": "Sedna Junction: Defeat the Ambulas at Hades (Pluto)",
   "planet": "Sedna",
   "challenge": "/Lotus/Types/Challenges/StarChart/ErisToSedna/ESKillBossAmbulas",
@@ -118,42 +118,42 @@
   "node": "Pluto: Hades"
  },
  {
-  "id": 7000417,
+  "id": 7000457,
   "name": "Europa Junction: Complete a Nightmare Mission",
   "planet": "Europa",
   "challenge": "/Lotus/Types/Challenges/StarChart/JupiterToEuropa/JECompleteNightmare",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/Sentinel/SentinelLootRadarEnemyRadarMod"
  },
  {
-  "id": 7000418,
+  "id": 7000458,
   "name": "Europa Junction: Learn how to perform Synthesis from Cephalon Simaris",
   "planet": "Europa",
   "challenge": "/Lotus/Types/Challenges/StarChart/JupiterToEuropa/JELearnSynthesis",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/Aura/PlayerHealthAuraMod"
  },
  {
-  "id": 7000419,
+  "id": 7000459,
   "name": "Europa Junction: Start building 1 Forma in the Foundry",
   "planet": "Europa",
   "challenge": "/Lotus/Types/Challenges/StarChart/JupiterToEuropa/JEStartCraftingForma",
   "reward": "/Lotus/StoreItems/Types/PickUps/Credits/10000Credits"
  },
  {
-  "id": 7000420,
+  "id": 7000460,
   "name": "Europa Junction: Visit a Dojo",
   "planet": "Europa",
   "challenge": "/Lotus/Types/Challenges/StarChart/JupiterToEuropa/JEVisitDojo",
   "reward": "/Lotus/StoreItems/Types/StoreItems/CreditBundles/15000Credits"
  },
  {
-  "id": 7000421,
+  "id": 7000461,
   "name": "Saturn Junction: Fully scan a single enemy type to add it to the Codex",
   "planet": "Saturn",
   "challenge": "/Lotus/Types/Challenges/StarChart/JupiterToSaturn/JSCodexScan",
   "reward": "/Lotus/StoreItems/Types/Items/MiscItems/NeuralSensor"
  },
  {
-  "id": 7000422,
+  "id": 7000462,
   "name": "Saturn Junction: Complete Quest: The Archwing",
   "planet": "Saturn",
   "challenge": "/Lotus/Types/Challenges/StarChart/JupiterToSaturn/JSCompleteQuest",
@@ -161,84 +161,84 @@
   "quest": "The Archwing"
  },
  {
-  "id": 7000423,
+  "id": 7000463,
   "name": "Saturn Junction: Dissolve 5 Mods",
   "planet": "Saturn",
   "challenge": "/Lotus/Types/Challenges/StarChart/JupiterToSaturn/JSDissolveFiveMods",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/CircuitSilverNormalFusionBundle"
  },
  {
-  "id": 7000424,
+  "id": 7000464,
   "name": "Saturn Junction: Equip a Codex Scanner to your Gear Wheel",
   "planet": "Saturn",
   "challenge": "/Lotus/Types/Challenges/StarChart/JupiterToSaturn/JSEquipCodexScanner",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/Archwing/Melee/ArchwingMeleeDamageMod"
  },
  {
-  "id": 7000425,
+  "id": 7000465,
   "name": "Ceres Junction: Complete Maroo's Weekly Ayatan Treasure Hunt",
   "planet": "Ceres",
   "challenge": "/Lotus/Types/Challenges/StarChart/MarsToCeres/MCCompleteTreasureHunt",
   "reward": "/Lotus/StoreItems/Types/Items/FusionTreasures/OroFusexOrnamentB"
  },
  {
-  "id": 7000426,
+  "id": 7000466,
   "name": "Ceres Junction: Fill an Ayatan Sculpture with Ayatan Stars",
   "planet": "Ceres",
   "challenge": "/Lotus/Types/Challenges/StarChart/MarsToCeres/MCFillTreasure",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/Melee/WeaponToxinDamageMod"
  },
  {
-  "id": 7000427,
+  "id": 7000467,
   "name": "Ceres Junction: Pledge to a Syndicate",
   "planet": "Ceres",
   "challenge": "/Lotus/Types/Challenges/StarChart/MarsToCeres/MCPledgeSyndicate",
   "reward": "/Lotus/StoreItems/Types/Items/SyndicateDogTags/UniversalSyndicateDogTag"
  },
  {
-  "id": 7000428,
+  "id": 7000468,
   "name": "Ceres Junction: Trade an Ayatan Sculpture in with Maroo for Endo",
   "planet": "Ceres",
   "challenge": "/Lotus/Types/Challenges/StarChart/MarsToCeres/MCTradeTreasure",
   "reward": "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/DualSwordCmbOneMeleeTree"
  },
  {
-  "id": 7000429,
+  "id": 7000469,
   "name": "Ceres Junction: Refine a Void Relic at the console in the Orbiter",
   "planet": "Ceres",
   "challenge": "/Lotus/Types/Challenges/StarChart/MarsToCeres/MCVoidProjectionUpgrade",
   "reward": "/Lotus/StoreItems/Types/Items/MiscItems/Salvage"
  },
  {
-  "id": 7000430,
+  "id": 7000470,
   "name": "Phobos Junction: Kill 10 enemies with Headshots",
   "planet": "Phobos",
   "challenge": "/Lotus/Types/Challenges/StarChart/MarsToPhobos/MPHeadshotKills",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/Warframe/AvatarPowerMaxMod"
  },
  {
-  "id": 7000431,
+  "id": 7000471,
   "name": "Phobos Junction: Talk to Maroo in Maroo's Bazaar Relay on Mars",
   "planet": "Phobos",
   "challenge": "/Lotus/Types/Challenges/StarChart/MarsToPhobos/MPVisitMaroo",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/Warframe/AvatarAbilityStrengthMod"
  },
  {
-  "id": 7000432,
+  "id": 7000472,
   "name": "Phobos Junction: Open 3 Lith Void Relics",
   "planet": "Phobos",
   "challenge": "/Lotus/Types/Challenges/StarChart/MarsToPhobos/MPVoidTears",
   "reward": "/Lotus/StoreItems/Types/StoreItems/Consumables/CipherBlueprint"
  },
  {
-  "id": 7000433,
+  "id": 7000473,
   "name": "Pluto Junction: Play the same Invasion mission 3 times in support of a single Faction",
   "planet": "Pluto",
   "challenge": "/Lotus/Types/Challenges/StarChart/NeptuneToPluto/NPCompleteFactionInvasionMission",
   "reward": "/Lotus/StoreItems/Types/Items/Research/EnergyComponent"
  },
  {
-  "id": 7000434,
+  "id": 7000474,
   "name": "Pluto Junction: Complete Quest: The Second Dream",
   "planet": "Pluto",
   "challenge": "/Lotus/Types/Challenges/StarChart/NeptuneToPluto/NPCompleteQuest",
@@ -246,14 +246,14 @@
   "quest": "The Second Dream"
  },
  {
-  "id": 7000435,
+  "id": 7000475,
   "name": "Pluto Junction: Equip the Archwing Launcher in the Gear Wheel",
   "planet": "Pluto",
   "challenge": "/Lotus/Types/Challenges/StarChart/NeptuneToPluto/NPEquipArchwingLauncher",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/JunctionRewardNPFusionBundleB"
  },
  {
-  "id": 7000436,
+  "id": 7000476,
   "name": "Pluto Junction: Defeat the Hyena Pack at Psamathe (Neptune)",
   "planet": "Pluto",
   "challenge": "/Lotus/Types/Challenges/StarChart/NeptuneToPluto/NPKillBossHyena",
@@ -261,7 +261,7 @@
   "node": "Neptune: Psamathe"
  },
  {
-  "id": 7000437,
+  "id": 7000477,
   "name": "Eris Junction: Complete 6 waves of Defense at Stöfler (Lua) in a single mission",
   "planet": "Eris",
   "challenge": "/Lotus/Types/Challenges/StarChart/PlutoToEris/PEDefenseWaves",
@@ -269,14 +269,14 @@
   "node": "Lua: Stöfler"
  },
  {
-  "id": 7000438,
+  "id": 7000478,
   "name": "Eris Junction: Equip a Focus Lens",
   "planet": "Eris",
   "challenge": "/Lotus/Types/Challenges/StarChart/PlutoToEris/PEEquipFocusLens",
   "reward": "/Lotus/StoreItems/Types/Items/UnlockArbitrationKeyItem"
  },
  {
-  "id": 7000439,
+  "id": 7000479,
   "name": "Eris Junction: Find a locked Orokin Vault at Phlegyas (Deimos)",
   "planet": "Eris",
   "challenge": "/Lotus/Types/Challenges/StarChart/PlutoToEris/PEFindOrokinVault",
@@ -284,7 +284,7 @@
   "node": "Deimos: Phlegyas"
  },
  {
-  "id": 7000440,
+  "id": 7000480,
   "name": "Eris Junction: Complete Quest: The War Within",
   "planet": "Eris",
   "challenge": "/Lotus/Types/Challenges/StarChart/PlutoToEris/PETheWarWithin",
@@ -292,14 +292,14 @@
   "quest": "The War Within"
  },
  {
-  "id": 7000441,
+  "id": 7000481,
   "name": "Uranus Junction: Kill 10 enemies with Heavy Melee attacks",
   "planet": "Uranus",
   "challenge": "/Lotus/Types/Challenges/StarChart/SaturnToUranus/SUHeavyMeleeKills",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/Melee/DualStat/FocusEnergyMod"
  },
  {
-  "id": 7000442,
+  "id": 7000482,
   "name": "Uranus Junction: Defeat Sargas Ruk at Tethys (Saturn)",
   "planet": "Uranus",
   "challenge": "/Lotus/Types/Challenges/StarChart/SaturnToUranus/SUKillBossSargasRuk",
@@ -307,7 +307,7 @@
   "node": "Saturn: Tethys"
  },
  {
-  "id": 7000443,
+  "id": 7000483,
   "name": "Uranus Junction: Complete 20 minutes of Survival at Titan (Saturn) in one mission",
   "planet": "Uranus",
   "challenge": "/Lotus/Types/Challenges/StarChart/SaturnToUranus/SUTitanSurvival",
@@ -315,14 +315,14 @@
   "node": "Saturn: Titan"
  },
  {
-  "id": 7000444,
+  "id": 7000484,
   "name": "Uranus Junction: Transmute a Mod",
   "planet": "Uranus",
   "challenge": "/Lotus/Types/Challenges/StarChart/SaturnToUranus/SUTransmuteMod",
   "reward": "/Lotus/StoreItems/Types/StoreItems/CreditBundles/20000Credits"
  },
  {
-  "id": 7000445,
+  "id": 7000485,
   "name": "Neptune Junction: Complete a Rescue Mission at Caliban (Uranus)",
   "planet": "Neptune",
   "challenge": "/Lotus/Types/Challenges/StarChart/UranusToNeptune/UNCompleteCaliban",
@@ -330,7 +330,7 @@
   "node": "Uranus: Caliban"
  },
  {
-  "id": 7000446,
+  "id": 7000486,
   "name": "Neptune Junction: Complete Quest: Natah",
   "planet": "Neptune",
   "challenge": "/Lotus/Types/Challenges/StarChart/UranusToNeptune/UNCompleteQuest",
@@ -338,7 +338,7 @@
   "quest": "Natah"
  },
  {
-  "id": 7000447,
+  "id": 7000487,
   "name": "Neptune Junction: Defeat Tyl Regor at Titania (Uranus)",
   "planet": "Neptune",
   "challenge": "/Lotus/Types/Challenges/StarChart/UranusToNeptune/UNKillBossTylRegor",
@@ -346,14 +346,14 @@
   "node": "Uranus: Titania"
  },
  {
-  "id": 7000448,
+  "id": 7000488,
   "name": "Neptune Junction: Complete a mission on Uranus with only your Melee Weapon equipped",
   "planet": "Neptune",
   "challenge": "/Lotus/Types/Challenges/StarChart/UranusToNeptune/UNMeleeOnly",
   "reward": "/Lotus/StoreItems/Types/Items/MiscItems/Tellurium"
  },
  {
-  "id": 7000449,
+  "id": 7000489,
   "name": "Mercury Junction: Complete Quest: Vox Solaris",
   "planet": "Mercury",
   "challenge": "/Lotus/Types/Challenges/StarChart/VenusToMercury/VMCompleteQuestVox",
@@ -361,7 +361,7 @@
   "quest": "Vox Solaris"
  },
  {
-  "id": 7000450,
+  "id": 7000490,
   "name": "Mercury Junction: Defeat Jackal at Fossa (Venus)",
   "planet": "Mercury",
   "challenge": "/Lotus/Types/Challenges/StarChart/VenusToMercury/VMKillBossJackal",
@@ -369,14 +369,14 @@
   "node": "Venus: Fossa"
  },
  {
-  "id": 7000451,
+  "id": 7000491,
   "name": "Mercury Junction: Purchase a Rhino Blueprint from the Market for Credits",
   "planet": "Mercury",
   "challenge": "/Lotus/Types/Challenges/StarChart/VenusToMercury/VMPurchaseRhinoBlueprint",
   "reward": "/Lotus/StoreItems/Upgrades/Mods/Warframe/AvatarShieldRechargeRateMod"
  },
  {
-  "id": 7000452,
+  "id": 7000492,
   "name": "Mercury Junction: Start building a Rhino Component in the Foundry",
   "planet": "Mercury",
   "challenge": "/Lotus/Types/Challenges/StarChart/VenusToMercury/VMStartCraftingRhino",

@@ -49,6 +49,21 @@ def set_all_entrance_rules(world: OpenWFWorld) -> None:
             entrance = world.get_entrance(entrance_name("Menu", planet.name))
             rule = planet_unlock_rule(world, planet)
             world.set_rule(entrance, rule)
+    set_proxima_entrance_rules(world)
+
+
+def set_proxima_entrance_rules(world: OpenWFWorld) -> None:
+    for area in game_data.AREAS.values():
+        if area.planet is None and not area.needs_railjack:
+            continue
+        needed: list[Rule] = []
+        if area.planet is not None:
+            needed.append(CanReachRegion(area.planet))
+        # With quest rewards off, Rising Tide hands out the Railjack as usual and the node rules require that quest.
+        if area.needs_railjack and world.options.quest_rewards:
+            needed.append(Has(game_data.RAILJACK_ITEM))
+        for origin in area.sources or ("Menu",):
+            world.set_rule(world.get_entrance(entrance_name(origin, area.name)), And(*needed))
 
 
 def quest_items(world: OpenWFWorld, quest_names: tuple[str, ...] | list[str]) -> list[str]:
@@ -70,7 +85,8 @@ def quest_items(world: OpenWFWorld, quest_names: tuple[str, ...] | list[str]) ->
             if foundry in world.random_tutorial_segments and name not in game_data.TUTORIAL_QUESTS
             else ()
         )
-        for item in (*access, *quest.requires_segments, *built):
+        segments = [s for s in quest.requires_segments if s not in world.fixed_segments]
+        for item in (*access, *segments, *built):
             if item not in needed:
                 needed.append(item)
     return needed
@@ -100,7 +116,7 @@ def quest_access_rule(world: OpenWFWorld, quest_names: tuple[str, ...] | list[st
 
 def set_all_location_rules(world: OpenWFWorld) -> None:
     # Node locations need their region plus, for quest-gated nodes, the access items of those quests.
-    for node in game_data.NODES:
+    for node in game_data.enabled_nodes(world.options.railjack_checks):
         if node.quest_reqs:
             world.set_rule(world.get_location(node.name), quest_access_rule(world, node.quest_reqs))
 

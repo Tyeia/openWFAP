@@ -51,6 +51,9 @@ class Area(NamedTuple):
     name: str
     system: str
     entries: tuple[tuple[str, str], ...]  # (planet, node key on that planet) pairs; completing the node opens the area
+    sources: tuple[str, ...] = ()  # Proxima only: the Proxima regions that lead here
+    planet: str | None = None  # Proxima only: the planet that has to be open as well
+    needs_railjack: bool = False  # Proxima only: the player needs their own Railjack
 
 
 class Gear(NamedTuple):
@@ -132,11 +135,14 @@ _quest_name_by_key = {q["key"]: q["name"] for q in _quests_raw}
 
 AREAS: dict[str, Area] = {
     a["name"]: Area(
-        a["name"], 
-        a["system"], 
-        tuple((e["planet"], e["node"]) for e in a["entries"])
-        ) 
-        for a in _areas_raw
+        a["name"],
+        a["system"],
+        tuple((e["planet"], e["node"]) for e in a["entries"]),
+        tuple(a.get("sources", ())),
+        a.get("planet"),
+        a.get("needs_railjack", False),
+    )
+    for a in _areas_raw
 }
 
 NODES: list[Node] = [
@@ -153,6 +159,9 @@ NODES: list[Node] = [
     for n in _nodes_raw
 ]
 
+# The quest reward item that Proxima missions need when quest rewards are randomized.
+RAILJACK_ITEM = "Railjack"
+
 ARCHIMEDEAS: list[Archimedea] = [
     Archimedea(
         a["name"],
@@ -164,6 +173,11 @@ ARCHIMEDEAS: list[Archimedea] = [
     )
     for a in _load("archimedeas.json")
 ]
+
+def enabled_nodes(railjack: object) -> list[Node]:
+    """The node locations of a world: all of them, or all but the Railjack missions."""
+    return [node for node in NODES if railjack or node.mission_type != "MT_RAILJACK"]
+
 
 REGION_NAMES: list[str] = [*PLANETS, *AREAS]
 NODES_BY_REGION: dict[str, list[Node]] = {name: [] for name in REGION_NAMES}

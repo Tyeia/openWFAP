@@ -25,6 +25,7 @@ SLOT_OPTION_NAMES = (
     "tutorial_checks",
     "archimedea_checks",
     "skip_tutorial",
+    "railjack_checks",
     "quest_rewards",
     "quest_unlocks",
     "junction_challenges",
@@ -102,7 +103,7 @@ class OpenWFWorld(World):
         # Every quest that logic needs completed, with its prerequisites: the goal, quest-gated nodes, and the quests
         # whose rewards or unlocks are locations. Their access items must be in the pool.
         needed = [*self.goal_quest_chain]
-        for node in game_data.NODES:
+        for node in game_data.enabled_nodes(self.options.railjack_checks):
             needed += node.quest_reqs
         if self.options.archimedea_checks:
             for entry in game_data.ARCHIMEDEAS:
