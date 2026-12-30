@@ -20,6 +20,14 @@
   "entries": []
  },
  {
+  "name": "Earth Proxima",
+  "system": "Earth Proxima",
+  "entries": [],
+  "sources": [],
+  "planet": "Earth",
+  "needs_railjack": true
+ },
+ {
   "name": "Höllvania",
   "system": "Höllvania",
   "entries": []
@@ -40,9 +48,64 @@
   ]
  },
  {
+  "name": "Neptune Proxima",
+  "system": "Neptune Proxima",
+  "entries": [],
+  "sources": [
+   "Saturn Proxima"
+  ],
+  "planet": "Neptune",
+  "needs_railjack": true
+ },
+ {
+  "name": "Pluto Proxima",
+  "system": "Pluto Proxima",
+  "entries": [],
+  "sources": [
+   "Neptune Proxima"
+  ],
+  "planet": "Pluto",
+  "needs_railjack": true
+ },
+ {
   "name": "Sanctuary",
   "system": "Sanctuary",
   "entries": []
+ },
+ {
+  "name": "Saturn Proxima",
+  "system": "Saturn Proxima",
+  "entries": [],
+  "sources": [
+   "Earth Proxima",
+   "Venus Proxima"
+  ],
+  "planet": "Saturn",
+  "needs_railjack": true
+ },
+ {
+  "name": "Uranus Proxima",
+  "system": "Uranus Proxima",
+  "entries": [],
+  "sources": [],
+  "planet": "Uranus"
+ },
+ {
+  "name": "Veil Proxima",
+  "system": "Veil Proxima",
+  "entries": [],
+  "sources": [
+   "Pluto Proxima"
+  ],
+  "needs_railjack": true
+ },
+ {
+  "name": "Venus Proxima",
+  "system": "Venus Proxima",
+  "entries": [],
+  "sources": [],
+  "planet": "Venus",
+  "needs_railjack": true
  },
  {
   "name": "Void (Aten)",

@@ -643,7 +643,7 @@
  ],
  "unlocks": [
   {
-   "id": 7000375,
+   "id": 7000415,
    "name": "Quest Unlock: A Man of Few Words",
    "target": "/Lotus/Types/Keys/GetClemQuest/GetClemQuestKeyChain",
    "sources": [],
@@ -683,42 +683,42 @@
    }
   },
   {
-   "id": 7000376,
+   "id": 7000416,
    "name": "Quest Unlock: Chains of Harrow",
    "target": "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000377,
+   "id": 7000417,
    "name": "Quest Unlock: Chimera Prologue",
    "target": "/Lotus/Types/Keys/ChimeraQuest/ChimeraKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000378,
+   "id": 7000418,
    "name": "Quest Unlock: Erra",
    "target": "/Lotus/Types/Keys/NewWarIntroQuest/NewWarIntroKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000379,
+   "id": 7000419,
    "name": "Quest Unlock: Heart of Deimos",
    "target": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000380,
+   "id": 7000420,
    "name": "Quest Unlock: Hidden Messages",
    "target": "/Lotus/Types/Keys/MirageQuest/MirageQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000381,
+   "id": 7000421,
    "name": "Quest Unlock: Howl of the Kubrow",
    "target": "/Lotus/Types/Keys/KubrowQuest/KubrowQuestKeyChain",
    "sources": [],
@@ -747,35 +747,35 @@
    }
   },
   {
-   "id": 7000382,
+   "id": 7000422,
    "name": "Quest Unlock: Mask of the Revenant",
    "target": "/Lotus/Types/Keys/RevenantQuest/RevenantQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000383,
+   "id": 7000423,
    "name": "Quest Unlock: Natah",
    "target": "/Lotus/Types/Keys/SentientQuest/SentientQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000384,
+   "id": 7000424,
    "name": "Quest Unlock: Octavia's Anthem",
    "target": "/Lotus/Types/Keys/BardQuest/BardQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000385,
+   "id": 7000425,
    "name": "Quest Unlock: Once Awake",
    "target": "/Lotus/Types/Keys/InfestedIntroQuest/InfestedIntroQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000386,
+   "id": 7000426,
    "name": "Quest Unlock: Patient Zero",
    "target": "/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladVQuestKeyChain",
    "sources": [],
@@ -793,49 +793,49 @@
    }
   },
   {
-   "id": 7000387,
+   "id": 7000427,
    "name": "Quest Unlock: Sands of Inaros",
    "target": "/Lotus/Types/Keys/MummyQuest/MummyQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000388,
+   "id": 7000428,
    "name": "Quest Unlock: Saya's Vigil",
    "target": "/Lotus/Types/Keys/GlassQuest/GlassQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000389,
+   "id": 7000429,
    "name": "Quest Unlock: Stolen Dreams",
    "target": "/Lotus/Types/Keys/SpyQuestKeyChain/SpyQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000390,
+   "id": 7000430,
    "name": "Quest Unlock: The Archwing",
    "target": "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000391,
+   "id": 7000431,
    "name": "Quest Unlock: The Deadlock Protocol",
    "target": "/Lotus/Types/Keys/ProteaQuest/ProteaQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000392,
+   "id": 7000432,
    "name": "Quest Unlock: The Duviri Paradox",
    "target": "/Lotus/Types/Keys/DuviriQuest/DuviriQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000393,
+   "id": 7000433,
    "name": "Quest Unlock: The Glast Gambit",
    "target": "/Lotus/Types/Keys/IndexQuest/IndexQuestKeyChain",
    "sources": [],
@@ -855,14 +855,14 @@
    }
   },
   {
-   "id": 7000394,
+   "id": 7000434,
    "name": "Quest Unlock: The Jordas Precept",
    "target": "/Lotus/Types/Keys/GolemQuest/GolemQuestKeyChainItem",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000395,
+   "id": 7000435,
    "name": "Quest Unlock: The Limbo Theorem",
    "target": "/Lotus/Types/Keys/LimboQuest/LimboQuestKeyChain",
    "sources": [],
@@ -880,7 +880,7 @@
    }
   },
   {
-   "id": 7000396,
+   "id": 7000436,
    "name": "Quest Unlock: The New Strange",
    "target": "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain",
    "sources": [],
@@ -920,14 +920,14 @@
    }
   },
   {
-   "id": 7000397,
+   "id": 7000437,
    "name": "Quest Unlock: The Second Dream",
    "target": "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain",
    "sources": [],
    "triggers": {}
   },
   {
-   "id": 7000398,
+   "id": 7000438,
    "name": "Quest Unlock: The Silver Grove",
    "target": "/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain",
    "sources": [],
@@ -945,7 +945,7 @@
    }
   },
   {
-   "id": 7000399,
+   "id": 7000439,
    "name": "Quest Unlock: The War Within",
    "target": "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain",
    "sources": [],
@@ -974,7 +974,7 @@
    }
   },
   {
-   "id": 7000400,
+   "id": 7000440,
    "name": "Quest Unlock: Vox Solaris",
    "target": "/Lotus/Types/Keys/SolarisQuest/SolarisQuestKeyChain",
    "sources": [],

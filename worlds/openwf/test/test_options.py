@@ -149,7 +149,7 @@ class TestQuestNeedingASegment(bases.OpenWFTestBase):
     options = {"goal_quest": sorted(game_data.QUESTS).index("Apostasy Prologue"), "orbiter_segments": False}
 
     def test_segment_is_required_for_the_goal(self) -> None:
-        self.assertEqual(game_data.QUESTS["Apostasy Prologue"].requires_segments, ("Personal Quarters Segment",))
+        self.assertEqual(game_data.QUESTS["Apostasy Prologue"].requires_segments, ("Personal Quarters Segment", "Comms Segment"))
         names = {item.name for item in self.multiworld.itempool}
         self.assertIn("Personal Quarters Segment", names)
         state = CollectionState(self.multiworld)

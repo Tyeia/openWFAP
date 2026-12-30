@@ -87,6 +87,15 @@ class ArchimedeaChecks(DefaultOnToggle):
     display_name = "Archimedea Checks"
 
 
+class RailjackChecks(DefaultOnToggle):
+    """
+    Clearing a Railjack mission (the Proxima nodes) is a location. Earth to Veil Proxima need Rising Tide and, with
+    Quest Rewards on, the Railjack item. Uranus Proxima needs Jade Shadows: Constellations.
+    """
+
+    display_name = "Railjack Checks"
+
+
 class EarlyModSegment(Choice):
     """
     Try to place the Mod Segment, which lets you install mods, in an early sphere.
@@ -374,6 +383,7 @@ class OpenWFOptions(PerGameCommonOptions):
     starting_primary: StartingPrimary
     starting_secondary: StartingSecondary
     starting_melee: StartingMelee
+    railjack_checks: RailjackChecks
     quest_rewards: QuestRewards
     quest_unlocks: QuestUnlocks
     warframe_share: WarframeShare
