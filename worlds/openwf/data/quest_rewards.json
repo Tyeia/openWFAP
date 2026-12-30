@@ -41,14 +41,6 @@
    "trigger": "completion"
   },
   {
-   "id": 7000240,
-   "name": "Heart of Deimos: Deimos Necralisk Scene",
-   "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
-   "item_type": "/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosHub",
-   "item": "Deimos Necralisk Scene",
-   "trigger": "stage:9"
-  },
-  {
    "id": 7000241,
    "name": "Heart of Deimos: Xaku Blueprint",
    "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
@@ -257,14 +249,6 @@
    "trigger": "stage:2"
   },
   {
-   "id": 7000267,
-   "name": "The Waverider: Waverider #1",
-   "quest": "/Lotus/Types/Keys/YareliQuest/YareliQuestKeyChain",
-   "item_type": "/Lotus/Types/Items/ShipDecos/YareliQuestComic",
-   "item": "Waverider #1",
-   "trigger": "completion"
-  },
-  {
    "id": 7000268,
    "name": "Vor's Prize: Arsenal Segment",
    "quest": "/Lotus/Types/Keys/VorsPrize/VorsPrizeQuestKeyChain",
@@ -305,23 +289,370 @@
    "trigger": "stage:7"
   },
   {
+   "id": 7000287,
+   "name": "Call of the Tempestarii: Rifle Riven Mod",
+   "quest": "/Lotus/Types/Keys/WraithQuest/WraithQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Randomized/RawRifleRandomMod",
+   "item": "Rifle Riven Mod",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000288,
+   "name": "Chains of Harrow: Melee Riven Mod",
+   "quest": "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Randomized/RawMeleeRandomMod",
+   "item": "Melee Riven Mod",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000289,
+   "name": "Heart of Deimos: Voidrig Blueprint",
+   "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechBlueprint",
+   "item": "Voidrig Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000290,
+   "name": "Heart of Deimos: Voidrig Casing Blueprint",
+   "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartChassisBlueprint",
+   "item": "Voidrig Casing Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000291,
+   "name": "Heart of Deimos: Voidrig Engine Blueprint",
+   "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartEngineBlueprint",
+   "item": "Voidrig Engine Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000292,
+   "name": "Heart of Deimos: Voidrig Capsule Blueprint",
+   "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartSystemsBlueprint",
+   "item": "Voidrig Capsule Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000293,
+   "name": "Heart of Deimos: Voidrig Weapon Pod Blueprint",
+   "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartWeaponPodBlueprint",
+   "item": "Voidrig Weapon Pod Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000294,
+   "name": "Heart of Deimos: Shotgun Riven Mod",
+   "quest": "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Randomized/RawShotgunRandomMod",
+   "item": "Shotgun Riven Mod",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000295,
+   "name": "Jade Shadows: Jade Blueprint",
+   "quest": "/Lotus/Types/Keys/JadeShadows/JadeShadowQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint",
+   "item": "Jade Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000296,
+   "name": "Jade Shadows: Constellations: Sirius & Orion Blueprint",
+   "quest": "/Lotus/Types/Keys/JadeShadowsPart2Constellations/JadeShadowsPart2QuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionBlueprint",
+   "item": "Sirius & Orion Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000297,
+   "name": "Octavia's Anthem: Pistol Riven Mod",
+   "quest": "/Lotus/Types/Keys/BardQuest/BardQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Randomized/RawPistolRandomMod",
+   "item": "Pistol Riven Mod",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000298,
+   "name": "Once Awake: Heat Sword Blueprint",
+   "quest": "/Lotus/Types/Keys/InfestedIntroQuest/InfestedIntroQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/Weapons/HeatSwordBlueprint",
+   "item": "Heat Sword Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000299,
+   "name": "Patient Zero: Mutalist Alad V Assassinate Blueprint",
+   "quest": "/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladVQuestKeyChain",
+   "item_type": "/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladKeyBlueprint",
+   "item": "Mutalist Alad V Assassinate Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000300,
+   "name": "Saya's Vigil: Gara Blueprint",
+   "quest": "/Lotus/Types/Keys/GlassQuest/GlassQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+   "item": "Gara Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000301,
+   "name": "Saya's Vigil: Shotgun Riven Mod",
+   "quest": "/Lotus/Types/Keys/GlassQuest/GlassQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Randomized/RawShotgunRandomMod",
+   "item": "Shotgun Riven Mod",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000302,
+   "name": "The Deadlock Protocol: Rifle Riven Mod",
+   "quest": "/Lotus/Types/Keys/ProteaQuest/ProteaQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Randomized/RawRifleRandomMod",
+   "item": "Rifle Riven Mod",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000303,
+   "name": "The Duviri Paradox: Sun & Moon Blueprint",
+   "quest": "/Lotus/Types/Keys/DuviriQuest/DuviriQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/Weapons/DuviriDualSwordsBlueprint",
+   "item": "Sun & Moon Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000304,
+   "name": "The Duviri Paradox: Mountain's Edge",
+   "quest": "/Lotus/Types/Keys/DuviriQuest/DuviriQuestKeyChain",
+   "item_type": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/DualKatanaCmbOneMeleeTree",
+   "item": "Mountain's Edge",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000305,
+   "name": "The Hex: Cyte-09 Blueprint",
+   "quest": "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint",
+   "item": "Cyte-09 Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000306,
+   "name": "The Hex: Magnetic Might",
+   "quest": "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
+   "item": "Magnetic Might",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000335,
+   "name": "The Hex: Forma",
+   "quest": "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain",
+   "item_type": "/Lotus/Types/Items/MiscItems/Forma",
+   "item": "Forma",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000307,
+   "name": "The New War: Sirocco",
+   "quest": "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain",
+   "item_type": "/Lotus/Weapons/Operator/Pistols/DrifterPistol/DrifterPistolPlayerWeapon",
+   "item": "Sirocco",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000308,
+   "name": "The New War: Nataruk",
+   "quest": "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain",
+   "item_type": "/Lotus/Weapons/Tenno/Bows/Omicrus/OmicrusPlayerWep",
+   "item": "Nataruk",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000309,
+   "name": "The New War: Rumblejack",
+   "quest": "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain",
+   "item_type": "/Lotus/Weapons/Operator/Melee/DrifterTazer/DrifterTazerPlayerWep",
+   "item": "Rumblejack",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000310,
+   "name": "The Old Peace: Uriel Blueprint",
+   "quest": "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/UrielBlueprint",
+   "item": "Uriel Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000311,
+   "name": "The Silver Grove: Titania Blueprint",
+   "quest": "/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+   "item": "Titania Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000312,
+   "name": "The Teacher: Pressure Point",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageMod",
+   "item": "Pressure Point",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000313,
+   "name": "The Teacher: Fury",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+   "item": "Fury",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000314,
+   "name": "The Teacher: Serration",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Rifle/WeaponDamageAmountMod",
+   "item": "Serration",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000315,
+   "name": "The Teacher: Hornet Strike",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod",
+   "item": "Hornet Strike",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000316,
+   "name": "The Teacher: Heated Charge",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Pistol/WeaponFireDamageMod",
+   "item": "Heated Charge",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000317,
+   "name": "The Teacher: Continuity",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Warframe/AvatarAbilityDurationMod",
+   "item": "Continuity",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000318,
+   "name": "The Teacher: Equilibrium",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Warframe/AvatarPickupBonusMod",
+   "item": "Equilibrium",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000319,
+   "name": "The Teacher: Redirection",
+   "quest": "/Lotus/Types/Keys/ModQuest/ModQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Warframe/AvatarShieldMaxMod",
+   "item": "Redirection",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000320,
+   "name": "The War Within: Personal Quarters Segment Blueprint",
+   "quest": "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain",
+   "item_type": "/Lotus/Types/Items/ShipFeatureItems/PersonalQuartersFeatureBlueprint",
+   "item": "Personal Quarters Segment Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000321,
+   "name": "The War Within: Broken Scepter",
+   "quest": "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain",
+   "item_type": "/Lotus/Weapons/Grineer/Melee/GrnQueenSceptre/GrnQueenSceptreWeapon",
+   "item": "Broken Scepter",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000322,
+   "name": "The War Within: Orvius Blueprint",
+   "quest": "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/Weapons/TeshinGlaiveBlueprint",
+   "item": "Orvius Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000323,
+   "name": "The War Within: Rifle Riven Mod",
+   "quest": "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Randomized/RawRifleRandomMod",
+   "item": "Rifle Riven Mod",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000324,
+   "name": "The Waverider: Yareli Blueprint",
+   "quest": "/Lotus/Types/Keys/YareliQuest/YareliQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+   "item": "Yareli Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000325,
+   "name": "The Waverider: Pistol Riven Mod",
+   "quest": "/Lotus/Types/Keys/YareliQuest/YareliQuestKeyChain",
+   "item_type": "/Lotus/Upgrades/Mods/Randomized/RawPistolRandomMod",
+   "item": "Pistol Riven Mod",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000326,
+   "name": "Veilbreaker: Helminth Archon Shard Segment Blueprint",
+   "quest": "/Lotus/Types/Keys/KahlQuest/KahlQuestKeyChain",
+   "item_type": "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardBlueprint",
+   "item": "Helminth Archon Shard Segment Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000327,
+   "name": "Vox Solaris: Garuda Blueprint",
+   "quest": "/Lotus/Types/Keys/SolarisQuest/SolarisQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+   "item": "Garuda Blueprint",
+   "trigger": "completion"
+  },
+  {
+   "id": 7000328,
+   "name": "Whispers in the Walls: Qorvex Blueprint",
+   "quest": "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain",
+   "item_type": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint",
+   "item": "Qorvex Blueprint",
+   "trigger": "completion"
+  },
+  {
    "id": 7000273,
    "name": "The Second Dream: Broken War",
    "quest": "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain",
    "item_type": "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoSmallSword",
    "item": "Broken War",
    "trigger": "completion"
-  },
-  {
-   "id": 7000274,
-   "name": "The Second Dream: Scar Sigil",
-   "quest": "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain",
-   "item_type": "/Lotus/Upgrades/Skins/Sigils/ScarSigil",
-   "item": "Scar Sigil",
-   "trigger": "completion"
   }
  ],
  "unlocks": [
+  {
+   "id": 7000329,
+   "name": "Quest Unlock: Angels of the Zariman",
+   "target": "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain": "completion"
+   }
+  },
   {
    "id": 7000275,
    "name": "Quest Unlock: Apostasy Prologue",
@@ -331,6 +662,28 @@
    ],
    "triggers": {
     "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000330,
+   "name": "Quest Unlock: Call of the Tempestarii",
+   "target": "/Lotus/Types/Keys/WraithQuest/WraithQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000331,
+   "name": "Quest Unlock: Jade Shadows",
+   "target": "/Lotus/Types/Keys/JadeShadows/JadeShadowQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain": "completion"
    }
   },
   {
@@ -391,6 +744,17 @@
    }
   },
   {
+   "id": 7000332,
+   "name": "Quest Unlock: The Old Peace",
+   "target": "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/1999PrologueQuest/1999PrologueQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/1999PrologueQuest/1999PrologueQuestKeyChain": "completion"
+   }
+  },
+  {
    "id": 7000281,
    "name": "Quest Unlock: The Sacrifice",
    "target": "/Lotus/Types/Keys/SacrificeQuest/SacrificeQuestKeyChain",
@@ -410,6 +774,28 @@
    ],
    "triggers": {
     "/Lotus/Types/Keys/VorsPrize/VorsPrizeQuestKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000333,
+   "name": "Quest Unlock: The Waverider",
+   "target": "/Lotus/Types/Keys/YareliQuest/YareliQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/SolarisQuest/SolarisQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/SolarisQuest/SolarisQuestKeyChain": "completion"
+   }
+  },
+  {
+   "id": 7000334,
+   "name": "Quest Unlock: Veilbreaker",
+   "target": "/Lotus/Types/Keys/KahlQuest/KahlQuestKeyChain",
+   "sources": [
+    "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain"
+   ],
+   "triggers": {
+    "/Lotus/Types/Keys/NewWarQuest/NewWarQuestKeyChain": "completion"
    }
   },
   {

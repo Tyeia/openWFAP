@@ -73,6 +73,7 @@ class OrbiterSegments(DefaultOnToggle):
     """
     Add every Orbiter segment (Personal Quarters, Arsenal, the navigation segments, and so on) to the item pool.
     Segments that a quest needs are always in the pool, whatever this option is set to.
+    The segments that Vor's Prize and The Teacher give are only items with Skip Tutorial on.
     """
 
     display_name = "Orbiter Segments"
@@ -117,7 +118,7 @@ class QuestRewards(DefaultOnToggle):
     """
     Items that quests give (for example Broken War from The Second Dream, or a Warframe's blueprint) become locations.
     The vanilla reward is not given; the item is in the pool instead.
-    Vor's Prize and The Teacher are the exceptions: they are too scripted, so their items are given as usual and are not checks.
+    Vor's Prize and The Teacher are too scripted, so their items are given as usual, except the mods in The Teacher's closing message, which are checks.
     """
 
     display_name = "Quest Rewards"
@@ -269,6 +270,12 @@ class EndoBundleFiller(DefaultOnToggle):
     display_name = "Endo Bundle Filler"
 
 
+class FormaAndPotatoFiller(DefaultOnToggle):
+    """Include Forma, Orokin Reactors and Orokin Catalysts as filler."""
+
+    display_name = "Forma and Potato Filler"
+
+
 class SyndicateMedallionFiller(DefaultOnToggle):
     """Include syndicate medallion bundles (one per syndicate) as filler. Medallions give syndicate standing."""
 
@@ -276,7 +283,13 @@ class SyndicateMedallionFiller(DefaultOnToggle):
 
 
 class SkipTutorial(Toggle):
-    """Sets SpaceNinjaServer's skipTutorial: the opening tutorial is skipped."""
+    """
+    Sets SpaceNinjaServer's skipTutorial: the opening tutorial, Vor's Prize and The Teacher are skipped.
+    You start with the Arsenal. The other segments those quests give (Comms, Foundry, Mods and Mercury navigation) are
+    items if Orbiter Segments is on, and are yours from the start if it is off.
+    The Thornbak and the Stormbringer, Cryo Rounds and Vitality mods from The Teacher are always items.
+    With this off, you play the quests and they give all of these as usual.
+    """
 
     display_name = "Skip Tutorial"
 
@@ -376,6 +389,7 @@ class OpenWFOptions(PerGameCommonOptions):
     filler_percentage: FillerPercentage
     resource_bundle_filler: ResourceBundleFiller
     endo_bundle_filler: EndoBundleFiller
+    forma_and_potato_filler: FormaAndPotatoFiller
     syndicate_medallion_filler: SyndicateMedallionFiller
     death_link: DeathLink
     skip_tutorial: SkipTutorial
@@ -406,6 +420,7 @@ option_groups = [
             FillerPercentage,
             ResourceBundleFiller,
             EndoBundleFiller,
+            FormaAndPotatoFiller,
             SyndicateMedallionFiller,
         ],
     ),

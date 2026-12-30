@@ -59,6 +59,7 @@ for _filler_name, _filler_id in game_data.FILLER.values():
 
 # Segments that a quest needs are progression items; the rest are merely useful.
 _LOGIC_SEGMENTS = {name for quest in game_data.QUESTS.values() for name in quest.requires_segments}
+_LOGIC_SEGMENTS |= {game_data.FOUNDRY_SEGMENT, *game_data.PLANET_SEGMENTS.values()}
 for _segment_name, (_segment_id, _segment_key) in game_data.SEGMENTS.items():
     _register(
         _segment_name,
@@ -91,6 +92,8 @@ def enabled_filler_categories(world: OpenWFWorld) -> list[list[str]]:
         categories.append([game_data.FILLER["resource_small"][0]] * 3 + [game_data.FILLER["resource_large"][0]])
     if world.options.endo_bundle_filler:
         categories.append([game_data.FILLER["endo_small"][0]] * 3 + [game_data.FILLER["endo_large"][0]])
+    if world.options.forma_and_potato_filler:
+        categories.append([game_data.FILLER[key][0] for key in game_data.FILLER_ITEM_TYPES])
     if world.options.syndicate_medallion_filler and game_data.MEDALLION_BUNDLES:
         categories.append(sorted(game_data.MEDALLION_BUNDLES))
     return categories
@@ -107,7 +110,8 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
     names = [p.junction_item for p in game_data.PLANETS.values() if p.junction_item is not None]
     for quest_name in world.gating_quests:
         quest = game_data.QUESTS[quest_name]
-        names.append(quest.access_item)
+        if quest_name not in world.open_quests:
+            names.append(quest.access_item)
         names += [segment for segment in quest.requires_segments if segment not in names]
     if world.options.railjack_checks and world.options.quest_rewards:
         names.append(game_data.RAILJACK_ITEM)
@@ -116,8 +120,19 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
         # Completing a quest no longer unlocks the next one, so the access items of those quests must be in the pool.
         for unlock in game_data.QUEST_UNLOCKS:
             access = game_data.QUESTS[unlock.target].access_item
-            if access not in names:
+            if unlock.target not in world.open_quests and access not in names:
                 names.append(access)
+    # Randomized tutorial segments that logic depends on.
+    logic = {game_data.FOUNDRY_SEGMENT, *game_data.PLANET_SEGMENTS.values()}
+    names += [name for name in game_data.TUTORIAL_SEGMENTS if name in logic and name in world.random_tutorial_segments]
+    # With The Teacher skipped, what it gives comes from the multiworld instead.
+    if world.options.skip_tutorial:
+        if game_data.TEACHER_WEAPON not in world.starting_items:
+            names.append(game_data.TEACHER_WEAPON)
+            if world.options.component_blueprints:
+                thornbak = next(gear for gear in game_data.WEAPONS if gear.name == game_data.TEACHER_WEAPON)
+                names += [thornbak.blueprint[0], *(part_name for part_name, _ in thornbak.parts)]
+        names += game_data.TEACHER_MODS
     return names
 
 
@@ -155,7 +170,7 @@ def create_all_items(world: OpenWFWorld) -> None:
 
     # Orbiter segments: all of them if they fit (random ones otherwise), before Warframes and weapons.
     if world.options.orbiter_segments:
-        segments = [name for name in game_data.SEGMENTS if name not in required]
+        segments = [name for name in game_data.SEGMENTS if name not in required and name not in world.fixed_segments]
         world.random.shuffle(segments)
         segments = segments[:remaining]
         itempool += [world.create_item(name) for name in segments]
@@ -164,7 +179,7 @@ def create_all_items(world: OpenWFWorld) -> None:
     # Items that quest rewards stand in for. A reward that is a finished Warframe or weapon brings its blueprints along
     # when component blueprints are on, like any other Warframe or weapon in the pool.
     if world.options.quest_rewards:
-        in_pool = {item.name for item in itempool} | set(world.starting_items)
+        in_pool = {item.name for item in itempool} | set(world.starting_items) | world.fixed_segments
         gear_by_name = {gear.name: gear for gear in [*game_data.FRAMES, *game_data.WEAPONS]}
         for reward in game_data.QUEST_REWARDS:
             wanted = [reward.item]
@@ -186,6 +201,7 @@ def create_all_items(world: OpenWFWorld) -> None:
         frame_budget = gear_budget if frames_on else 0
         weapon_budget = gear_budget if weapons_on else 0
 
+    quest_given = set() if world.options.skip_tutorial else {game_data.TEACHER_WEAPON}
     chosen: list[str] = []
     if frame_budget:
         chosen += _take(
@@ -194,14 +210,14 @@ def create_all_items(world: OpenWFWorld) -> None:
             {item.name for item in itempool} | set(world.starting_items),
         )
     if weapon_budget:
-        chosen += _take(_packages(world, game_data.WEAPONS), weapon_budget, {item.name for item in itempool} | set(chosen) | set(world.starting_items),
+        chosen += _take(_packages(world, game_data.WEAPONS), weapon_budget, {item.name for item in itempool} | set(chosen) | set(world.starting_items) | quest_given,
         )
     itempool += [world.create_item(name) for name in chosen]
 
     # Everything left over (reserved filler plus any unused gear budget) is filler.
     if not enabled_filler_categories(world):
         raise OptionError(
-            "OpenWF: at least one of Resource Bundle Filler, Endo Bundle Filler and Syndicate Medallion Filler must be enabled."
+            "OpenWF: at least one of Resource Bundle, Endo Bundle, Forma and Potato, or Syndicate Medallion Filler must be enabled."
         )
     itempool += [world.create_filler() for _ in range(unfilled - len(itempool))]
     world.multiworld.itempool += itempool

@@ -35,7 +35,8 @@ class TestQuestLocations(bases.OpenWFTestBase):
     def test_reward_items_are_in_the_pool(self) -> None:
         names = {item.name for item in self.multiworld.itempool}
         for reward in game_data.QUEST_REWARDS:
-            self.assertIn(reward.item, names, reward.name)
+            if reward.item not in self.world.fixed_segments:
+                self.assertIn(reward.item, names, reward.name)
 
     def test_unlock_needs_every_triggering_quest(self) -> None:
         unlock = next(u for u in game_data.QUEST_UNLOCKS if u.target == "The Hex")

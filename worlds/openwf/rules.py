@@ -13,8 +13,8 @@ if TYPE_CHECKING:
 
 
 def planet_unlock_rule(world: OpenWFWorld, planet: game_data.Planet) -> Rule:
-    """The Junction Activations that open `planet`. A junction opens the nodes on both of its sides, so a planet is
-    opened by its own activation and by the activation of any junction that leads on from it."""
+    """The items that open `planet`. A junction opens the nodes on both of its sides, so a planet is opened by its own
+    activation and by the activation of any junction that leads on from it."""
     assert planet.junction_item is not None
     if world.options.junction_unlocks_previous:
         # Also opened by the activation of any planet further along the chain.
@@ -26,7 +26,14 @@ def planet_unlock_rule(world: OpenWFWorld, planet: game_data.Planet) -> Rule:
         item = game_data.PLANETS[name].junction_item
         assert item is not None
         items.append(item)
-    return HasAny(*items)
+    rule: Rule = HasAny(*items)
+
+    # Fixed tutorial segments are granted by the server and do not need to be checked. Randomized required items
+    # must all be accessible before the planet entrance can open.
+    required_items = [item for item in planet.required_items if item in world.random_tutorial_segments]
+    if required_items:
+        rule = And(rule, *[Has(item) for item in required_items])
+    return rule
 
 
 def set_all_rules(world: OpenWFWorld) -> None:
@@ -39,7 +46,8 @@ def set_all_entrance_rules(world: OpenWFWorld) -> None:
     for planet in game_data.PLANETS.values():
         if planet.junction_item is not None:
             entrance = world.get_entrance(entrance_name("Menu", planet.name))
-            world.set_rule(entrance, planet_unlock_rule(world, planet))
+            rule = planet_unlock_rule(world, planet)
+            world.set_rule(entrance, rule)
     set_proxima_entrance_rules(world)
 
 
@@ -57,7 +65,7 @@ def set_proxima_entrance_rules(world: OpenWFWorld) -> None:
             world.set_rule(world.get_entrance(entrance_name(origin, area.name)), And(*needed))
 
 
-def quest_items(quest_names: tuple[str, ...] | list[str]) -> list[str]:
+def quest_items(world: OpenWFWorld, quest_names: tuple[str, ...] | list[str]) -> list[str]:
     """Items needed to start the quests: access items of the quests and all their prerequisites, plus any Orbiter
     segments those quests need."""
     quests: list[str] = []
@@ -68,7 +76,15 @@ def quest_items(quest_names: tuple[str, ...] | list[str]) -> list[str]:
     needed: list[str] = []
     for name in quests:
         quest = game_data.QUESTS[name]
-        for item in (quest.access_item, *quest.requires_segments):
+        access = () if name in world.open_quests else (quest.access_item,)
+        # Quests past the tutorial can need something built, so a randomized Foundry comes first.
+        foundry = game_data.FOUNDRY_SEGMENT
+        built = (
+            (foundry,)
+            if foundry in world.random_tutorial_segments and name not in game_data.TUTORIAL_QUESTS
+            else ()
+        )
+        for item in (*access, *quest.requires_segments, *built):
             if item not in needed:
                 needed.append(item)
     return needed
@@ -87,11 +103,11 @@ def quest_planets(quest_names: tuple[str, ...] | list[str]) -> list[str]:
     return regions
 
 
-def quest_access_rule(quest_names: tuple[str, ...] | list[str]) -> Rule:
+def quest_access_rule(world: OpenWFWorld, quest_names: tuple[str, ...] | list[str]) -> Rule:
     """Everything needed to have *completed* the quests: their access items and segments, and every region they send
     you to. Nodes and quests that depend on a quest need it completed, not merely unlocked."""
     return And(
-        *[Has(item) for item in quest_items(quest_names)],
+        *[Has(item) for item in quest_items(world, quest_names)],
         *[CanReachRegion(region) for region in quest_planets(quest_names)],
     )
 
@@ -100,23 +116,23 @@ def set_all_location_rules(world: OpenWFWorld) -> None:
     # Node locations need their region plus, for quest-gated nodes, the access items of those quests.
     for node in game_data.enabled_nodes(world.options.railjack_checks):
         if node.quest_reqs:
-            world.set_rule(world.get_location(node.name), quest_access_rule(node.quest_reqs))
+            world.set_rule(world.get_location(node.name), quest_access_rule(world, node.quest_reqs))
 
     if world.options.archimedea_checks:
         for entry in game_data.ARCHIMEDEAS:
-            world.set_rule(world.get_location(entry.name), quest_access_rule(entry.quest_reqs))
+            world.set_rule(world.get_location(entry.name), quest_access_rule(world, entry.quest_reqs))
 
     # Quest rewards need the quest started and its requirements met (conservative for rewards given in early stages);
     # a quest unlock needs every quest that triggers it to be completed.
     if world.options.quest_rewards:
         for reward in game_data.QUEST_REWARDS:
-            world.set_rule(world.get_location(reward.name), quest_access_rule((reward.quest,)))
+            world.set_rule(world.get_location(reward.name), quest_access_rule(world, (reward.quest,)))
     if world.options.quest_unlocks:
         for unlock in game_data.QUEST_UNLOCKS:
-            world.set_rule(world.get_location(unlock.name), quest_access_rule(unlock.sources))
+            world.set_rule(world.get_location(unlock.name), quest_access_rule(world, unlock.sources))
 
     # The goal event needs the goal quest completed, which includes its prerequisites, segments and planets.
-    world.set_rule(world.get_location(goal_location_name(world.goal_quest)), quest_access_rule(world.goal_quest_chain))
+    world.set_rule(world.get_location(goal_location_name(world.goal_quest)), quest_access_rule(world, world.goal_quest_chain))
 
 
 def set_completion_condition(world: OpenWFWorld) -> None:

@@ -71,7 +71,18 @@ FILLER_ITEMS = [
     ("resource_large", "Large Resource Bundle"),
     ("endo_small", "Small Endo Bundle"),
     ("endo_large", "Large Endo Bundle"),
+    ("forma", "Forma"),
+    ("orokin_reactor", "Orokin Reactor"),
+    ("orokin_catalyst", "Orokin Catalyst"),
 ]
+# Filler that is a single game item, also used when a quest gives that item.
+FILLER_ITEM_TYPES = {
+    "/Lotus/Types/Items/MiscItems/Forma": "Forma",
+    "/Lotus/Types/Items/MiscItems/OrokinReactor": "Orokin Reactor",
+    "/Lotus/Types/Items/MiscItems/OrokinCatalyst": "Orokin Catalyst",
+}
+# Cosmetics stay vanilla: they are neither checks nor items.
+COSMETIC_PATHS = ("/Upgrades/Skins/", "/ShipDecos/", "/PhotoboothTile")
 
 
 def load(export_dir: Path, name: str):
@@ -159,12 +170,12 @@ def main() -> None:
         recipe_by_result[rec["resultType"]].append(rkey)
 
     # ---------------------------------------------------------------- planets & junction graph
-    planets = {START_PLANET: {"name": START_PLANET, "host": None, "junction_key": None}}
+    planets = {START_PLANET: {"name": START_PLANET, "host": None, "junction_key": None, "required_items": []}}
     for key, region in regions.items():
         match = re.fullmatch(r"([A-Za-z]+)To([A-Za-z]+)Junction", key)
         if match and region.get("missionType") == "MT_JUNCTION":
             host, target = match.groups()
-            planets[target] = {"name": target, "host": host, "junction_key": key}
+            planets[target] = {"name": target, "host": host, "junction_key": key, "required_items": ["Galleon Nav Coordinates"]}
     name_to_index = {n: i for i, n in system_names.items()}
     for planet in planets.values():
         planet["system_index"] = name_to_index[planet["name"]]
@@ -584,6 +595,23 @@ def main() -> None:
             for reward in chain.get("rewards") or []:
                 if reward.get("rewardType") in ("RT_STORE_ITEM", "RT_RESOURCE", "RT_RECIPE") and "itemType" in reward:
                     raw_rewards.append((qkey, normalize(reward["itemType"]), "completion"))
+    # The quest's last two inbox messages (the finale and the wrap-up) carry rewards. Earlier ones mostly carry tools the
+    # quest needs to continue, so they stay vanilla. Only blueprints, Warframes, weapons, mods and quest keys count;
+    # the server strips what is pooled from the message, so they are completion rewards.
+    reward_types = {
+        *load(export_dir, "ExportWarframes.json"),
+        *load(export_dir, "ExportWeapons.json"),
+        *(k for k in load(export_dir, "ExportUpgrades.json") if "FusionBundle" not in k),
+        *recipes,
+        *FILLER_ITEM_TYPES,
+    }
+    for qkey in quest_by_key:
+        stages = keys[qkey]["chainStages"]
+        for stage in stages[-2:]:
+            message = stage.get("messageToSendWhenTriggered") or {}
+            for item in map(normalize, message.get("attachments") or []):
+                if item in reward_types or unlock_target(item) is not None:
+                    raw_rewards.append((qkey, item, "completion"))
     for entry in manual["rewards"]:
         raw_rewards.append((quest_by_name[entry["quest"]]["key"], entry["item_type"], entry["trigger"]))
 
@@ -609,12 +637,16 @@ def main() -> None:
         if (qkey, item_type) in seen_rewards:
             continue
         seen_rewards.add((qkey, item_type))
+        if any(path in item_type for path in COSMETIC_PATHS):
+            continue
         target = unlock_target(item_type)
         if target is not None:
             if target != qkey:
                 unlock_sources[target].setdefault(qkey, trigger)
             continue
-        if item_type in segment_by_key:
+        if item_type in FILLER_ITEM_TYPES:
+            item_name = FILLER_ITEM_TYPES[item_type]
+        elif item_type in segment_by_key:
             item_name = segment_by_key[item_type]
         elif item_type in main_blueprints:
             item_name = main_blueprints[item_type]

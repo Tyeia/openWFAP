@@ -2,8 +2,9 @@
  {
   "key": "/Lotus/Types/Keys/GetClemQuest/GetClemQuestKeyChain",
   "name": "A Man of Few Words",
-  "prerequisites": [],
-  "requires_planets": ["Mercury", "Earth", "Saturn", "Pluto"],
+  "prerequisites": ["The Archwing"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "A Man of Few Words Quest Access",
   "access_id": 7001900,
   "unlocked_by": []
@@ -13,6 +14,7 @@
   "name": "Angels of the Zariman",
   "prerequisites": ["The New War"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Angels of the Zariman Quest Access",
   "access_id": 7001901,
   "unlocked_by": ["The New War"]
@@ -22,7 +24,7 @@
   "name": "Apostasy Prologue",
   "prerequisites": ["Chains of Harrow"],
   "requires_planets": [],
-  "requires_segments": ["Personal Quarters Segment"],
+  "requires_segments": ["Personal Quarters Segment", "Comms Segment"],
   "access_item": "Apostasy Prologue Quest Access",
   "access_id": 7001902,
   "unlocked_by": ["Chains of Harrow"]
@@ -32,6 +34,7 @@
   "name": "Call of the Tempestarii",
   "prerequisites": ["The Deadlock Protocol", "Rising Tide"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Call of the Tempestarii Quest Access",
   "access_id": 7001903,
   "unlocked_by": ["Rising Tide"]
@@ -40,7 +43,8 @@
   "key": "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain",
   "name": "Chains of Harrow",
   "prerequisites": ["The War Within"],
-  "requires_planets": ["Earth", "Pluto", "Deimos", "Uranus", "Void (Tiwaz)"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Chains of Harrow Quest Access",
   "access_id": 7001904,
   "unlocked_by": []
@@ -50,6 +54,7 @@
   "name": "Chimera Prologue",
   "prerequisites": ["The Sacrifice"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Chimera Prologue Quest Access",
   "access_id": 7001905,
   "unlocked_by": []
@@ -59,6 +64,7 @@
   "name": "Erra",
   "prerequisites": ["Chimera Prologue"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Erra Quest Access",
   "access_id": 7001906,
   "unlocked_by": []
@@ -68,6 +74,7 @@
   "name": "Heart of Deimos",
   "prerequisites": [],
   "requires_planets": ["Mars", "Deimos"],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Heart of Deimos Quest Access",
   "access_id": 7001907,
   "unlocked_by": []
@@ -76,7 +83,8 @@
   "key": "/Lotus/Types/Keys/MirageQuest/MirageQuestKeyChain",
   "name": "Hidden Messages",
   "prerequisites": [],
-  "requires_planets": ["Sedna"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Hidden Messages Quest Access",
   "access_id": 7001908,
   "unlocked_by": []
@@ -85,7 +93,8 @@
   "key": "/Lotus/Types/Keys/KubrowQuest/KubrowQuestKeyChain",
   "name": "Howl of the Kubrow",
   "prerequisites": [],
-  "requires_planets": ["Mercury"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Howl of the Kubrow Quest Access",
   "access_id": 7001909,
   "unlocked_by": []
@@ -95,6 +104,7 @@
   "name": "Jade Shadows",
   "prerequisites": ["The New War"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Jade Shadows Quest Access",
   "access_id": 7001910,
   "unlocked_by": ["The New War"]
@@ -104,6 +114,7 @@
   "name": "Jade Shadows: Constellations",
   "prerequisites": ["Jade Shadows"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Jade Shadows: Constellations Quest Access",
   "access_id": 7001911,
   "unlocked_by": ["Jade Shadows"]
@@ -111,8 +122,9 @@
  {
   "key": "/Lotus/Types/Keys/RevenantQuest/RevenantQuestKeyChain",
   "name": "Mask of the Revenant",
-  "prerequisites": ["The Teacher"],
+  "prerequisites": ["The Teacher", "The War Within"],
   "requires_planets": ["Earth"],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Mask of the Revenant Quest Access",
   "access_id": 7001912,
   "unlocked_by": []
@@ -121,7 +133,8 @@
   "key": "/Lotus/Types/Keys/SentientQuest/SentientQuestKeyChain",
   "name": "Natah",
   "prerequisites": [],
-  "requires_planets": ["Earth", "Saturn", "Uranus"],
+  "requires_planets": ["Uranus"],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Natah Quest Access",
   "access_id": 7001913,
   "unlocked_by": []
@@ -131,6 +144,7 @@
   "name": "Octavia's Anthem",
   "prerequisites": ["The Second Dream"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Octavia's Anthem Quest Access",
   "access_id": 7001914,
   "unlocked_by": []
@@ -139,7 +153,8 @@
   "key": "/Lotus/Types/Keys/InfestedIntroQuest/InfestedIntroQuestKeyChain",
   "name": "Once Awake",
   "prerequisites": [],
-  "requires_planets": ["Mercury"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Once Awake Quest Access",
   "access_id": 7001915,
   "unlocked_by": []
@@ -148,7 +163,8 @@
   "key": "/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladVQuestKeyChain",
   "name": "Patient Zero",
   "prerequisites": ["Once Awake"],
-  "requires_planets": ["Eris"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Patient Zero Quest Access",
   "access_id": 7001916,
   "unlocked_by": []
@@ -157,7 +173,8 @@
   "key": "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain",
   "name": "Rising Tide",
   "prerequisites": ["The War Within"],
-  "requires_planets": ["Mars", "Earth", "Venus", "Sedna", "Europa"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Rising Tide Quest Access",
   "access_id": 7001917,
   "unlocked_by": ["The Second Dream"]
@@ -167,6 +184,7 @@
   "name": "Sands of Inaros",
   "prerequisites": [],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Sands of Inaros Quest Access",
   "access_id": 7001918,
   "unlocked_by": []
@@ -176,6 +194,7 @@
   "name": "Saya's Vigil",
   "prerequisites": ["Vor's Prize", "The Teacher"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Saya's Vigil Quest Access",
   "access_id": 7001919,
   "unlocked_by": []
@@ -184,7 +203,8 @@
   "key": "/Lotus/Types/Keys/SpyQuestKeyChain/SpyQuestKeyChain",
   "name": "Stolen Dreams",
   "prerequisites": [],
-  "requires_planets": ["Phobos"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Stolen Dreams Quest Access",
   "access_id": 7001920,
   "unlocked_by": []
@@ -193,7 +213,8 @@
   "key": "/Lotus/Types/Keys/ArchwingQuest/ArchwingQuestKeyChain",
   "name": "The Archwing",
   "prerequisites": [],
-  "requires_planets": ["Venus", "Earth", "Mars"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Archwing Quest Access",
   "access_id": 7001921,
   "unlocked_by": []
@@ -202,7 +223,8 @@
   "key": "/Lotus/Types/Keys/ProteaQuest/ProteaQuestKeyChain",
   "name": "The Deadlock Protocol",
   "prerequisites": [],
-  "requires_planets": ["Saturn"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Deadlock Protocol Quest Access",
   "access_id": 7001922,
   "unlocked_by": []
@@ -211,7 +233,8 @@
   "key": "/Lotus/Types/Keys/DuviriQuest/DuviriQuestKeyChain",
   "name": "The Duviri Paradox",
   "prerequisites": [],
-  "requires_planets": ["Uranus"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Duviri Paradox Quest Access",
   "access_id": 7001923,
   "unlocked_by": []
@@ -221,6 +244,7 @@
   "name": "The Glast Gambit",
   "prerequisites": ["The War Within"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Glast Gambit Quest Access",
   "access_id": 7001924,
   "unlocked_by": []
@@ -230,6 +254,7 @@
   "name": "The Hex",
   "prerequisites": ["The Duviri Paradox", "The Lotus Eaters"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Hex Quest Access",
   "access_id": 7001925,
   "unlocked_by": ["The Lotus Eaters", "The Duviri Paradox"]
@@ -238,7 +263,8 @@
   "key": "/Lotus/Types/Keys/GolemQuest/GolemQuestKeyChainItem",
   "name": "The Jordas Precept",
   "prerequisites": ["The Archwing"],
-  "requires_planets": ["Eris"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Jordas Precept Quest Access",
   "access_id": 7001926,
   "unlocked_by": []
@@ -247,7 +273,8 @@
   "key": "/Lotus/Types/Keys/LimboQuest/LimboQuestKeyChain",
   "name": "The Limbo Theorem",
   "prerequisites": [],
-  "requires_planets": ["Europa"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Limbo Theorem Quest Access",
   "access_id": 7001927,
   "unlocked_by": []
@@ -257,6 +284,7 @@
   "name": "The Lotus Eaters",
   "prerequisites": ["Whispers in the Walls"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Lotus Eaters Quest Access",
   "access_id": 7001928,
   "unlocked_by": ["Whispers in the Walls"]
@@ -265,7 +293,8 @@
   "key": "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain",
   "name": "The New Strange",
   "prerequisites": ["Stolen Dreams"],
-  "requires_planets": ["Europa"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The New Strange Quest Access",
   "access_id": 7001929,
   "unlocked_by": []
@@ -275,6 +304,7 @@
   "name": "The New War",
   "prerequisites": ["Rising Tide", "Erra"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The New War Quest Access",
   "access_id": 7001930,
   "unlocked_by": ["Erra"]
@@ -284,6 +314,7 @@
   "name": "The Old Peace",
   "prerequisites": ["The Lotus Eaters"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Old Peace Quest Access",
   "access_id": 7001931,
   "unlocked_by": ["The Lotus Eaters"]
@@ -292,7 +323,8 @@
   "key": "/Lotus/Types/Keys/SacrificeQuest/SacrificeQuestKeyChain",
   "name": "The Sacrifice",
   "prerequisites": ["Apostasy Prologue"],
-  "requires_planets": ["Earth", "Lua", "Ceres", "Neptune"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Sacrifice Quest Access",
   "access_id": 7001932,
   "unlocked_by": ["Apostasy Prologue"]
@@ -301,7 +333,8 @@
   "key": "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain",
   "name": "The Second Dream",
   "prerequisites": ["Natah"],
-  "requires_planets": ["Uranus", "Neptune"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Second Dream Quest Access",
   "access_id": 7001933,
   "unlocked_by": []
@@ -311,6 +344,7 @@
   "name": "The Silver Grove",
   "prerequisites": ["The Second Dream"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Silver Grove Quest Access",
   "access_id": 7001934,
   "unlocked_by": []
@@ -320,6 +354,7 @@
   "name": "The Teacher",
   "prerequisites": ["Vor's Prize"],
   "requires_planets": ["Earth"],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Teacher Quest Access",
   "access_id": 7001935,
   "unlocked_by": ["Vor's Prize"]
@@ -328,7 +363,8 @@
   "key": "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain",
   "name": "The War Within",
   "prerequisites": ["The Second Dream"],
-  "requires_planets": ["Earth", "Jupiter", "Pluto", "Sedna", "Lua", "Kuva Fortress"],
+  "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The War Within Quest Access",
   "access_id": 7001936,
   "unlocked_by": []
@@ -338,6 +374,7 @@
   "name": "The Waverider",
   "prerequisites": ["Vox Solaris"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "The Waverider Quest Access",
   "access_id": 7001937,
   "unlocked_by": ["Vox Solaris"]
@@ -347,6 +384,7 @@
   "name": "Veilbreaker",
   "prerequisites": ["The New War"],
   "requires_planets": [],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Veilbreaker Quest Access",
   "access_id": 7001938,
   "unlocked_by": ["The New War"]
@@ -356,6 +394,7 @@
   "name": "Vor's Prize",
   "prerequisites": ["Awakening"],
   "requires_planets": ["Earth"],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Vor's Prize Quest Access",
   "access_id": 7001939,
   "unlocked_by": []
@@ -365,6 +404,7 @@
   "name": "Vox Solaris",
   "prerequisites": [],
   "requires_planets": ["Venus"],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Vox Solaris Quest Access",
   "access_id": 7001940,
   "unlocked_by": []
@@ -374,6 +414,7 @@
   "name": "Whispers in the Walls",
   "prerequisites": ["Heart of Deimos", "The New War"],
   "requires_planets": ["Deimos"],
+  "requires_segments": ["Comms Segment"],
   "access_item": "Whispers in the Walls Quest Access",
   "access_id": 7001941,
   "unlocked_by": ["Heart of Deimos", "The New War"]
