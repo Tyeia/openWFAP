@@ -112,7 +112,9 @@ def required_item_names(world: OpenWFWorld) -> list[str]:
         quest = game_data.QUESTS[quest_name]
         if quest_name not in world.open_quests:
             names.append(quest.access_item)
-        names += [segment for segment in quest.requires_segments if segment not in names]
+        
+    # Segments that are never items come from the server or the tutorial quests.
+    names += [s for s in quest.requires_segments if s not in names and s not in world.fixed_segments]
     if world.options.railjack_checks and world.options.quest_rewards:
         names.append(game_data.RAILJACK_ITEM)
     # Items that nodes need, unless the player starts with them.

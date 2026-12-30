@@ -84,7 +84,8 @@ def quest_items(world: OpenWFWorld, quest_names: tuple[str, ...] | list[str]) ->
             if foundry in world.random_tutorial_segments and name not in game_data.TUTORIAL_QUESTS
             else ()
         )
-        for item in (*access, *quest.requires_segments, *built):
+        segments = [s for s in quest.requires_segments if s not in world.fixed_segments]
+        for item in (*access, *segments, *built):
             if item not in needed:
                 needed.append(item)
     return needed
