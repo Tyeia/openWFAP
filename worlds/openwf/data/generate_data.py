@@ -32,6 +32,19 @@ ITEM_ID_BASE = 7_000_000
 LOCATION_ID_BASE = 7_000_000
 
 START_PLANET = "Earth"
+# Railjack. Proxima nodes are MT_RAILJACK and form one region per system, keyed here by system index. `sources` are the
+# Proxima regions that lead in (from the nodes' nextNodes links); `planet` must be reachable too.
+VEIL_SYSTEM = 20
+PROXIMA_NAMES = {VEIL_SYSTEM: "Veil Proxima"}
+RAILJACK_QUEST = "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"  # Rising Tide
+# Uranus Proxima has no links to the other Proximas. It opens with Jade Shadows: Constellations and lends a Railjack.
+URANUS_NODES = ("CrewBattleNode560", "CrewBattleNode561")
+URANUS_QUESTS = (
+    "/Lotus/Types/Keys/JadeShadows/JadeShadowQuestKeyChain",
+    "/Lotus/Types/Keys/JadeShadowsPart2Constellations/JadeShadowsPart2QuestKeyChain",
+)
+# Not locations: free flight. The Lich, Sister and Coda showdowns are hidden in the export.
+EXCLUDED_NODES = {"CrewBattleNode556"}
 # Node types in ExportRegions.json: 0 = regular mission node. Others are junctions, relays, dojo nodes, etc.
 EXCLUDED_MISSION_TYPES = {"MT_RAILJACK", "MT_LANDSCAPE", "MT_OFFERING", "MT_PVP", "MT_PVPVE", "MT_JUNCTION"}
 # Hidden nodes that players can still play.
@@ -172,11 +185,11 @@ def main() -> None:
     dump(out_dir / "planets.json", planet_list)
 
     # ---------------------------------------------------------------- nodes & areas
-    # Every system except the dojo (13) and Deep Space (20, Railjack) is covered. Planets behind a junction become one
+    # Every system except the dojo (13) is covered; Railjack is handled separately below. Planets behind a junction become one
     # region each. Everything else (Void, Deimos, Lua, ...) is split into "areas": groups of nodes that unlock together.
     # An area is entered either through a node on a junction planet (e.g. Phobos: Stickney unlocks Void: Teshub) or
     # directly through a quest (node-level `questReqs`). Both facts come straight from ExportRegions.json.
-    skipped_systems = {13, 20}
+    skipped_systems = {13, VEIL_SYSTEM}
     index_to_planet = {p["system_index"]: p["name"] for p in planet_list}
     preds: dict[str, set[str]] = collections.defaultdict(set)
     for key, region in regions.items():
@@ -249,9 +262,9 @@ def main() -> None:
     areas = []
     unassigned = []
 
-    def add_node(key: str, system: str, region_name: str) -> None:
+    def add_node(key: str, system: str, region_name: str, extra: tuple[str, ...] = ()) -> None:
         region = regions[key]
-        reqs, old = quest_reqs(key), old_reqs.get(key)
+        reqs, old = quest_reqs(key) | frozenset(extra), old_reqs.get(key)
         nodes.append(
             {
                 "key": key,
@@ -309,6 +322,34 @@ def main() -> None:
             for k in members:
                 if is_location(k):
                     add_node(k, system, area_name)
+
+    # ---------------------------------------------------------------- Railjack
+    proxima: dict[str, list[str]] = collections.defaultdict(list)  # region name -> node keys
+    proxima_of: dict[str, str] = {}
+    proxima_planet: dict[str, str] = {}
+    for key, region in regions.items():
+        if region["missionType"] != "MT_RAILJACK" or region.get("hidden") or key in EXCLUDED_NODES:
+            continue
+        index = region["systemIndex"]
+        planet = "Uranus" if key in URANUS_NODES else index_to_planet.get(index)
+        name = f"{planet} Proxima" if planet else PROXIMA_NAMES[index]
+        proxima[name].append(key)
+        proxima_of[key] = name
+        if planet:
+            proxima_planet[name] = planet
+    for name, members in proxima.items():
+        sources = sorted(
+            {proxima_of[src] for k in members for src in preds[k] if src in proxima_of and proxima_of[src] != name}
+        )
+        area = {"name": name, "system": name, "entries": [], "sources": sources}
+        if name in proxima_planet:
+            area["planet"] = proxima_planet[name]
+        uranus = name == "Uranus Proxima"
+        if not uranus:
+            area["needs_railjack"] = True
+        areas.append(area)
+        for key in members:
+            add_node(key, name, name, URANUS_QUESTS if uranus else (RAILJACK_QUEST,))
 
     nodes.sort(key=lambda n: (n["planet"], n["name"], n["key"]))
     seen = set()

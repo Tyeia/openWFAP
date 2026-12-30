@@ -554,6 +554,66 @@
   "id": 7000343
  },
  {
+  "key": "CrewBattleNode522",
+  "planet": "Earth Proxima",
+  "system": "Earth Proxima",
+  "name": "Bendar Cluster",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000375
+ },
+ {
+  "key": "CrewBattleNode509",
+  "planet": "Earth Proxima",
+  "system": "Earth Proxima",
+  "name": "Iota Temple",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000376
+ },
+ {
+  "key": "CrewBattleNode519",
+  "planet": "Earth Proxima",
+  "system": "Earth Proxima",
+  "name": "Korm's Belt",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000377
+ },
+ {
+  "key": "CrewBattleNode518",
+  "planet": "Earth Proxima",
+  "system": "Earth Proxima",
+  "name": "Ogal Cluster",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000378
+ },
+ {
+  "key": "CrewBattleNode502",
+  "planet": "Earth Proxima",
+  "system": "Earth Proxima",
+  "name": "Sover Strait",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000379
+ },
+ {
   "key": "ClanNode18",
   "planet": "Eris",
   "system": "Eris",
@@ -1759,6 +1819,78 @@
   "id": 7000356
  },
  {
+  "key": "CrewBattleNode504",
+  "planet": "Neptune Proxima",
+  "system": "Neptune Proxima",
+  "name": "Arva Vector",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000380
+ },
+ {
+  "key": "CrewBattleNode525",
+  "planet": "Neptune Proxima",
+  "system": "Neptune Proxima",
+  "name": "Brom Cluster",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000381
+ },
+ {
+  "key": "CrewBattleNode521",
+  "planet": "Neptune Proxima",
+  "system": "Neptune Proxima",
+  "name": "Enkidu Ice Drifts",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000382
+ },
+ {
+  "key": "CrewBattleNode523",
+  "planet": "Neptune Proxima",
+  "system": "Neptune Proxima",
+  "name": "Mammon's Prospect",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000383
+ },
+ {
+  "key": "CrewBattleNode516",
+  "planet": "Neptune Proxima",
+  "system": "Neptune Proxima",
+  "name": "Nu-gua Mines",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000384
+ },
+ {
+  "key": "CrewBattleNode524",
+  "planet": "Neptune Proxima",
+  "system": "Neptune Proxima",
+  "name": "Sovereign Grasp",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000385
+ },
+ {
   "key": "SettlementNode11",
   "planet": "Phobos",
   "system": "Phobos",
@@ -2005,6 +2137,78 @@
   "id": 7000360
  },
  {
+  "key": "CrewBattleNode531",
+  "planet": "Pluto Proxima",
+  "system": "Pluto Proxima",
+  "name": "Fenton's Field",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000386
+ },
+ {
+  "key": "CrewBattleNode526",
+  "planet": "Pluto Proxima",
+  "system": "Pluto Proxima",
+  "name": "Khufu Envoy",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000387
+ },
+ {
+  "key": "CrewBattleNode528",
+  "planet": "Pluto Proxima",
+  "system": "Pluto Proxima",
+  "name": "Obol Crossing",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000388
+ },
+ {
+  "key": "CrewBattleNode536",
+  "planet": "Pluto Proxima",
+  "system": "Pluto Proxima",
+  "name": "Peregrine Axis",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000389
+ },
+ {
+  "key": "CrewBattleNode529",
+  "planet": "Pluto Proxima",
+  "system": "Pluto Proxima",
+  "name": "Profit Margin",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000390
+ },
+ {
+  "key": "CrewBattleNode527",
+  "planet": "Pluto Proxima",
+  "system": "Pluto Proxima",
+  "name": "Seven Sirens",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000391
+ },
+ {
   "key": "SolNode802",
   "planet": "Sanctuary",
   "system": "Sanctuary",
@@ -2181,6 +2385,66 @@
   "mastery_req": 0,
   "quest_reqs": [],
   "id": 7000123
+ },
+ {
+  "key": "CrewBattleNode530",
+  "planet": "Saturn Proxima",
+  "system": "Saturn Proxima",
+  "name": "Kasio's Rest",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000392
+ },
+ {
+  "key": "CrewBattleNode534",
+  "planet": "Saturn Proxima",
+  "system": "Saturn Proxima",
+  "name": "Lupal Pass",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000393
+ },
+ {
+  "key": "CrewBattleNode501",
+  "planet": "Saturn Proxima",
+  "system": "Saturn Proxima",
+  "name": "Mordo Cluster",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000394
+ },
+ {
+  "key": "CrewBattleNode533",
+  "planet": "Saturn Proxima",
+  "system": "Saturn Proxima",
+  "name": "Nodo Gap",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000395
+ },
+ {
+  "key": "CrewBattleNode535",
+  "planet": "Saturn Proxima",
+  "system": "Saturn Proxima",
+  "name": "Vand Cluster",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000396
  },
  {
   "key": "SolNode181",
@@ -2524,6 +2788,152 @@
   "id": 7000368
  },
  {
+  "key": "CrewBattleNode561",
+  "planet": "Uranus Proxima",
+  "system": "Uranus Proxima",
+  "name": "Scoria's Angel",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/JadeShadows/JadeShadowQuestKeyChain",
+   "/Lotus/Types/Keys/JadeShadowsPart2Constellations/JadeShadowsPart2QuestKeyChain"
+  ],
+  "id": 7000397
+ },
+ {
+  "key": "CrewBattleNode560",
+  "planet": "Uranus Proxima",
+  "system": "Uranus Proxima",
+  "name": "The Kuva Wytch",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/JadeShadows/JadeShadowQuestKeyChain",
+   "/Lotus/Types/Keys/JadeShadowsPart2Constellations/JadeShadowsPart2QuestKeyChain"
+  ],
+  "id": 7000398
+ },
+ {
+  "key": "CrewBattleNode540",
+  "planet": "Veil Proxima",
+  "system": "Veil Proxima",
+  "name": "Arc Silver",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000399
+ },
+ {
+  "key": "CrewBattleNode538",
+  "planet": "Veil Proxima",
+  "system": "Veil Proxima",
+  "name": "Calabash",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000400
+ },
+ {
+  "key": "CrewBattleNode541",
+  "planet": "Veil Proxima",
+  "system": "Veil Proxima",
+  "name": "Erato",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000401
+ },
+ {
+  "key": "CrewBattleNode553",
+  "planet": "Veil Proxima",
+  "system": "Veil Proxima",
+  "name": "Flexa",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000402
+ },
+ {
+  "key": "CrewBattleNode554",
+  "planet": "Veil Proxima",
+  "system": "Veil Proxima",
+  "name": "H-2 Cloud",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000403
+ },
+ {
+  "key": "CrewBattleNode542",
+  "planet": "Veil Proxima",
+  "system": "Veil Proxima",
+  "name": "Lu-yan",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000404
+ },
+ {
+  "key": "CrewBattleNode550",
+  "planet": "Veil Proxima",
+  "system": "Veil Proxima",
+  "name": "Nsu Grid",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000405
+ },
+ {
+  "key": "CrewBattleNode539",
+  "planet": "Veil Proxima",
+  "system": "Veil Proxima",
+  "name": "Numina",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000406
+ },
+ {
+  "key": "CrewBattleNode555",
+  "planet": "Veil Proxima",
+  "system": "Veil Proxima",
+  "name": "R-9 Cloud",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000407
+ },
+ {
+  "key": "CrewBattleNode543",
+  "planet": "Veil Proxima",
+  "system": "Veil Proxima",
+  "name": "Sabmir Cloud",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000408
+ },
+ {
   "key": "SolNode2",
   "planet": "Venus",
   "system": "Venus",
@@ -2676,6 +3086,81 @@
    "/Lotus/Types/Keys/PriestFrameQuest/PriestQuestKeyChain"
   ],
   "id": 7000163
+ },
+ {
+  "key": "CrewBattleNode511",
+  "planet": "Venus Proxima",
+  "system": "Venus Proxima",
+  "name": "Beacon Shield Ring",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000409
+ },
+ {
+  "key": "CrewBattleNode503",
+  "planet": "Venus Proxima",
+  "system": "Venus Proxima",
+  "name": "Bifrost Echo",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000410
+ },
+ {
+  "key": "CrewBattleNode514",
+  "planet": "Venus Proxima",
+  "system": "Venus Proxima",
+  "name": "Falling Glory",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain",
+   "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain"
+  ],
+  "id": 7000411
+ },
+ {
+  "key": "CrewBattleNode515",
+  "planet": "Venus Proxima",
+  "system": "Venus Proxima",
+  "name": "Luckless Expanse",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain",
+   "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain"
+  ],
+  "id": 7000412
+ },
+ {
+  "key": "CrewBattleNode512",
+  "planet": "Venus Proxima",
+  "system": "Venus Proxima",
+  "name": "Orvin-Haarc",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+  ],
+  "id": 7000413
+ },
+ {
+  "key": "CrewBattleNode513",
+  "planet": "Venus Proxima",
+  "system": "Venus Proxima",
+  "name": "Vesper Strait",
+  "mission_type": "MT_RAILJACK",
+  "mastery_req": 0,
+  "quest_reqs": [
+   "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain",
+   "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain"
+  ],
+  "id": 7000414
  },
  {
   "key": "SolNode410",
