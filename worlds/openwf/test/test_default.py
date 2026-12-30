@@ -6,13 +6,14 @@ from .. import game_data
 
 class TestDefaultOptions(bases.OpenWFTestBase):
     def test_pool_matches_locations(self) -> None:
-        # Nodes, Archimedeas, quest rewards, quest unlocks and tutorial pickups (the locked goal event is not counted).
+        # Nodes, Archimedeas, quest rewards, quest unlocks, junction challenges and tutorial pickups (the locked goal event is not counted).
         expected = (
             len(game_data.NODES)
             + len(game_data.ARCHIMEDEAS)
             + len(game_data.QUEST_REWARDS)
             + len(game_data.QUEST_UNLOCKS)
             + len(game_data.TUTORIAL)
+            + len(game_data.JUNCTION_CHALLENGES)
         )
         self.assertEqual(len(self.multiworld.get_unfilled_locations(1)), expected)
 

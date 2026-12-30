@@ -27,7 +27,7 @@ class TestSpecsCoverEverything(unittest.TestCase):
         )
         self.assertLessEqual(
             {t["kind"] for t in game_data.LOCATION_TRIGGERS.values()},
-            {"node", "archimedea", "quest_reward", "quest_unlock", "tutorial_gear"},
+            {"node", "archimedea", "quest_reward", "quest_unlock", "tutorial_gear", "junction_challenge"},
         )
 
 
@@ -80,7 +80,10 @@ class TestPatchFile(unittest.TestCase):
         expected = {loc.address for loc in self.multiworld.get_locations(1) if loc.address is not None}
         self.assertEqual({int(k) for k in data}, expected)
         for entry in data.values():
-            self.assertIn(entry["trigger"]["kind"], {"node", "archimedea", "quest_reward", "quest_unlock", "tutorial_gear"})
+            self.assertIn(
+                entry["trigger"]["kind"],
+                {"node", "archimedea", "quest_reward", "quest_unlock", "tutorial_gear", "junction_challenge"},
+            )
             self.assertEqual(set(entry["item"]), {"name", "player", "game", "classification"})
             self.assertEqual(entry["item"]["game"], "OpenWF")
         node = next(n for n in game_data.NODES if n.name == "Earth: Lith")

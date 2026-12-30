@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from rule_builder.rules import And, CanReachRegion, Has, HasAny, Rule
+from worlds.generic.Rules import add_item_rule
 
 from . import game_data
 from .locations import VICTORY_ITEM, goal_location_name
@@ -132,6 +133,18 @@ def set_all_location_rules(world: OpenWFWorld) -> None:
     if world.options.quest_unlocks:
         for unlock in game_data.QUEST_UNLOCKS:
             world.set_rule(world.get_location(unlock.name), quest_access_rule(world, unlock.sources or (unlock.target,)))
+
+    if world.options.junction_challenges:
+        nodes = {node.name: node for node in game_data.NODES}
+        for challenge in game_data.JUNCTION_CHALLENGES:
+            location = world.get_location(challenge.name)
+            if challenge.quest:
+                world.set_rule(location, quest_access_rule(world, (challenge.quest,)))
+            elif challenge.node:
+                node = nodes[challenge.node]
+                world.set_rule(location, And(CanReachRegion(node.region), quest_access_rule(world, node.quest_reqs)))
+            # Not tested in game, and many tasks need things logic does not model, so nothing required goes here.
+            add_item_rule(location, lambda item: not item.advancement)
 
     # The goal event needs the goal quest completed, which includes its prerequisites, segments and planets.
     world.set_rule(world.get_location(goal_location_name(world.goal_quest)), quest_access_rule(world, world.goal_quest_chain))

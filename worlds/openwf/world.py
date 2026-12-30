@@ -28,6 +28,7 @@ SLOT_OPTION_NAMES = (
     "railjack_checks",
     "quest_rewards",
     "quest_unlocks",
+    "junction_challenges",
     "death_link",
 )
 
@@ -198,6 +199,12 @@ class OpenWFWorld(World):
             if item.code is not None:
                 received[item.code] = {"name": item.name, "grant": game_data.ITEM_GRANTS[item.name]}
 
+        junctions = [
+            (challenge.id, challenge.challenge, challenge.reward)
+            for challenge in game_data.JUNCTION_CHALLENGES
+            if challenge.id in locations
+        ]
+
         slot = {
             "format": patch.PATCH_FORMAT_VERSION,
             "game": self.game,
@@ -212,7 +219,7 @@ class OpenWFWorld(World):
             "slot.json": json.dumps(slot, indent=1) + "\n",
             "items.json": json.dumps(received, indent=1) + "\n",
             "locations.json": json.dumps(locations, indent=1) + "\n",
-            display_items.PATCH_ENTRY: display_items.encode(display_items.build(self.multiworld.seed_name, display)),
+            display_items.PATCH_ENTRY: display_items.encode(display_items.build(self.multiworld.seed_name, display, junctions)),
         }
         file_name = self.multiworld.get_out_file_name_base(self.player) + patch.OpenWFPatch.patch_file_ending
         out_path = Path(output_directory) / file_name
